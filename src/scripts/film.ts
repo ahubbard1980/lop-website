@@ -2,7 +2,10 @@
 // visitor gets near and plays when it comes into view. At the end it settles on
 // Seris: the copy appears, and a second, silent video takes over from the last
 // frame and loops for as long as the visitor stays, while the film's own music
-// plays out underneath. Without JavaScript, with reduced motion or on a data
+// plays out underneath. Its sound is on unless the visitor turns it off, but a
+// browser may refuse sound until the visitor has clicked, tapped or pressed a
+// key: then the film starts silent and the sound joins in at the first of those.
+// Without JavaScript, with reduced motion or on a data
 // saver, the section is a still of Seris and the copy.
 import { $ } from './dom';
 
@@ -12,14 +15,14 @@ const SETTLED = 27.1;
 const RESTING = 30;
 /** When to start fetching the loop, so that it's ready in time. */
 const FETCH_LOOP = 15;
-/** What Seris says, and when: shown on screen, as the film starts muted. */
+/** What Seris says, and when: shown on screen, as the film may start silent. */
 const LINES: [from: number, to: number, text: string][] = [
   [12.3, 14.65, 'You who fell at Evershine…'],
   [14.95, 16.4, 'Breathe.'],
 ];
 
-/** `siteSound`: has the visitor turned the site's sound on? */
-export function setUpFilm(siteSound: () => boolean) {
+/** `silenced`: has the visitor turned the site's sound off? */
+export function setUpFilm(silenced: () => boolean) {
   const section = $('#how');
   const stage = $('.film', section);
   const video = $<HTMLVideoElement>('video', stage);
@@ -38,8 +41,10 @@ export function setUpFilm(siteSound: () => boolean) {
   let inView = false;
   /** The visitor pressed Pause, so scrolling back doesn't start it again. */
   let held = false;
-  /** The visitor chose the film's sound themselves; until then it follows the site's. */
+  /** The visitor chose the film's sound themselves; until then it's on unless the site was silenced. */
   let chosen = false;
+  /** The browser refused sound, so it's waiting for a click, a tap or a key. */
+  let refused = false;
   /** The loop has taken over the picture. */
   let resting = false;
   /** The film's sound has played out too. */
@@ -61,7 +66,7 @@ export function setUpFilm(siteSound: () => boolean) {
     toggle.dataset.icon = playing ? 'pause' : 'play';
     $('span', toggle).textContent = playing ? 'Pause' : state === 'still' ? 'Play film' : 'Play';
     sound.setAttribute('aria-pressed', String(!video.muted));
-    $('span:last-child', sound).textContent = video.muted ? 'Sound off' : 'Sound on';
+    $('span:last-child', sound).textContent = refused ? 'Turn sound on' : video.muted ? 'Sound off' : 'Sound on';
     skip.hidden = state === 'still' || state === 'waiting';
     skip.textContent = state === 'settled' ? 'Replay' : 'Skip';
   }
@@ -87,17 +92,28 @@ export function setUpFilm(siteSound: () => boolean) {
     if (finished) return;
     use(video, 'ascension');
     if (state !== 'settled') state = 'playing';
-    if (!chosen) video.muted = !siteSound();
+    if (!chosen) video.muted = silenced();
+    await roll();
+  }
+  async function roll() {
+    refused = false;
     try {
       await video.play();
     } catch (e) {
       // Pausing before it got going isn't a failure; a browser refusing sound is.
       if ((e as Error).name === 'NotAllowedError') {
+        refused = !video.muted;
         video.muted = true;
         await video.play().catch(() => (state = 'still'));
       }
     }
     show();
+  }
+  /** The visitor's first click, tap or key: the browser allows sound now. */
+  function allowed(e: Event) {
+    if (!refused || video.paused || sound.contains(e.target as Node)) return;
+    video.muted = false;
+    roll();
   }
   function pause() {
     video.pause();
@@ -118,6 +134,7 @@ export function setUpFilm(siteSound: () => boolean) {
   };
   sound.onclick = () => {
     chosen = true;
+    refused = false;
     video.muted = !video.muted;
     // Turning the sound on once it's over is asking to hear it.
     if (!video.muted && (finished || state === 'still')) replay();
@@ -197,10 +214,12 @@ export function setUpFilm(siteSound: () => boolean) {
     if (inView) resume();
     else pause();
   }, { threshold: 0.45 }).observe(stage);
+  for (const event of ['pointerup', 'keydown']) addEventListener(event, allowed);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) pause();
     else resume();
   });
 
+  video.muted = false;
   show();
 }

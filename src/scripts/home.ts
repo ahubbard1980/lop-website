@@ -385,8 +385,9 @@ function markCurrent() {
 addEventListener('scroll', markCurrent, { passive: true });
 markCurrent();
 
-// --- Sound: chimes on the cards, and the film's own. Off until the visitor turns it on
+// --- Sound: chimes on the cards, off until the visitor turns them on. Turning them off silences the film too
 let audible = false;
+let silenced = false;
 let context: AudioContext | undefined;
 
 const CUES = {
@@ -421,6 +422,7 @@ function soundState(on: boolean) {
 }
 
 $('#sound').onclick = () => {
+  silenced = audible;
   if (audible) {
     soundState(false);
     context?.suspend();
@@ -432,7 +434,7 @@ $('#sound').onclick = () => {
   cue('scene');
 };
 
-setUpFilm(() => audible);
+setUpFilm(() => silenced);
 
 // --- Lights: they drift apart from the painting, in each affinity's own color
 const canvas = $<HTMLCanvasElement>('#sparks');
