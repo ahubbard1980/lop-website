@@ -1,0 +1,13 @@
+---
+interface Props {
+  page: 'home' | 'lore' | 'rules';
+}
+const { page } = Astro.props;
+const isHome = page === 'home';
+---
+
+<footer>
+  <a class="brand" href={isHome ? '#game' : '/'} aria-label={isHome ? 'Back to top' : 'Leylines of Power home'}><img src="/assets/ui/crest.svg" loading="lazy" alt="" /><span class="small-logo">Leylines<span>of Power</span></span></a>
+  <div>© {new Date().getFullYear()} Leylines of Power <b>◆</b> In development</div>
+  <nav aria-label="Footer"><a href={isHome ? '#lords' : '/#lords'}>Nexus Lords</a><a href="/lore">Lore</a><a href="/rules">Rules</a></nav>
+</footer>

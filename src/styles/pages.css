@@ -1,0 +1,390 @@
+/* Shared page art, small-screen navigation, and reader controls */
+#main{padding-top:var(--bar)}
+.cover-art{position:absolute;inset:0;z-index:-2;object-fit:cover;height:100%;width:100%;pointer-events:none}
+.frontispiece,.rules-cover{isolation:isolate;position:relative;display:flex}
+.frontispiece:after,.rules-cover:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+main h1{font:700 clamp(3rem,5.7vw,7.8rem)/1.05 "Cinzel Decorative",Georgia,serif;letter-spacing:-.035em;color:#ffebbd;text-wrap:balance}
+.jump{display:flex;align-items:center;position:relative;min-width:0}
+.jump .icon{width:18px;height:16px;position:absolute;right:9px;pointer-events:none;color:var(--gold)}
+.jump select{display:block;appearance:none;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;width:100%;padding:11px 33px 11px 10px;background:transparent;font:600 1.06rem "Source Sans Pro",Arial,sans-serif;border:0;cursor:pointer;color:inherit}
+.jump select option{background:#0d1420;color:#f4e7d0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.afterword{position:relative;isolation:isolate;padding:80px 6vw 86px;text-align:center;color:var(--paper);background:linear-gradient(#0b111dee,#090f19b8,#0a0e17e8),url(/assets/art/ley-road.webp) center 55%/cover}
+.afterword .action{margin-top:30px}
+.afterword .link-button{display:flex;margin:20px auto 0;width:fit-content}
+.afterword p{color:#ddd7cf;margin:18px auto 0;max-width:31em;font-size:1.18rem}
+.lore-page{--tool:60px;--sheet:#0b111b;--inked:#e5ded3;--heading:#ffe8b9;--gilt:#debb7e;--rule:#c5a05a55;background:var(--sheet)}
+.lore-page.paper{--sheet:#eee4ce;--inked:#34291e;--heading:#493015;--gilt:#7e541e;--rule:#71552f66}
+.frontispiece{align-items:flex-end;justify-content:center;min-height:clamp(495px,48vw,78svh);overflow:hidden;background:#090f18;text-align:center}
+.frontispiece .cover-art{object-position:50% 31%}
+.frontispiece:after{background:linear-gradient(0deg,#080c15 0%,#080c15cd 12%,#080e17ad 25%,transparent 62%),linear-gradient(90deg,#0a0c122b,transparent 50%,#0a0c1226)}
+.titleblock{padding:150px 12px 16px;width:100%;text-shadow:0 3px 12px #0009}
+.titleblock .kicker{margin-bottom:14px;font-size:clamp(1rem,1.35vw,1.4rem);letter-spacing:.36em;color:#ffe1a4}
+.titleblock h1{color:#fff1ce;font-size:clamp(3.3rem,6.8vw,8.5rem)}
+.story-meta{display:block;margin-top:16px;letter-spacing:.12em;text-transform:uppercase;font:600 .91rem "Source Sans Pro",Arial,sans-serif;color:#efe2c9}
+.story-meta b{font-size:.53rem;color:var(--gold);margin:0 1.2em;vertical-align:middle}
+.start-story{display:grid;width:55px;height:43px;place-items:center;margin:13px auto 0;color:var(--gold)}
+.start-story svg{width:29px;height:21px}
+.reader-tools{position:sticky;z-index:9;top:var(--bar);background:#0c121cec;color:#e9dfc9;backdrop-filter:blur(15px);border-top:1px solid var(--line)}
+.tools-inner{width:min(90%,1180px);display:grid;grid-template-columns:1fr minmax(245px,315px) 1fr;align-items:center;height:var(--tool);margin:auto}
+.book-name{font:600 1rem Cinzel,serif;color:#f8db9c}
+.typesize{justify-self:end;display:flex;align-items:center}
+.typesize button{font:1.18rem Georgia,serif;min-width:44px;min-height:44px;display:grid;place-items:center}
+.typesize button:disabled{opacity:.25}
+.typesize button:is(:hover,[aria-pressed=true]){color:var(--gold)}
+.typesize .icon{width:22px}
+#paper{position:relative;margin-left:8px}
+#paper:before{content:"";position:absolute;left:-4px;height:18px;width:1px;background:var(--line)}
+.binding{height:2px;background:#bfa6744a}
+.binding i{display:block;height:100%;background:#f8cc78;box-shadow:0 0 6px #ffc0558c;transform-origin:left;transform:scaleX(0)}
+#story{padding:64px 0 100px;color:var(--inked);font:calc(clamp(1.17rem,1.45vw,1.375rem) + var(--extra,0px))/1.85 Georgia,"Times New Roman",serif;background:radial-gradient(ellipse 72% 660px at center top,#c6934110,transparent)}
+.passage{width:min(89%,710px);margin:auto;scroll-margin-top:calc(var(--tool) + 40px)}
+.passage+.passage{margin-top:82px}
+#story .kicker,.passage cite{color:var(--gilt)}
+.passage h2{font-weight:600;font-size:clamp(2.05rem,3.5vw,3.8rem);margin:0 auto 36px;text-align:center;color:var(--heading)}
+.passage>p{margin:1em 0;text-wrap:pretty}
+.passage>p:first-of-type:first-letter{float:left;font:700 3.7em/.8 "Cinzel Decorative",Georgia,serif;padding:.125em .09em 0 0;color:var(--gilt)}
+.passage blockquote{margin:1.6em auto 2.4em;width:92%;padding:1.35em 4%;text-align:center;border-block:1px solid var(--rule);color:var(--heading);line-height:1.6}
+.passage cite{display:grid;justify-items:center;gap:3px;width:100%;margin:1.1rem auto 0;text-align:center;font:600 .875rem/1.4 Cinzel,Georgia,serif}
+.passage figure{width:min(95vw,1080px);margin:2.6em auto 2.6em 50%;transform:translateX(-50%);border:1px solid var(--rule);padding:6px;box-shadow:0 16px 54px #0709112b}
+.passage figure button{display:block;cursor:zoom-in}
+.passage img{width:100%;height:auto}
+dialog.plate{width:fit-content;border:none;max-width:95vw;max-height:94dvh;overflow:hidden;background:transparent;box-shadow:none}
+.plate .close{position:absolute;right:12px;top:12px;margin:0}
+.plate img{width:auto;height:auto;max-width:95vw;max-height:94dvh;cursor:zoom-out}
+.fin{margin:80px 0 0}
+.lore-page .afterword{background:linear-gradient(#0b111dd9,#090f19ab,#0a0e17e8),url(/assets/story/parley-wide.webp) center 38%/cover}
+/* Quickstart */
+.rules-cover{padding:clamp(50px,5vw,98px) 0;align-items:center;min-height:clamp(345px,28vw,550px);border-bottom:1px solid #ad894c8a}
+.rules-cover .cover-art{object-position:65% 48%}
+.rules-cover:after{background:linear-gradient(90deg,#070c18c7,#0c111f87 38%,transparent 71%),linear-gradient(transparent 55%,#090d1470)}
+.rules-cover .wrap{max-width:1290px}
+.rules-cover .kicker{justify-content:start;margin-bottom:16px}
+.rules-cover p{font-size:clamp(1.12rem,1.48vw,1.42rem);line-height:1.5;color:#f2f0e8;max-width:min(26em,49%);margin:16px 0 20px;text-wrap:pretty}
+.pdfs{display:flex;gap:clamp(15px,2vw,36px);align-items:center}
+.pdfs .link-button{color:#ffe1a0;letter-spacing:.067em;font-weight:600;border-bottom:1px solid #debc7450}
+.pdfs .link-button:hover{color:white;border-color:currentColor}
+.rule-layout{width:min(89%,1270px);display:grid;grid-template-columns:clamp(265px,24vw,315px) minmax(0,1fr);gap:clamp(38px,6vw,100px);margin:0 auto;align-items:start;padding:52px 0 95px}
+.toc{position:sticky;top:calc(var(--bar) + 32px);z-index:5;min-width:0}
+.contents-title{font:700 1.3rem Cinzel,Georgia,serif;display:flex;gap:14px;align-items:center;color:#f4d392}
+.contents-title .icon{width:25px}
+.search-block{position:relative;margin:20px 0}
+.lookup{display:flex;align-items:center;gap:10px;padding-inline:13px;color:#d6b579;background:#111926;border:1px solid #a789545e}
+.lookup input{font:1.04rem "Source Sans Pro",Arial,sans-serif;background:none;border:0;outline:none;width:100%;height:46px;color:#f5f0df;min-width:0}
+.lookup .icon{width:19px}
+.lookup input::placeholder{color:#b4b7c0}
+.lookup:focus-within{border-color:var(--gold)}
+#matches{position:absolute;background:#111926;inset:calc(100% + 4px) 0 auto;box-shadow:0 22px 40px #0009;border:1px solid #a7895466;max-height:45vh;overflow:auto;z-index:6}
+#matches a{display:block;padding:12px 14px;color:#f4e7d1;border-bottom:1px solid var(--line);line-height:1.3}
+#matches a:is(:focus,:hover){background:#253047;outline-offset:-3px}
+.toc .jump{display:none}
+#toc{display:flex;flex-direction:column;align-items:stretch;gap:0;overflow:auto;max-height:calc(100dvh - var(--bar) - 218px);scrollbar-width:thin;scrollbar-color:var(--bronze) transparent;border-left:1px solid var(--line)}
+#toc a{font:600 clamp(.8rem,.94vw,.98rem)/1.45 Cinzel,Georgia,serif;letter-spacing:0;white-space:normal;text-transform:none;padding:clamp(7px,1.02vh,14px) 0 clamp(7px,1.02vh,14px) 14px;gap:14px;border-left:2px solid transparent;color:#c5c9d2}
+#toc a span{font:600 .86rem "Source Sans Pro",Arial,sans-serif;color:#caab71}
+#toc a[aria-current],#toc a:hover{color:#ffdc96;background:linear-gradient(90deg,#d69d3c14,transparent);border-color:currentColor}
+.guide{font:400 clamp(1.11rem,1.35vw,1.26rem)/1.65 "Source Sans Pro",Arial,sans-serif;color:#d5d7dc;min-width:0;max-width:810px}
+.rules-section{display:flow-root}
+.guide :is(section,p,li,tr){scroll-margin-top:42px}
+.rules-section+.rules-section{padding-top:36px;border-top:1px solid var(--line);margin-top:38px}
+.guide h2{font:600 clamp(1.75rem,2.12vw,2.5rem)/1.25 Cinzel,Georgia,serif;display:flex;align-items:center;gap:18px;margin-bottom:24px;letter-spacing:-.02em}
+.rules-num{flex:0 0 43px;height:43px;display:grid;place-items:center;font:700 1.28rem "Cinzel Decorative",Georgia,serif;color:#f8d595;position:relative;background:#191d26;border:1px solid #b297614d;outline:1px solid #ceae6f99;outline-offset:-5px;border-radius:50%}
+.guide :is(ul,ol){margin:0;padding-left:1.2em}
+.guide li{margin-bottom:12px;padding-left:.3em}
+.guide li::marker{font-weight:600;color:var(--gold)}
+.guide p+p{margin-top:.82em}
+.guide strong{color:#fce4b7;font-weight:600}
+.rules-table-scroll{margin:22px 0;overflow:auto}
+.guide table{border-collapse:collapse;text-align:left;width:100%;line-height:1.5;font-size:.94em}
+.guide th{font:600 .94rem Cinzel,serif;letter-spacing:.045em;background:#192131;color:var(--gold)}
+.guide th,.guide td{padding:13px 16px;border-bottom:1px solid #a999803d;vertical-align:top}
+.guide tr:nth-child(even){background:#ffffff04}
+.guide td:first-child{width:25%;color:#f9ecd6;font-weight:600}
+.rule-card{display:block;width:clamp(110px,11vw,164px);float:right;margin:0 10px 10px 32px;transform:rotate(4deg);box-shadow:0 14px 26px #0007;border-radius:7px;overflow:hidden;transition:transform .25s}
+.rule-card img{width:100%;height:auto}
+.rule-card:hover{transform:scale(1.09)}
+.rule-card.second{margin-top:10px}
+.rule-art{width:100%;height:clamp(120px,15vw,190px);margin:0 auto 25px;overflow:hidden}
+.rule-art img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+#combat .rule-art img{object-position:50% 28%}
+.aff{display:inline-flex;gap:10px;align-items:center}
+.aff .icon{height:1.3em;width:1.3em}
+.endnotes{display:flex;flex-wrap:wrap;justify-content:space-between;margin:42px 0 0;border-top:1px solid var(--line);padding-top:24px}
+
+@media(max-width:1000px){
+ .pdfs .link-button{font-size:.8rem}
+ .rule-layout{gap:28px;width:94%;grid-template-columns:244px minmax(0,1fr)}
+ #toc a{font-size:.77rem;gap:8px;padding-left:10px}
+ .rule-card{margin-left:20px}
+}
+@media(max-width:850px){
+ .tools-inner{grid-template-columns:minmax(0,330px) auto;justify-content:space-between;width:94%}
+ .book-name,.toc .contents-title,#toc{display:none}
+ .toc{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;padding:10px 3%;background:#0c121ff5;top:var(--bar);border-bottom:1px solid var(--line);backdrop-filter:blur(15px)}
+ .toc .jump{display:flex;border:1px solid #a789545e}
+ .toc .jump select{height:44px;color:#f5d596}
+ .search-block{margin:0}
+ .lookup input{height:44px}
+ .rule-layout{display:block;padding:0 0 60px;width:100%}
+ .guide{width:90%;max-width:690px;margin:38px auto 0}
+ .guide :is(section,p,li,tr){scroll-margin-top:91px}
+ .rules-cover p{max-width:55%}
+ .frontispiece{min-height:520px}
+ .frontispiece .cover-art{object-position:35% 17%}
+}
+@media(max-width:650px){
+ .frontispiece{min-height:clamp(435px,59svh,570px)}
+ .frontispiece .cover-art{object-position:32% center}
+ .frontispiece:after{background:linear-gradient(0deg,#080c15 0%,#080c15df 18%,#080e177e 40%,transparent 69%)}
+ .titleblock h1{font-size:clamp(2.8rem,11.4vw,3.9rem);max-width:9em;margin:auto}
+ .titleblock .kicker{font-size:.86rem}
+ .story-meta{font-size:.78rem;letter-spacing:.075em}
+ .start-story{margin-top:4px}
+ .titleblock{padding-bottom:4px}
+ .lore-page{--tool:54px}
+ .jump select{font-size:1rem;padding:10px 21px 10px 1px}
+ .jump .icon{width:14px;right:6px}
+ .typesize button{min-width:38px;font-size:1rem}
+ .typesize .icon{width:20px}
+ .tools-inner{width:96%}
+ #story{padding:48px 0 68px;font-size:calc(1.105rem + var(--extra,0px));line-height:1.76}
+ .passage h2{font-size:1.8rem;margin-bottom:28px}
+ .passage blockquote{width:98%;padding:1.1em 3%;margin:1.4em auto 1.85em}
+ .passage figure{width:100vw;margin-block:1.9em;padding:0;border-inline:0}
+ .afterword{padding:56px 5%}
+ .rules-cover{min-height:460px;align-items:end;padding:175px 0 29px;text-align:center}
+ .rules-cover:after{background:linear-gradient(0deg,#080d17,#090e19ef 28%,#0b0f1c83 53%,transparent 80%)}
+ .rules-cover .cover-art{object-position:78% 50%}
+ .rules-cover .kicker,.pdfs{justify-content:center}
+ .rules-cover p{max-width:25em;margin:12px auto;font-size:1.09rem;line-height:1.4;text-wrap:balance}
+ .pdfs{gap:18px}
+ .pdfs .link-button{gap:4px;font-size:clamp(.69rem,2.9vw,.84rem);letter-spacing:.04em;white-space:nowrap}
+ .toc{padding:8px 4%;gap:8px;grid-template-columns:46% minmax(0,1fr)}
+ .toc .jump select{font-size:.92rem;padding-left:9px;height:40px}
+ .lookup{padding-inline:8px;gap:5px}
+ .lookup .icon{width:14px}
+ .lookup input{height:40px;font-size:1rem;text-overflow:ellipsis}
+ #matches{width:92vw}
+ .guide{font-size:1.08rem;line-height:1.58}
+ .guide h2{gap:12px;font-size:1.48rem;margin-bottom:20px}
+ .rules-num{flex-basis:37px;height:37px;font-size:1.05rem}
+ .guide th,.guide td{padding:10px 8px}
+ .guide table{font-size:.92em}
+ .guide th{font-size:.8rem}
+ .guide td:first-child{width:28%}
+ .rule-card{width:28%;margin:4px 5px 10px 18px}
+ .aff{flex-direction:column;align-items:start;gap:6px}
+ .endnotes .link-button{font-size:.75rem;letter-spacing:.05em}
+}
+@media(max-width:370px){
+ .titleblock h1{font-size:2.35rem}
+ .pdfs .link-button{font-size:.63rem}
+ .pdfs{gap:12px}
+ .guide th,.guide td{padding:8px 4px}
+ .tools-inner{width:98%;padding-inline:4px}
+ .typesize button{min-width:33px}
+ .jump select{font-size:.92rem}
+}
+
+/* Keep letterforms clear where decorative capitals flare into the next word. */
+.titleblock h1,.rules-cover h1{word-spacing:.09em;letter-spacing:-.018em}
+.rules-cover .cover-art{object-position:65% 31%}
+#toc a{font-size:clamp(.85rem,1vw,1.02rem)}
+@media(max-width:1050px){#toc a{font-size:.82rem}}
+@media(max-width:650px){.rules-cover .cover-art{object-position:78% 50%}.rules-cover h1{font-size:clamp(2.15rem,11vw,3.3rem)}}
+
+/* The Sixth Volley | Illustrated edition */
+html:has(body.lore-page){overflow-anchor:none}
+.lore-page{--sheet:#0e131c;--heading:#f8e1b6;--gilt:#dfba7a;--inked:#e8e0d5;--rule:#b591565c}
+.lore-page .frontispiece .cover-art{object-position:50% 22%}
+.lore-page .titleblock h1{text-shadow:0 3px 15px #02040a,0 3px 52px #0009}
+.lore-page .frontispiece:after{background:linear-gradient(to top,#0a1019 0%,#070b14ce 13%,#0a0c15a8 26%,transparent 59%),radial-gradient(ellipse at 50% 80%,#09080e6b,transparent 46%)}
+.lore-page .book-name{letter-spacing:.04em}
+.lore-page .jump{border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.lore-page .jump .icon{right:18px}
+.lore-page .jump select{padding-left:20px;font-family:Cinzel,Georgia,serif;font-size:.9rem;font-weight:600}
+.lore-page .tools-inner{grid-template-columns:1fr minmax(270px,306px) 1fr}
+#story{position:relative;isolation:isolate;overflow:clip;background:radial-gradient(ellipse 67% 530px at 50% 0,#d6a95b0d,transparent),linear-gradient(90deg,#0001,transparent 35% 65%,#0001);padding-top:46px;line-height:1.77}
+.atmosphere{position:sticky;z-index:-1;top:0;height:0;pointer-events:none}
+.atmosphere>div{position:absolute;inset:-46px 0 auto;height:calc(100lvh + 46px);background:url(/assets/story/aureth.webp) center center/cover;opacity:.3;filter:saturate(.68);mask-image:linear-gradient(90deg,#000 0%,#0009 10%,#0001 28%,#0000 42% 58%,#0001 72%,#0009 90%,#000 100%)}
+.paper .atmosphere>div{filter:sepia(.92);opacity:.21;mix-blend-mode:multiply}
+.passage{--accent:var(--gilt);--aura:#c48c410e;position:relative;scroll-margin-top:calc(var(--tool) + 30px)}
+.passage+.passage{margin-top:4.1em}
+#bowstrings{--aura:#77b6ef16;--accent:#a6cae2}
+#sixth-horn{--aura:#d9563216;--accent:#ecac7a}
+#smoke{--aura:#d7afb410;--accent:#e3c3a1}
+.paper #story .passage{--accent:var(--gilt)}
+.chapmark,.pause{display:flex;justify-content:center;align-items:center;color:var(--accent);gap:8px}
+.chapmark{margin:0 auto 14px;font:600 1.2rem/1 Cinzel,serif;letter-spacing:.02em;position:relative}
+.chapmark:before{content:"";position:absolute;z-index:-1;width:160%;height:540px;pointer-events:none;background:radial-gradient(ellipse at center,var(--aura),transparent 68%)}
+.chapmark span{position:relative;display:grid;place-items:center;width:80px;height:80px}
+.chapmark span svg{position:absolute;inset:0;width:100%;height:100%}
+.chapmark>svg,.pause>svg{width:min(27%,148px);height:auto;aspect-ratio:148/36}
+.chapmark>svg:last-child,.pause>svg:last-child{transform:scaleX(-1)}
+.pause{margin:2.35em auto;gap:18px}
+.pause svg{width:90px}
+.pause svg:nth-child(2){width:34px;aspect-ratio:1}
+.pause svg:nth-child(2):has([href="#spark"]){width:20px}
+.passage h2{font-size:clamp(2.1rem,3.35vw,3.45rem);margin:0 auto .82em;font-weight:600;text-wrap:balance;letter-spacing:0;line-height:1.13}
+.passage>p{margin:.85em 0;text-wrap:pretty}
+.passage>p.spoken{margin:.59em 0}
+.passage>p:first-of-type:first-letter{color:var(--gilt);padding:.12em .11em .025em 0;font-size:3.5em}
+.passage blockquote{position:relative;isolation:isolate;padding:1.45em 5% 1.3em;margin:1.7em auto 2em;width:100%;font-size:1.13em;letter-spacing:.002em;line-height:1.52;color:var(--heading);text-wrap:balance;border:0;background:radial-gradient(ellipse at 50% 50%,#c8a4650e,transparent 75%)}
+.passage blockquote:before,.passage blockquote:after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--rule) 17%,var(--gilt) 50%,var(--rule) 83%,transparent)}
+.passage blockquote:after{top:auto;bottom:0}
+.passage blockquote>p{margin:0 auto;text-align:center}
+.passage cite span{display:block;width:100%;text-align:center;text-wrap:balance;letter-spacing:.065em;padding-inline-start:.065em}
+.passage cite span:first-child{color:var(--heading);font-size:1.15em;letter-spacing:.11em;padding-inline-start:.11em}
+.passage>p:is(.turning,.inscription,.reflection){position:relative;text-align:center;text-wrap:balance;line-height:1.4;color:var(--heading);font-size:1.45em;font-style:italic;margin:1.75em auto;padding:0 4%}
+.passage>p.turning:before,.passage>p.turning:after{content:"";position:absolute;background:linear-gradient(to right,transparent,var(--accent) 49%,transparent);height:1px;left:34%;right:34%;top:-.78em;opacity:.65}
+.passage>p.turning:after{top:auto;bottom:-.78em}
+.passage>p.inscription,.passage>p.alarm{font:600 1.27em/1.4 Cinzel,serif;letter-spacing:.055em;color:var(--accent);margin:1.35em auto}
+.passage>p.inscription em,.passage>p.alarm em{font-style:normal}
+.passage>p.reflection{font-size:1.17em;margin:1.4em auto}
+.passage>p.last-line{font-size:1.65em;margin-top:1.9em}
+.paper .passage :focus-visible{outline-color:#76501a}
+
+/* Gold corners and engraved captions never cover the painting. */
+.passage .painting{width:min(calc(100vw - 92px),1070px);position:relative;clear:both;margin:2.4em 0 2em 50%;border:none;box-shadow:none;padding:0}
+.mount{position:relative;padding:7px;background:var(--sheet);border:1px solid var(--rule);box-shadow:0 15px 46px #0004}
+.paper .mount{box-shadow:0 14px 30px #5c371321}
+.mount img{aspect-ratio:1672/941;display:block;object-fit:cover}
+.mount button{width:100%;position:relative;background:none}
+.goldleaf{pointer-events:none;position:absolute;inset:-5px;color:var(--gilt);filter:drop-shadow(0 2px 2px #0006)}
+.goldleaf svg{position:absolute;width:clamp(32px,6vw,75px);aspect-ratio:1}
+.goldleaf svg:nth-child(2){top:0;right:0;transform:scaleX(-1)}
+.goldleaf svg:nth-child(3){bottom:0;left:0;transform:scaleY(-1)}
+.goldleaf svg:last-child{bottom:0;right:0;transform:rotate(180deg)}
+.loupe{position:absolute;display:grid;place-items:center;background:#0a101bce;border:1px solid #eace9788;border-radius:50%;bottom:18px;right:18px;color:#ffe4aa;width:40px;height:40px;transition:color .2s,background .2s}
+.loupe svg{width:21px}
+.mount button:hover .loupe{color:#151622;background:#ffe2a7}
+.painting figcaption,.folio-name{font:italic .91em/1.48 Georgia,serif;text-align:center;margin-top:16px;color:var(--inked);text-wrap:balance}
+.painting figcaption span,.folio-name span{font:600 .76rem/1.5 Cinzel,serif;letter-spacing:.12em;color:var(--gilt);text-transform:uppercase}
+.painting figcaption b,.folio-name b{display:inline-block;margin:0 .68em;font-size:.72em;vertical-align:middle;color:var(--gilt)}
+/* The standard, the surgeon's chart, and the yellow pennon */
+.passage .standard{float:right;width:clamp(106px,17vw,215px);height:auto;margin:-1em min(-2vw,-25px) .5em 1.5em;mask-image:linear-gradient(black 83%,transparent 99%)}
+.passage .pennon{width:clamp(210px,42%,338px);margin:1.5em auto;filter:drop-shadow(0 10px 19px #09090930)}
+.surgeon{width:min(92%,530px);margin:2em auto;transform:rotate(-2deg);position:relative;filter:drop-shadow(0 7px 10px #0004)}
+.surgeon.corrected{transform:rotate(1deg);margin:2em auto 1em}
+.surgeon svg{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+#solenne blockquote{margin-top:1.2em}
+
+/* A player can open a Lord's actual card from a miniature beside the prose. */
+.inset{display:flex;justify-content:center;position:relative;z-index:1;width:180px;margin:.75em 1.5em 1em 0;float:left;clear:both}
+.inset.right{float:right;margin-inline:1.5em 0}
+.cameo{display:flex;align-items:center;flex-direction:column;color:var(--heading);text-align:center;padding:4px}
+.seris{--face:url(/assets/art/seris.webp);--position:74.5% 1%;--crop:485%;--aureole:#ffd27d}
+.lorian{--face:url(/assets/story/hero.webp);--position:14.4% 31%;--crop:552%;--aureole:#92d5ff}
+.elowen{--face:url(/assets/art/elowen.webp);--position:83.5% 13%;--crop:460%;--aureole:#b8e28c}
+.valthorian{--face:url(/assets/art/valthorian.webp);--position:71% 6%;--crop:482%;--aureole:#f89b7f}
+.likeness{position:relative;width:144px;aspect-ratio:1;flex:none;border-radius:50%;padding:4px;border:1px solid var(--gilt);outline:1px solid var(--rule);outline-offset:3px;box-shadow:0 12px 36px #0003;background:var(--sheet)}
+.likeness i{height:100%;width:100%;display:block;background:var(--face) var(--position) / var(--crop) auto no-repeat;border-radius:50%;border:1px solid var(--aureole)}
+.insignia{width:41px;height:41px;position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);padding:5px;color:var(--aureole);background:#13161c;border-radius:50%;box-shadow:0 1px 0 3px #191710;border:1px solid var(--aureole)}
+.insignia svg{width:100%;height:100%}
+.identity{margin-top:29px}
+.identity strong{display:block;font:600 1.27rem/1.2 Cinzel,serif;letter-spacing:.02em}
+.identity small{display:block;font:italic 1rem/1.4 Georgia,serif;color:var(--inked)}
+.identity>span{display:inline-flex;align-items:center;gap:7px;color:var(--gilt);margin-top:9px;letter-spacing:.115em;text-transform:uppercase;font:600 .78rem/1.4 "Source Sans Pro",sans-serif}
+.identity>span svg{width:18px;height:18px}
+.cameo:is(:hover,:focus-visible) .identity>span{text-decoration:underline;text-underline-offset:4px}
+.cameo:is(:hover,:focus-visible) .likeness{outline-color:var(--gilt);box-shadow:0 0 23px color-mix(in srgb,var(--aureole) 28%,transparent)}
+@media(min-width:1190px){
+ .passage .standard{margin:-1em max(-265px,calc(370px - 50vw)) 0 0;width:min(17.5vw,240px)}
+ .inset,.inset.right{height:0;float:none;margin:0;clear:none;align-items:start;position:relative;top:.2em}
+ .inset.left{left:max(-264px,calc(374px - 50vw))}
+ .inset.right{left:min(794px,calc(50vw + 156px))}
+ .cameo{position:absolute;top:0}
+}
+/* Reader dialogs leave the current paragraph in place. */
+dialog.plate{background:#0e131c;color:#fae6c1;width:min(95vw,calc((94dvh - 64px)*1.7768),1672px);max-height:96dvh;box-shadow:0 16px 110px #0009}
+dialog.plate .close{position:absolute;right:9px;top:9px}
+.plate .full-plate{width:100%;height:auto;max-height:calc(94dvh - 64px);aspect-ratio:1672/941;object-fit:contain}
+.plate-controls{min-height:58px;border-top:1px solid var(--line);display:grid;grid-template-columns:54px auto 54px;align-items:center;gap:3px}
+.plate-controls button{height:54px;display:grid;place-items:center;color:var(--gold)}
+.plate-controls button:hover{background:#fcd27819}
+.plate-controls button svg{width:24px;transform:rotate(90deg)}
+.plate-controls .next-plate svg{transform:rotate(-90deg)}
+.folio-name{color:#f9e9d1;font-size:1.07rem;margin:0}
+.folio-name span,.folio-name b{color:var(--gold)}
+.plate-controls :focus-visible{outline-offset:-3px}
+dialog.folio{width:min(95vw,570px);overflow:auto;background:radial-gradient(ellipse at 40% 22%,#273953,#0e131c 80%);text-align:center;border-color:#987547}
+.folio-content{display:flex;align-items:center;gap:14px;flex-direction:column;padding:26px 14px 17px}
+.folio .close{position:absolute;right:0;top:0}
+.folio h2{font:600 clamp(1.2rem,2.8vw,1.65rem)/1.15 Cinzel,serif}
+.folio .folio-content>span{color:var(--gold);font:600 .75rem/1.3 Cinzel,serif;letter-spacing:.13em}
+.folio .card-view{max-height:61dvh;max-width:100%;width:auto;height:auto;aspect-ratio:1073 / 1466;object-fit:contain;border-radius:4%;box-shadow:0 4px 21px #030711bf}
+.folio .link-button{display:flex;align-items:center;gap:11px;min-height:44px;justify-content:center;font-size:.91rem;letter-spacing:.08em;margin:0}
+.folio .link-button svg{width:21px}
+@media(max-width:1189px){
+ .passage .standard{margin:-.55em 0 .4em 1.2em}
+ .atmosphere>div{opacity:.19}
+ .inset{margin-top:0;clear:none}
+ .likeness{width:123px}
+}
+@media(max-width:850px){
+ .lore-page .frontispiece .cover-art{object-position:36% 26%}
+ .lore-page .tools-inner{grid-template-columns:minmax(205px,300px) auto}
+ .lore-page .jump{border-left:0}
+ .lore-page .jump select{padding-left:0}
+ .passage .painting{width:94vw}
+ .inset,.inset.right{float:none;margin:1.7em auto 1.5em;width:100%;padding:16px 0;position:relative}
+ .inset:before,.inset:after{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--rule) 16%,var(--rule) 84%,transparent)}
+ .inset:after{top:auto;bottom:0}
+ .cameo{flex-direction:row;gap:27px;margin:auto;text-align:left;min-width:240px}
+ .likeness{width:88px;padding:2px}
+ .insignia{width:31px;height:31px;left:auto;right:-7px;bottom:-3px;transform:none;padding:4px}
+ .identity{margin:0}
+ .identity strong{font-size:1.17rem}
+ .identity>span{margin-top:6px}
+ .atmosphere>div{opacity:.1}
+ .paper .atmosphere>div{opacity:.09}
+}
+@media(max-width:650px){
+ .lore-page .frontispiece .cover-art{object-position:37% center}
+ .lore-page .frontispiece:after{background:linear-gradient(0deg,#080c15 0%,#080c15dc 23%,#080e1788 43%,transparent 64%)}
+ .lore-page .jump{border:none}
+ .lore-page .jump .icon{right:4px}
+ .lore-page .jump select{font-family:"Source Sans Pro",sans-serif;font-size:1rem}
+ .lore-page .tools-inner{grid-template-columns:minmax(0,300px) auto;gap:8px}
+ .lore-page .titleblock h1{max-width:9em}
+ #story{padding:33px 0 60px;line-height:1.72}
+ .chapmark{margin-bottom:13px}
+ .chapmark span{width:67px;height:67px;font-size:1.02rem}
+ .passage h2{font-size:clamp(1.76rem,7vw,2.1rem);letter-spacing:-.025em;line-height:1.17}
+ .passage+.passage{margin-top:3em}
+ .passage blockquote{padding:1.22em .32em 1.14em;font-size:1.03em;margin:1.4em auto 1.6em}
+ .passage cite{font-size:.82rem}
+ .passage .standard{width:26vw;margin:0 0 .25em .9em;shape-outside:polygon(2% 0,100% 0,100% 100%,0 100%)}
+ .passage>p:first-of-type:first-letter{font-size:3em}
+ .passage .painting{margin-block:1.9em;width:100vw}
+ .mount{padding:0;border-inline:none}
+ .goldleaf{inset:-3px 1px}
+ .painting figcaption,.folio-name{font-size:1rem;padding-inline:12px;line-height:1.3}
+ .painting figcaption{margin-top:11px}
+ .painting figcaption span,.folio-name span{font-size:.68rem}
+ .folio-name span,.folio-name b{display:none}
+ .loupe{width:32px;height:32px;right:12px;bottom:11px}
+ .loupe svg{width:16px}
+ .passage>p.turning{padding:0;font-size:1.26em}
+ .passage>p.alarm,.passage>p.inscription{font-size:1.13em}
+ .surgeon{width:100%}
+ .pause{margin:1.9em 0}
+ .pause svg{width:70px}
+ .pause svg:nth-child(2){width:29px}
+ .fin{margin-top:55px}
+}
+@media(max-width:380px){.lore-page .jump select{font-size:.89rem}}
+@media(max-height:470px) and (orientation:landscape){
+ .lore-page #header{position:absolute}
+ .lore-page .reader-tools{top:0}
+ .lore-page .passage{scroll-margin-top:0}
+}
+
+/* Keep the plate below the reader controls when opened by its own link. */
+.lore-page .painting{scroll-margin-top:calc(var(--tool) + var(--bar) + 16px)}
+@media(max-width:650px){
+ .lore-page .frontispiece .cover-art{
+   height:min(100%,86vw);
+   object-position:19% center;
+   mask-image:linear-gradient(black 73%,transparent);
+ }
+}

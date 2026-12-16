@@ -1,0 +1,9 @@
+---
+// The ornament between two scenes of a chapter, with a symbol at its center.
+interface Props {
+  symbol: string;
+}
+const { symbol } = Astro.props;
+---
+
+<div class="pause" aria-hidden="true"><svg aria-hidden="true"><use href="#spray"></use></svg><svg aria-hidden="true"><use href={`#${symbol}`}></use></svg><svg aria-hidden="true"><use href="#spray"></use></svg></div>

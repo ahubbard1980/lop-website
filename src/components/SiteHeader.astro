@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import { PLAY_URL } from '../data/site';
+
+interface Props {
+  page: 'home' | 'lore' | 'rules';
+}
+const { page } = Astro.props;
+// On the home page its sections are links within the page, which scripts/home.ts
+// also follows to mark the one in view.
+const home = page === 'home' ? '' : '/';
+const current = (is: string) => (page === is ? { class: 'current', 'aria-current': 'page' as const } : {});
+---
+
+<header id="header">
+  <a class="brand" href={page === 'home' ? '#game' : '/'} aria-label="Leylines of Power home"><img src="/assets/ui/crest.svg" alt="" /><span class="small-logo">Leylines<span>of Power</span></span></a>
+  <nav id="nav" aria-label="Main">
+    {page === 'home' ? <a class="current" href="#game">The Game</a> : <a href="/">The Game</a>}<a href={`${home}#lords`}>Nexus Lords</a><a href={`${home}#how`}>How to Play</a><a href="/lore" {...current('lore')}>Lore</a>
+    <a href="/rules" {...current('rules')}>Rules <Icon name="book" /></a>
+  </nav>
+  <a class="action gold top-play" href={PLAY_URL} target="_blank" rel="noopener">Play Now</a>
+  <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><b></b><b></b><b></b></button>
+</header>

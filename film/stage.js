@@ -1,0 +1,12 @@
+const [{useGameStore},{getUniversalCardIndex},{makeCard},{useUIStore}]=await Promise.all(['/src/engine/store.ts','/src/deck/cardPool.ts','/src/engine/initialState.ts','/src/engine/uiStore.ts'].map(u=>import(u)));
+const idx=getUniversalCardIndex();
+window.G=useGameStore;window.UI=useUIStore;window.IDX=idx;
+const find=n=>{for(const[k,v]of idx)if(k.endsWith('::'+n)||v.name===n)return v;throw Error('no card '+n)};
+window.__cards=(re)=>[...idx].filter(([k])=>re.test(k)).map(([k,v])=>k+' | '+v.type+' '+v.cost+' '+v.power+'/'+v.toughness+' | '+(v.rulesText||'').slice(0,90));
+window.__stage=({p1,p2,turn=4})=>{const all=[];const side=(o,d)=>{let n=0;const add=(zone,name,id,x={})=>all.push({...makeCard(o,zone,x.zoneIndex??n++,{...find(name),entersReady:true}),id:id??o+'-'+zone+'-'+n,...x});
+ add('nexusLord',d.lord,o+'-lord');d.hand.forEach(([a,b],i)=>add("hand",a,b??o+"-h"+i,{zoneIndex:i}));(d.field??[]).forEach(([a,b,x],i)=>add('field',a,b,{zoneIndex:i,...x}));(d.leys??[]).forEach((a,i)=>add('leylineRow',a,o+'-ley-'+i,{zoneIndex:i}));(d.dust??[]).forEach(([a,b],i)=>add('dustrealm',a,b,{zoneIndex:i}));for(let i=0;i<26;i++)add('deck',d.filler[i%d.filler.length],o+'-deck-'+i,{zoneIndex:i})};
+ side('p1',p1);side('p2',p2);
+ useUIStore.getState().setActiveViewer('p1');
+ useGameStore.getState().startGameFromState({players:{p1:{id:'p1',name:p1.name,health:p1.life??20,focus:p1.focus??0,resonance:0,mulligan:'done'},p2:{id:'p2',name:p2.name,health:p2.life??20,focus:p2.focus??0,resonance:0,mulligan:'done'}},cards:Object.fromEntries(all.map(c=>[c.id,c])),turn,initiative:'p1',actionHolder:'p1',arrows:{},log:[],mode:'hotseat',rngState:7},false)};
+window.__do=a=>useGameStore.getState().dispatch(a);
+return 'ok';

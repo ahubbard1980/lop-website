@@ -1,30 +1,42 @@
-# Leylines of Power — Marketing / Hub Site
+# Leylines of Power website
 
-The public-facing site for the TCG **Leylines of Power**, meant to live at the bare `leylinesofpower.com` domain and link out to the sandbox simulator at [play.leylinesofpower.com](https://play.leylinesofpower.com) (separate repo: `LoP-Simulator`). This site is content/marketing, not an app — rules, lore, news, and eventually a card gallery, none of which need the simulator's React/Vite stack.
+The public site at [leylinesofpower.com](https://leylinesofpower.com): the game's introduction, its lore and its rules. The game itself is a separate repo (`LoP-Simulator`) at [play.leylinesofpower.com](https://play.leylinesofpower.com).
 
-## Status
-
-**v1: a single landing page.** Logo, tagline, pitch copy, and a "Play Now" button to the simulator, built on a shared header/footer layout so more pages are cheap to add later. Not yet deployed — pushed to GitHub, but no Vercel project or DNS pointed at it yet (that's the natural next step once the page copy/design is signed off).
-
-Deliberately out of scope for now: Rules/Lore/News content pages and the card gallery (+ the shared card-data package it would need) — deferred until the Awakening card set stabilizes. There's a large amount of existing brand material (lore text, rulebook PDFs, an intro video, concept art, narrated lore audio) sitting outside this repo, in the user's `Downloads/` folder, waiting for that point.
+The design is the approved v14 prototype. Its copy, artwork and measurements are reproduced as supplied, so check with the owner before changing them.
 
 ## Running it
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:4321
+npm run build    # static output in dist/
 ```
 
-Opens at `http://localhost:4321`.
+Every push to the GitHub repo deploys to the live site. See `DEPLOYMENT.md` for the hosting setup.
 
-## Tech stack
+## Stack
 
-- **Astro** — chosen over the simulator's React/Vite stack specifically because this is a content site, not an interactive app: ships ~zero JS by default (fast, good for SEO), and file-based routing means adding a Rules/Lore/News page later is just a new `.astro` file in `src/pages/`, no routing library to configure. Can still mount React "islands" for anything genuinely interactive later (e.g. the eventual card gallery).
-- Deploys to Vercel with zero config, same as the simulator.
+Astro, with no framework and no integrations. Pages are static HTML, and each loads only its own small script.
 
-## Project layout
+## Layout
 
-- `src/pages/index.astro` — the landing page.
-- `src/layouts/BaseLayout.astro` — shared header/footer shell (logo, nav, "Play Now" link) that future pages reuse.
-- `src/styles/global.css` — brand palette (gold/dark) kept in sync **by hand** with `LoP-Simulator/src/index.css` so the two sites read as one brand. If you tweak colors in the simulator, mirror the change here.
-- `public/icons/lop-logo.png` — the shared logo asset, copied from the simulator repo (not re-derived).
+- `src/pages/`: `/` (the game), `/lore` (The Sixth Volley) and `/rules` (the Quickstart).
+- `src/layouts/BaseLayout.astro`: the page shell, with title, description, preloads, header and footer.
+- `src/components/`: the header, footer and icons, plus the Lore page's paintings, portraits and ornaments.
+- `src/data/lords.ts`: the five affinities and the 15 Nexus Lords, with the lore and summaries shown in the gallery.
+- `src/scripts/`: `home.ts`, `lore.ts` and `rules.ts`, one per page, and the parts they share. `film.ts` plays the home page's film.
+- `src/styles/site.css` is on every page; `pages.css` is for Lore and Rules.
+- `film/`: how the home page's gameplay film is made. See its README.
+- `public/assets/`: fonts (with licences), artwork, cards, music and the two rules PDFs.
+
+## Keeping it in step with the game
+
+These are copies, and nothing updates them automatically:
+
+- Card images: `public/assets/cards/<lord>.webp` and `<lord>-ascended.webp`.
+- Lord summaries: `src/data/lords.ts`.
+- The film: `public/assets/film/`, filmed from the real game.
+- "Play the Tutorial" opens the game with `?tutorial`.
+- Rules: `src/pages/rules.astro` and the PDFs. The comprehensive rules PDF is also linked from the search in `src/scripts/rules.ts`.
+
+Keep the section ids in `lore.astro` and `rules.astro`. The game links to `/rules`, and other pages may link to a section.

@@ -1,562 +1,220 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { PLAY_URL } from '../data/site';
+import '../styles/pages.css';
 
-// "How to Play" quickstart — content ported from the designer's
-// LOP_How_to_Play_Website PDF (2026-09-12). Structure and wording are
-// theirs; only the presentation is the site's. Edge cases intentionally
-// defer to the Comprehensive Rules, as the copy itself says.
-
+/** The contents list and the phone selector: each section's id and title, in order. */
 const sections = [
-  { id: 'win', n: 1, title: 'Win the battle' },
-  { id: 'deck', n: 2, title: 'Build your deck' },
-  { id: 'resources', n: 3, title: 'Your two resources' },
-  { id: 'turn', n: 4, title: 'One shared turn, alternating Actions' },
-  { id: 'creatures', n: 5, title: 'Creatures and the battlefield' },
-  { id: 'combat', n: 6, title: 'Combat' },
-  { id: 'protection', n: 7, title: 'Protecting creatures' },
-  { id: 'lord', n: 8, title: 'Your Nexus Lord' },
-  { id: 'stack', n: 9, title: 'Reactions and the stack' },
-  { id: 'affinities', n: 10, title: 'Five Affinities, five styles' },
-  { id: 'example', n: 11, title: 'A simple first-turn example' },
+  ['win', 'Win the battle'],
+  ['deck', 'Build your deck and set up'],
+  ['resources', 'Your two resources'],
+  ['turn', 'One shared turn, four phases'],
+  ['creatures', 'Creatures and the field'],
+  ['combat', 'Combat'],
+  ['protection', 'Protecting creatures'],
+  ['lord', 'Your Nexus Lord'],
+  ['stack', 'Reactions and the stack'],
+  ['affinities', 'Five Affinities, five styles'],
+  ['example', 'A shared turn in practice'],
 ];
+const number = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
-<BaseLayout title="How to Play — Leylines of Power" description="The Leylines of Power quickstart — the core game loop in eleven short sections.">
-  <div class="content-bg">
-    <div class="rules-wrap">
-      <header class="rules-header">
-        <p class="eyebrow">How to Play</p>
-        <h1>The Quickstart</h1>
-        <p class="rules-sub">Website Quickstart · Awakening</p>
-        <p class="rules-note">
-          This guide teaches the core game loop. It intentionally leaves edge cases and tournament procedures to the
-          Comprehensive Rules. If a card creates a special exception, follow the card and the Comprehensive Rules.
-        </p>
-      </header>
-
-      <nav class="rules-toc" aria-label="Sections">
-        {sections.map((s) => (
-          <a href={`#${s.id}`}>{s.n}. {s.title}</a>
-        ))}
-      </nav>
-
-      <section id="win" class="rules-section">
-        <h2><span class="rules-num">1</span>Win the battle</h2>
-        <p>
-          You are your Nexus Lord. Your Lord's Life is your Life, and most games begin at 20 Life. Reduce the enemy to
-          0 Life, or make them draw from an empty deck, to win.
-        </p>
-        <p>
-          Your Nexus Lord begins in play and shapes your deck. It has an Affinity, Intelligence (INT), Leadership
-          (LDR), an Edict, an Ascend condition, and an Ascended side with stronger abilities.
-        </p>
-      </section>
-
-      <section id="deck" class="rules-section">
-        <h2><span class="rules-num">2</span>Build your deck</h2>
-        <ul>
-          <li>Choose 1 Nexus Lord.</li>
-          <li>Build a 50-card deck using your Lord's Affinity, up to one additional Affinity, and Prismatic cards allowed by the rules.</li>
-          <li>Use up to 3 copies of a named card unless an exception says otherwise.</li>
-          <li>Leylines are included in the deck and power your cards and Lord.</li>
-        </ul>
-      </section>
-
-      <section id="resources" class="rules-section">
-        <h2><span class="rules-num">3</span>Your two resources</h2>
-        <h3>Resonance — what you spend now</h3>
-        <p>
-          Leylines Channel for Resonance. Resonance pays for creatures, Chants, Enchantments, Relics, and many
-          abilities. Unspent Resonance disappears at the end of the shared turn.
-        </p>
-        <h3>Focus — power you bank for later</h3>
-        <p>
-          Leylines can also Concentrate to gain Focus. Focus stays in your pool between turns and pays for Edicts,
-          Ultimates, Champion abilities, and other effects.
-        </p>
-        <aside class="rules-callout">
-          <p class="rules-callout-title">The key choice</p>
-          <p>
-            If you Concentrate during a shared turn, you cannot activate any Edict or Ultimate that turn. If you
-            activate an Edict or Ultimate first, you cannot Concentrate later that turn. Card effects that simply give
-            you Focus are not Concentrate unless they say so.
-          </p>
-        </aside>
-        <p>
-          Channel and Concentrate are separate Leyline functions. A Leyline normally exhausts to do one of them. If an
-          effect readies that Leyline again, it can be used again.
-        </p>
-      </section>
-
-      <section id="turn" class="rules-section">
-        <h2><span class="rules-num">4</span>One shared turn, alternating Actions</h2>
-        <p>
-          Leylines of Power does not give one player a long solo turn. Both players act inside the same shared turn.
-          One player has Initiative and takes the first Action opportunity; then players alternate Actions until both
-          pass in a row.
-        </p>
-        <div class="rules-table-scroll">
-          <table>
-            <thead>
-              <tr><th>Phase</th><th>What you do</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Awaken</td>
-                <td>Ready your cards (unless Frost prevents it), resolve start-of-turn effects, then both players draw a card. Both players draw on the first turn too.</td>
-              </tr>
-              <tr>
-                <td>Action Phase</td>
-                <td>Players alternate Actions. During your opportunity you may first play your one Leyline and Concentrate if eligible, then take one Action or pass.</td>
-              </tr>
-              <tr>
-                <td>Dusk</td>
-                <td>Resolve end-of-turn effects, then Turn Reset clears damage/temporary effects, discards down to hand size, removes unused Resonance, and passes Initiative.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <h3>Common Actions</h3>
-        <ul>
-          <li>Summon a creature by casting it.</li>
-          <li>Cast a Ritual Chant.</li>
-          <li>Play an Enchantment or Relic.</li>
-          <li>Activate an ability, Edict, Signature, or Ultimate.</li>
-          <li>Declare Combat.</li>
-          <li>Pass.</li>
-        </ul>
-        <p>
-          An Interrupt is different: it is normally cast in response to something and does not use your next Action.
-          <strong>Intervene X</strong> lets a card or ability be used like an Interrupt by paying X additional
-          Resonance.
-        </p>
-      </section>
-
-      <section id="creatures" class="rules-section">
-        <h2><span class="rules-num">5</span>Creatures and the battlefield</h2>
-        <p>
-          Most creatures enter exhausted. A creature that entered this turn normally cannot attack or exhaust itself to
-          use an ability.
-        </p>
-        <dl class="rules-keywords">
-          <div><dt>Prepared</dt><dd>Enters ready and can block immediately, but cannot attack or use its own exhaust ability that turn.</dd></div>
-          <div><dt>Rush</dt><dd>Enters ready and can attack or use its own exhaust abilities immediately.</dd></div>
-          <div><dt>Steadfast</dt><dd>Does not exhaust when attacking.</dd></div>
-          <div><dt>Soar</dt><dd>Can normally be blocked only by Soar or Reach.</dd></div>
-          <div><dt>Reach</dt><dd>Can block Soar.</dd></div>
-        </dl>
-        <p>
-          <strong>Summon</strong> means a creature enters the field, whether it was cast, returned from the Dustrealm,
-          or conjured as a token. If a card cares specifically about casting, it will say <strong>cast</strong>.
-        </p>
-      </section>
-
-      <section id="combat" class="rules-section">
-        <h2><span class="rules-num">6</span>Combat</h2>
-        <p>
-          Each player may Declare Combat once per shared turn as an Action. Combat happens inside that Action; players
-          do not take normal Actions in the middle of it.
-        </p>
-        <ol>
-          <li><strong>Declare Combat.</strong> This opens a response window before attackers are chosen.</li>
-          <li><strong>Declare attackers.</strong> Choose what attacks the Enemy, or use Hunt to attack an enemy creature directly. Attackers normally exhaust.</li>
-          <li><strong>Declare blockers.</strong> The defender assigns ready legal blockers. This opens the final normal response window before damage.</li>
-          <li><strong>Swiftstrike damage</strong> happens first.</li>
-          <li><strong>Normal combat damage</strong> follows.</li>
-          <li><strong>Combat ends</strong> and the other player receives the next Action opportunity.</li>
-        </ol>
-        <h3>Useful combat keywords</h3>
-        <dl class="rules-keywords">
-          <div><dt>Swiftstrike</dt><dd>Deals combat damage before normal damage.</dd></div>
-          <div><dt>Stampede</dt><dd>After assigning lethal damage to blockers, excess damage can hit the Enemy.</dd></div>
-          <div><dt>Hunt</dt><dd>Attack an enemy creature directly; other creatures cannot block that hunter, and the hunted creature cannot block somewhere else.</dd></div>
-          <div><dt>Venom</dt><dd>Any positive damage this deals to a creature destroys it; for Stampede, 1 assigned damage counts as lethal.</dd></div>
-          <div><dt>Impose</dt><dd>Creatures with Attack 1 or less cannot block it.</dd></div>
-        </dl>
-      </section>
-
-      <section id="protection" class="rules-section">
-        <h2><span class="rules-num">7</span>Protecting creatures</h2>
-        <dl class="rules-keywords">
-          <div><dt>Protection</dt><dd>Protection N is a targeting tax. When an enemy spell or ability chooses the protected card, that spell/ability is countered unless its controller pays N extra Resonance. Multiple Protection effects stack.</dd></div>
-          <div><dt>Resistance</dt><dd>Resistance N prevents N damage from each applicable source. Multiple applicable Resistance effects stack.</dd></div>
-          <div><dt>Ward</dt><dd>Each Ward counter prevents 1 damage after Resistance. Remove only the Ward counters needed; any extras stay. If several sources deal damage at the same time, the controller of the warded creature decides which source(s) the Ward counters prevent.</dd></div>
-        </dl>
-        <aside class="rules-callout">
-          <p class="rules-callout-title">Damage order</p>
-          <p>
-            Protection is checked when a spell or ability chooses something. If the effect resolves and would deal
-            damage: Resistance → Ward → remaining damage.
-          </p>
-        </aside>
-      </section>
-
-      <section id="lord" class="rules-section">
-        <h2><span class="rules-num">8</span>Your Nexus Lord</h2>
-        <h3>Edicts</h3>
-        <p>
-          Edicts are powerful Focus abilities. A Nexus Lord can use one Lord Action each shared turn for its Edict or
-          Ultimate. Champions can have Edicts too, but Champion Edicts do not use the Lord Action.
-        </p>
-        <p>
-          Remember: using any Edict or Ultimate means you cannot Concentrate that turn, and Concentrating means you
-          cannot use any Edict or Ultimate that turn.
-        </p>
-        <h3>Ascend</h3>
-        <p>
-          Each Nexus Lord has a unique Ascend condition. When you complete it, the Lord's Ascension trigger flips it to
-          the stronger side and resolves its printed reward. Progress you already earned is not normally erased just
-          because your board changes.
-        </p>
-        <h3>Signatures and Ultimates</h3>
-        <p>
-          Ascended Lords unlock their defining Signature Ability and, for Ultimate Lords, a once-per-game Ultimate.
-          Activated non-Ultimate Signatures use your player Action but do not use the Lord Action. Ultimates use the
-          Lord Action, are once per game, and cannot be activated during the same shared turn in which the Lord
-          Ascends.
-        </p>
-      </section>
-
-      <section id="stack" class="rules-section">
-        <h2><span class="rules-num">9</span>Reactions and the stack</h2>
-        <p>
-          When a spell, ability, or trigger goes on the stack, the other player gets the first chance to respond with
-          an Interrupt or another legal response. Responses resolve last-in, first-out. Once both players decline, the
-          top object resolves.
-        </p>
-        <p>
-          If an enemy removes the source of an ability that is already on the stack, the ability normally still
-          resolves. If all required chosen objects become illegal before resolution, the effect fails to affect them.
-          Costs and Actions are not refunded when a spell or ability is countered.
-        </p>
-      </section>
-
-      <section id="affinities" class="rules-section">
-        <h2><span class="rules-num">10</span>Five Affinities, five styles</h2>
-        <div class="rules-table-scroll">
-          <table>
-            <thead>
-              <tr><th>Affinity</th><th>Core fantasy / play style</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Divinity</td><td>Leadership, Life gain, protection, sacred formation, resilience.</td></tr>
-              <tr><td>Corruption</td><td>Discard, Siphon, sacrifice, Dustrealm recursion, attrition.</td></tr>
-              <tr><td>Arcane</td><td>Learn, Frost, precision, card selection, tactical control.</td></tr>
-              <tr><td>Primal</td><td>Creatures, Hunt, growth, Leyline/ecosystem ramp, combat pressure.</td></tr>
-              <tr><td>Chaos</td><td>Dice, Rush, Spawn/Whelps, volatility, burst, reality distortion.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>
-          Prismatic cards sit outside a single Affinity and are generally available to any deck unless their own text
-          says otherwise.
-        </p>
-      </section>
-
-      <section id="example" class="rules-section">
-        <h2><span class="rules-num">11</span>A simple first-turn example</h2>
-        <p>Divinity has Initiative.</p>
-        <ol>
-          <li>Both players Awaken and draw a card.</li>
-          <li>Divinity receives the first Action opportunity. They play a ready Leyline (not an Action), then cast a creature as their Action.</li>
-          <li>Corruption gets the next Action opportunity, plays a Leyline, and casts a Ritual.</li>
-          <li>Divinity receives another opportunity. They could Declare Combat, play another legal Action, Concentrate with a ready Leyline, or pass.</li>
-          <li>Eventually one player passes. If the opponent also passes with the stack empty, the Action Phase ends.</li>
-          <li>Dusk resolves end-of-turn effects. Turn Reset clears damage and temporary bonuses, discards down to hand size, removes unused Resonance, and passes Initiative to Corruption.</li>
-        </ol>
-      </section>
-
-      <aside class="rules-callout rules-outro">
-        <p class="rules-callout-title">Want the edge cases?</p>
-        <p>
-          The website quickstart teaches the normal play loop. For detailed combat assignment, multiple Hunt attackers,
-          Protection/Resistance/Ward stacking, nested casting, copies, tokens, uniqueness, searching, dice
-          modification, state-based checks, and tournament procedures, use the Comprehensive Rules.
-        </p>
-      </aside>
-
-      <div class="rules-cta">
-        <p>The fastest way to learn is to play a turn.</p>
-        <a class="btn-gold" href="https://play.leylinesofpower.com">Practice in the Simulator</a>
-      </div>
-    </div>
-  </div>
+<BaseLayout
+  page="rules"
+  title="Quickstart | Rules • Leylines of Power"
+  description="Learn the shared turn, deckbuilding, Resonance, Focus and Ascension. Includes the full v2.3 Quickstart and comprehensive rules PDFs."
+  preloadImage="/assets/art/ley-road.webp"
+  bodyClass="rules-page"
+>
+  <Fragment slot="symbols">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5" stroke="currentColor" stroke-width="1.6" fill="none"/></symbol>
+  </Fragment>
+<section class="rules-cover">
+ <img src="/assets/art/ley-road.webp" class="cover-art" alt="A glowing Leyline winds through the hills below an ivory city." fetchpriority="high">
+ <div class="wrap">
+  <div class="kicker">Awakening　 /　 Rules v2.3</div>
+  <h1>How to Play</h1>
+  <p>You and your rival share every turn. Make your move, decide whether to attack, then see how they answer.</p>
+  <div class="pdfs"><a class="link-button" href="/assets/LoP-Quickstart-2.3.pdf" download><Icon name="download" />Quickstart PDF</a>
+<a class="link-button" href="/assets/LoP-Comprehensive-Rules-2.3.pdf" download><Icon name="download" />Comprehensive rules PDF</a></div>
+ </div>
+</section>
+<div class="rule-layout">
+<aside class="toc">
+ <a class="contents-title" href="#main"><Icon name="book" />Quickstart</a>
+ <div class="search-block">
+ <label class="lookup"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="1.7" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></g></svg><input type="search" id="search" autocomplete="off" aria-label="Search the Quickstart" placeholder="Search the Quickstart" maxlength="60" aria-controls="matches"></label>
+ <div id="matches" hidden></div><span class="sr" role="status" id="count"></span>
+ </div>
+ <label class="jump"><select aria-label="Jump to a rule" id="jump">{sections.map(([id, title], i) => <option value={id}>{`${number(i)}　${title}`}</option>)}</select><Icon name="down" /></label>
+ <nav aria-label="Quickstart contents" id="toc">{sections.map(([id, title], i) => <a href={`#${id}`}><span>{number(i)}</span>{title}</a>)}</nav>
+</aside>
+<article class="guide" aria-label="Quickstart guide"><section class="rules-section" id="win"><h2>
+<span class="rules-num">1</span>Win the battle</h2>
+<a class="rule-card" href="/#lords"><img src="/assets/cards/seris.webp" width="822" height="1122" alt="Inspect Seris in the Nexus Lord gallery"></a><p>Your Nexus Lord shares your Life total, usually <strong>20 Life</strong>. Reduce the Enemy to 0 Life or force them to draw from an empty deck to win. Your Lord begins on the field, guides your deck and can Ascend. Lords never attack or block.</p></section>
+<section class="rules-section" id="deck"><h2>
+<span class="rules-num">2</span>Build your deck and set up</h2>
+<ul>
+<li>Choose one Nexus Lord. Build a <strong>50-card deck</strong> including Leylines, using your Lord’s Affinity, up to one other Affinity and eligible Prismatic cards. Keep the Lord outside the deck.</li>
+<li>Use up to three copies per name, including Imbued Leylines. You may include <strong>any number of Basic Leylines</strong>.</li>
+<li>Reveal your Lord on its front face, shuffle and choose opening Initiative at random. Each player starts with 0 Resonance and 0 Focus.</li>
+<li>Draw six cards. Each player gets <strong>one free partial mulligan</strong>. Put any number of those cards on the bottom of your deck and draw that many replacements.</li>
+</ul></section>
+<section class="rules-section" id="resources"><h2>
+<span class="rules-num">3</span>Your two resources</h2>
+<div class="rule-art"><img src="/assets/art/divinity.webp" alt="Dawn over the Leylines of Divinity" loading="lazy"></div><p><strong>Resonance</strong> pays for cards and abilities. Channel while paying a Resonance cost or when a card directs you to. Keep any extra in your pool for the rest of the shared turn. Unspent Resonance disappears at Turn Reset.</p>
+<p>To cast a card, control a matching Leyline, even if exhausted. Unrestricted Prismatic cards accept any Leyline. Pay with Resonance from any source unless specified.</p>
+<p><strong>Focus</strong> stays between turns. In the Concentrate Phase, use ready Leylines that match your Lord’s Affinity and have a Concentrate ability. Follow printed exceptions and costs. A Leyline normally exhausts to Channel or Concentrate and must ready before doing both.</p>
+<p><strong>Choose for the turn.</strong> You cannot both Concentrate and activate an Edict or Ultimate in the same shared turn. This includes Champion Edicts.</p>
+<p><strong>Conditional Focus.</strong> If a ready Imbued Leyline’s condition is met, you may exhaust it to gain the printed Focus immediately. This takes no Action. Unless labeled Concentrate, it works even after an Edict. For this playtest, use it before you act or pass, while paying a legal Focus cost, or during your opportunity in the Concentrate Phase.</p></section>
+<section class="rules-section" id="turn"><h2>
+<span class="rules-num">4</span>One shared turn, four phases</h2>
+<p>Initiative decides who acts first. It stays with that player for the entire turn. Each player may play <strong>one Leyline per turn</strong>, at Start of Turn or at the start of Concentrate. Playing it uses no Action. A Leyline enters ready unless it says otherwise.</p>
+<div class="rules-table-scroll"><table>
+<thead><tr>
+<th>Phase</th>
+<th>What happens</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Start of Turn</td>
+<td>Ready your cards. For a Frosted permanent, remove one Frost instead. Remove one Frost from each Frosted Lord. Both players draw a card, even on turn one. Each may play a Leyline, starting with Initiative. Then resolve beginning-of-turn triggers.</td>
+</tr>
+<tr>
+<td>Action Phase</td>
+<td>Alternate opportunities to act or pass. You can attack immediately after your Action finishes. Two consecutive passes end this phase.</td>
+</tr>
+<tr>
+<td>Concentrate Phase</td>
+<td>Starting with Initiative, each player who saved their Leyline play may use it now. Then, in the same order, use eligible direct Focus or Concentrate abilities. A new ready Leyline can qualify immediately.</td>
+</tr>
+<tr>
+<td>End of Turn</td>
+<td>Resolve end-of-turn effects. Clear damage and temporary effects together, discard down to six, lose unused Resonance and pass Initiative. Keep Focus.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>On your opportunity</strong>, cast a creature, Ritual, Enchantment or Relic, activate an ability such as an Edict, Declare Combat or pass. After your noncombat Action and all responses and triggers finish, you may declare your combat before the opponent gets an Action.</p>
+<p><strong>Passing</strong> skips this opportunity. If your opponent acts, you get another one. Even a countered Action breaks a pass sequence. Handing over after acting and declining a response never count toward the two passes.</p></section>
+<section class="rules-section" id="creatures"><h2>
+<span class="rules-num">5</span>Creatures and the field</h2>
+<p><strong>Summon</strong> means a creature enters the field, whether cast, returned or conjured. Casting is putting a card on the stack as a spell. A countered creature spell never brings that creature into play.</p>
+<p>Turn a card sideways to exhaust it. A ready card is upright. Most creatures enter exhausted and <strong>Bound</strong>. Bound prevents attacking and exhausting the creature for its own ability that turn. A ready Bound creature can block.</p>
+<div class="rules-table-scroll"><table>
+<thead><tr>
+<th>Ability</th>
+<th>What changes</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Prepared</td>
+<td>Enters ready and Bound. It can block immediately.</td>
+</tr>
+<tr>
+<td>Rush</td>
+<td>Enters ready and free of Bound. It can attack immediately. Gaining Rush later does not itself ready an exhausted creature.</td>
+</tr>
+<tr>
+<td>Steadfast</td>
+<td>Attacks without exhausting. Still exhausts when blocking.</td>
+</tr>
+<tr>
+<td>Soar and Reach</td>
+<td>Normally, only a creature with Soar or Reach can block a creature with Soar.</td>
+</tr>
+<tr>
+<td>Impose</td>
+<td>Creatures with Attack 1 or less cannot block this attacker.</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="rules-section" id="combat"><h2>
+<span class="rules-num">6</span>Combat</h2>
+<div class="rule-art"><img src="/assets/art/standard.webp" alt="Lumoria’s standard on the battlefield" loading="lazy"></div><p>Each player has <strong>one combat per shared turn</strong>. Use it as your Action or immediately after a noncombat Action. You need a legal attacker to declare combat. Choosing zero attackers still spends combat and creates no attack trigger.</p>
+<ol>
+<li>
+<strong>Declare attackers immediately.</strong> Choose all attackers together. They must be ready and eligible. Exhaust them unless exempt. Each creature can attack only once per turn, even if readied, unless a card allows another attack.</li>
+<li>
+<strong>Respond to attackers.</strong> Defender first, then attacker. Finish all responses and triggers before blocking.</li>
+<li>
+<strong>Declare blockers.</strong> Put zero, one or several legal ready blockers in front of each attacker directed at you. A creature can join only one block unless specified. Declare all blocks together and exhaust the blockers immediately.</li>
+<li>
+<strong>Respond to blockers.</strong> Defender first again, then attacker. This is the last window before damage. Losing the last blocker makes an ordinary attacker unblocked. Readying or exhausting alone leaves the creature in combat.</li>
+<li>
+<strong>Deal damage.</strong> Swiftstrike creatures deal damage first, then the others. No responses during damage. Unblocked attackers hit the Enemy. Each blocker hits its attacker. Each blocked attacker divides its Attack freely among its own blockers. A creature with lethal damage is destroyed.</li>
+<li>
+<strong>Finish combat.</strong> Resolve end-of-combat triggers and responses. The defender gets the next Action opportunity.</li>
+</ol>
+<p><strong>Stampede</strong> lets you assign excess damage to the defending Nexus Lord only after assigning lethal to every remaining blocker. <strong>Venom</strong> destroys a creature it damages. With Venom, 1 assigned damage per blocker counts as lethal for Stampede, even if prevented.</p>
+<p><strong>Hunt</strong> lets a creature attack an enemy creature that entered before this turn. Its prey fights back even if exhausted and cannot block elsewhere. Other creatures cannot block that hunter. Stampede alone never carries Hunt damage to the Enemy.</p></section>
+<section class="rules-section" id="protection"><h2>
+<span class="rules-num">7</span>Protecting creatures</h2>
+<p><strong>Protection N</strong> counters an enemy spell or ability choosing the protected card unless the opponent pays N extra Resonance. Pay separately for each instance. <strong>Resistance N</strong> prevents N damage from each applicable source. Add applicable instances together.</p>
+<p>Apply Resistance, then remove one <strong>Ward counter</strong> per point prevented, keeping any extras. For simultaneous sources, the warded creature’s controller chooses which damage to prevent.</p></section>
+<section class="rules-section" id="lord"><h2>
+<span class="rules-num">8</span>Your Nexus Lord</h2>
+<a class="rule-card second" href="/#lords"><img src="/assets/cards/seris-ascended.webp" alt="Seris after Ascension" width="822" height="1122" loading="lazy"></a><p>Your Lord has Intelligence (INT), Leadership (LDR) and <strong>one Lord Action</strong> per shared turn for its Edict or Ultimate.</p>
+<p><strong>Champion Edicts</strong> are a Champion’s printed activated Focus abilities. They leave the Lord Action available. You can use both Edicts on separate Actions. Either bars Concentrate, even if countered.</p>
+<p><strong>Ascend.</strong> When you meet the condition, put Ascension on the stack. Flip the Lord and apply its reward on resolution. Progress normally persists. Ascending never resets the Lord Action.</p>
+<p><strong>Signatures.</strong> Activated non-Ultimate Signatures normally use only a player Action and allow Concentrate. Ultimates use the Lord Action once per game, only after the turn you Ascend.</p></section>
+<section class="rules-section" id="stack"><h2>
+<span class="rules-num">9</span>Reactions and the stack</h2>
+<p>Use <strong>Interrupts</strong> in response windows unless stated otherwise. Pay X extra Resonance for <strong>Intervene X</strong> to use a card or ability as an Interrupt. A response uses no Action and grants no immediate attack.</p>
+<p>Normally the other player responds first to a spell, ability or trigger. Alternate responses. When both decline, resolve the top item. Repeat. The defender opens both combat windows.</p>
+<p>Removing a source usually leaves its ability on the stack. A spell that damages a chosen creature and then draws a card still draws if the creature leaves. “If you do” requires the stated event. Countering the spell stops both parts without a refund.</p></section>
+<section class="rules-section" id="affinities"><h2>
+<span class="rules-num">10</span>Five Affinities, five styles</h2>
+<div class="rules-table-scroll"><table>
+<thead><tr>
+<th>Affinity</th>
+<th>What it does well</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><span class="aff" style="color:#ffd27d"><Icon name="divinity" />Divinity</span></td>
+<td>Gain Life, protect allies and build formations.</td>
+</tr>
+<tr>
+<td><span class="aff" style="color:#fa8871"><Icon name="corruption" />Corruption</span></td>
+<td>Siphon Focus, force discards and recover fallen creatures.</td>
+</tr>
+<tr>
+<td><span class="aff" style="color:#8dd9fc"><Icon name="arcane" />Arcane</span></td>
+<td>Arrange draws with Learn and slow enemies with Frost.</td>
+</tr>
+<tr>
+<td><span class="aff" style="color:#aad685"><Icon name="primal" />Primal</span></td>
+<td>Grow creatures, develop Leylines and Hunt opposing creatures.</td>
+</tr>
+<tr>
+<td><span class="aff" style="color:#f09fea"><Icon name="chaos" />Chaos</span></td>
+<td>Attack with Rush, conjure allies and use dice to change outcomes.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check Prismatic cards for extra restrictions.</p></section>
+<section class="rules-section" id="example"><h2>
+<span class="rules-num">11</span>A shared turn in practice</h2>
+<ol>
+<li>You have Initiative. Both players ready and draw. You play a matching Basic Leyline. Your opponent waits. Resolve beginning-of-turn triggers.</li>
+<li>Channel to cast a 1-cost Rush creature. Your opponent can respond. Once everything resolves, you declare combat and immediately attack with it.</li>
+<li>Your opponent can respond after attackers and blockers. Their Ritual removal must wait until their next Action after combat.</li>
+<li>They pass. You pass. In the Concentrate Phase they play a ready matching Basic Leyline and exhaust it for 1 Focus. You used your play earlier.</li>
+<li>Resolve end-of-turn effects and complete Turn Reset. Your opponent starts next turn.</li>
+</ol></section>
+ <div class="endnotes"><a href="#main" class="link-button">Back to top ↑</a><a class="link-button" href="/assets/LoP-Comprehensive-Rules-2.3.pdf" target="_blank" rel="noopener">Open full rulebook ↗</a></div>
+</article>
+</div>
+<section class="afterword stage">
+ <div class="boundary"></div><div class="kicker"><i></i>Play for free<i></i></div>
+ <h2>Ready for <em>your first match?</em></h2>
+ <p>For solo practice, open Goldfish and select a starter deck. Choose Online to face a friend.</p>
+ <a class="action gold" href={PLAY_URL} target="_blank" rel="noopener"><Icon name="swords" />Play Now</a>
+</section>
 </BaseLayout>
 
-<style>
-  /* Same ambient background treatment as the other content pages. */
-  .content-bg {
-    position: relative;
-    min-height: 100%;
-  }
-  .content-bg::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    aspect-ratio: 1659 / 948;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.35;
-    background-image: url('/ornaments/setup-bg.webp');
-    background-size: 100% 100%;
-    background-position: center top;
-    background-repeat: no-repeat;
-    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 68%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 0%, black 68%, transparent 100%);
-  }
-  .rules-wrap {
-    position: relative;
-    z-index: 1;
-    max-width: 840px;
-    margin: 0 auto;
-    padding: 56px 24px 72px;
-  }
-  .rules-header {
-    text-align: center;
-    margin-bottom: 34px;
-  }
-  .rules-header h1 {
-    margin: 6px 0 2px;
-    font-size: clamp(26px, 3.4vw, 38px);
-    color: var(--gold-bright);
-  }
-  .rules-sub {
-    margin: 0 0 18px;
-    font-family: 'Cinzel', serif;
-    font-size: 12px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--muted-fg);
-  }
-  .rules-note {
-    max-width: 640px;
-    margin: 0 auto;
-    font-style: italic;
-    color: var(--muted-fg);
-    font-size: 14.5px;
-    line-height: 1.6;
-  }
-
-  .rules-toc {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 10px;
-    margin: 0 auto 46px;
-    max-width: 720px;
-  }
-  .rules-toc a {
-    text-decoration: none;
-    font-family: 'Cinzel', serif;
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: var(--fg);
-    opacity: 0.8;
-    padding: 6px 12px;
-    border: 1px solid rgba(201, 169, 78, 0.3);
-    border-radius: 999px;
-    background: rgba(33, 34, 38, 0.6);
-  }
-  .rules-toc a:hover {
-    opacity: 1;
-    color: var(--gold-bright);
-    border-color: rgba(201, 169, 78, 0.6);
-  }
-
-  .rules-section {
-    margin-bottom: 44px;
-    scroll-margin-top: 24px;
-  }
-  .rules-section h2 {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    margin: 0 0 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid rgba(201, 169, 78, 0.25);
-    font-size: clamp(19px, 2.4vw, 24px);
-    color: var(--gold-bright);
-  }
-  .rules-num {
-    font-family: 'Cinzel Decorative', 'Cinzel', serif;
-    font-size: 0.85em;
-    color: var(--gold);
-  }
-  .rules-section h3 {
-    margin: 22px 0 8px;
-    font-size: 15.5px;
-    letter-spacing: 0.04em;
-    color: var(--fg);
-  }
-  .rules-section p {
-    margin: 0 0 12px;
-    line-height: 1.7;
-    color: rgba(236, 234, 234, 0.9);
-  }
-  .rules-section strong {
-    color: var(--gold-bright);
-    font-weight: 600;
-  }
-
-  .rules-section ul,
-  .rules-section ol {
-    margin: 0 0 14px;
-    padding-left: 6px;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .rules-section ul li,
-  .rules-section ol li {
-    position: relative;
-    padding-left: 22px;
-    line-height: 1.65;
-    color: rgba(236, 234, 234, 0.9);
-  }
-  .rules-section ul li::before {
-    content: '';
-    position: absolute;
-    left: 4px;
-    top: 0.62em;
-    width: 6px;
-    height: 6px;
-    transform: rotate(45deg);
-    background: var(--gold);
-  }
-  .rules-section ol {
-    counter-reset: rules-step;
-  }
-  .rules-section ol li {
-    counter-increment: rules-step;
-    padding-left: 30px;
-  }
-  .rules-section ol li::before {
-    content: counter(rules-step);
-    position: absolute;
-    left: 0;
-    top: 0.14em;
-    font-family: 'Cinzel', serif;
-    font-weight: 700;
-    font-size: 13px;
-    color: var(--gold-bright);
-  }
-
-  .rules-keywords {
-    margin: 0 0 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .rules-keywords > div {
-    display: grid;
-    grid-template-columns: 118px 1fr;
-    gap: 12px;
-    align-items: baseline;
-  }
-  .rules-keywords dt {
-    font-family: 'Cinzel', serif;
-    font-weight: 700;
-    font-size: 13.5px;
-    letter-spacing: 0.04em;
-    color: var(--gold-bright);
-  }
-  .rules-keywords dd {
-    margin: 0;
-    line-height: 1.6;
-    color: rgba(236, 234, 234, 0.9);
-  }
-  @media (max-width: 560px) {
-    .rules-keywords > div {
-      grid-template-columns: 1fr;
-      gap: 2px;
-    }
-  }
-
-  .rules-table-scroll {
-    overflow-x: auto;
-    margin: 0 0 14px;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    background: rgba(33, 34, 38, 0.55);
-    border: 1px solid rgba(201, 169, 78, 0.3);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-  th {
-    text-align: left;
-    font-family: 'Cinzel', serif;
-    font-size: 12.5px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--gold-bright);
-    padding: 12px 16px;
-    border-bottom: 1px solid rgba(201, 169, 78, 0.35);
-  }
-  td {
-    vertical-align: top;
-    padding: 12px 16px;
-    line-height: 1.6;
-    color: rgba(236, 234, 234, 0.9);
-    border-bottom: 1px solid rgba(201, 169, 78, 0.12);
-  }
-  tbody tr:last-child td {
-    border-bottom: none;
-  }
-  td:first-child {
-    white-space: nowrap;
-    font-family: 'Cinzel', serif;
-    font-weight: 700;
-    font-size: 13.5px;
-    color: var(--gold-bright);
-  }
-
-  .rules-callout {
-    margin: 18px 0;
-    padding: 18px 22px;
-    border: 1px solid rgba(201, 169, 78, 0.35);
-    border-left: 3px solid var(--gold);
-    border-radius: 8px;
-    background: linear-gradient(165deg, rgba(33, 34, 38, 0.85), rgba(26, 27, 31, 0.85));
-  }
-  .rules-callout p {
-    margin: 0;
-    line-height: 1.65;
-    color: rgba(236, 234, 234, 0.92);
-  }
-  .rules-callout-title {
-    font-family: 'Cinzel', serif;
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--gold-bright);
-    margin: 0 0 6px !important;
-  }
-  .rules-outro {
-    margin-top: 8px;
-  }
-
-  .rules-cta {
-    margin-top: 44px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-  }
-  .rules-cta p {
-    margin: 0;
-    font-style: italic;
-    color: var(--muted-fg);
-  }
-  .rules-cta .btn-gold {
-    padding: 12px 26px;
-    font-size: 14px;
-  }
-</style>
+<script>
+  import '../scripts/rules';
+</script>

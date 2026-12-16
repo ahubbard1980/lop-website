@@ -1,0 +1,9 @@
+---
+// The engraved Roman numeral above a chapter's title.
+interface Props {
+  numeral: string;
+}
+const { numeral } = Astro.props;
+---
+
+<div class="chapmark"><svg aria-hidden="true"><use href="#spray"></use></svg><span><svg aria-hidden="true"><use href="#gilding"></use></svg>{numeral}</span><svg aria-hidden="true"><use href="#spray"></use></svg></div>
