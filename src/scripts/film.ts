@@ -7,19 +7,25 @@
 // key: then the film starts silent and the sound joins in at the first of those.
 // Without JavaScript, with reduced motion or on a data
 // saver, the section is a still of Seris and the copy.
+import { asset } from '../data/asset';
 import { $ } from './dom';
 
 /** Seconds into the film when it settles on Seris and the copy appears. */
-const SETTLED = 31.5;
+const SETTLED = 36.1;
 /** Where the film's picture ends and the loop carries on from it. The film's sound runs past this. */
-const RESTING = 34.4;
+const RESTING = 39.18;
 /** When to start fetching the loop, so that it's ready in time. */
-const FETCH_LOOP = 19;
+const FETCH_LOOP = 22;
 /** What Seris says, and when: shown on screen, as the film may start silent. */
 const LINES: [from: number, to: number, text: string][] = [
-  [16.7, 19.05, 'You who fell at Evershine…'],
-  [19.35, 20.8, 'Breathe.'],
+  [19.45, 21.8, 'You who fell at Evershine…'],
+  [22.43, 23.9, 'Breathe.'],
 ];
+
+const files = {
+  ascension: { wide: asset('film', 'ascension-wide.mp4'), tall: asset('film', 'ascension-tall.mp4') },
+  'ascension-loop': { wide: asset('film', 'ascension-loop-wide.mp4'), tall: asset('film', 'ascension-loop-tall.mp4') },
+};
 
 /** `silenced`: has the visitor turned the site's sound off? */
 export function setUpFilm(silenced: () => boolean) {
@@ -50,8 +56,8 @@ export function setUpFilm(silenced: () => boolean) {
   /** The film's sound has played out too. */
   let finished = false;
 
-  const use = (player: HTMLVideoElement, name: string) => {
-    const src = `/assets/film/${name}-${tall.matches ? 'tall' : 'wide'}.mp4`;
+  const use = (player: HTMLVideoElement, name: keyof typeof files) => {
+    const src = tall.matches ? files[name].tall : files[name].wide;
     if (player.getAttribute('src') !== src) player.src = src;
   };
   const fetchLoop = () => {

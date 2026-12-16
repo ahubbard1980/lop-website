@@ -36,6 +36,11 @@ These are copies, and nothing updates them automatically:
 - Card images: `public/assets/cards/<lord>.webp` and `<lord>-ascended.webp`.
 - Lord summaries: `src/data/lords.ts`.
 - The film: `public/assets/film/`, filmed from the real game.
+
+Browsers keep everything in `/assets` for a year. Cards and film files get a new address when they change (`src/data/asset.ts`), so use `asset()` for them. If you replace any other picture, give it a new file name.
+
+Also:
+
 - "Play the Tutorial" opens the game with `?tutorial`.
 - Rules: `src/pages/rules.astro` and the PDFs. The comprehensive rules PDF is also linked from the search in `src/scripts/rules.ts`.
 

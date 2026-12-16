@@ -1,4 +1,6 @@
 ---
+import { asset } from '../data/asset';
+
 // A Nexus Lord's miniature beside the prose; opens their card (scripts/lore.ts),
 // or links straight to it without JavaScript. Each face is cropped in pages.css.
 interface Props {
@@ -11,7 +13,7 @@ interface Props {
 const { lord, side, affinity, name, title } = Astro.props;
 ---
 
-<aside class={`inset ${side}`}><a class={`cameo ${lord}`} href={`/assets/cards/${lord}.webp`} data-lord={lord} aria-label={`View the Nexus Lord card for ${name}, ${title}`}>
+<aside class={`inset ${side}`}><a class={`cameo ${lord}`} href={asset('cards', `${lord}.webp`)} data-lord={lord} aria-label={`View the Nexus Lord card for ${name}, ${title}`}>
   <span class="likeness"><i></i><span class="insignia"><svg aria-hidden="true"><use href={`#${affinity}`}></use></svg></span></span>
   <span class="identity"><strong>{name}</strong><small>{title}</small><span><svg aria-hidden="true"><use href="#cards"></use></svg> View card</span></span>
 </a></aside>

@@ -148,7 +148,7 @@ $$<HTMLAnchorElement>('.cameo').forEach((link) => {
     const name = $('strong', link).textContent + ', ' + $('small', link).textContent;
     $('h2', folio).textContent = name;
     const turn = (ascended: boolean) => {
-      card.src = link.href.replace(/\.webp$/, ascended ? '-ascended.webp' : '.webp');
+      card.src = link.href.replace(/\.webp(?=\?|$)/, ascended ? '-ascended.webp' : '.webp');
       card.alt = name + (ascended ? ', Ascended card' : ', front of card');
       $('span', flip).textContent = ascended ? 'View front' : 'View Ascended side';
       flip.onclick = () => turn(!ascended);

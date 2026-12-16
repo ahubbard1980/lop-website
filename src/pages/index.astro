@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import { asset } from '../data/asset';
 import { PLAY_URL, TUTORIAL_URL } from '../data/site';
 
 // The hero's other four paintings, its portraits, and the Nexus Lord gallery
@@ -63,8 +64,8 @@ import { PLAY_URL, TUTORIAL_URL } from '../data/site';
  <div class="boundary"></div>
  <div class="film">
   <picture>
-   <source media="(max-aspect-ratio: 1/1)" srcset="/assets/film/ascension-tall.webp">
-   <img src="/assets/film/ascension-wide.webp" alt="Seris, Ascended, rises on wings of fire" loading="lazy">
+   <source media="(max-aspect-ratio: 1/1)" srcset={asset('film', 'ascension-tall.webp')}>
+   <img src={asset('film', 'ascension-wide.webp')} alt="Seris, Ascended, rises on wings of fire" loading="lazy">
   </picture>
   <video muted playsinline preload="none" aria-label="A match in play: two armies take the field and trade blows. The creatures of Corruption strike two of hers, who wither and fall to the dustrealm. Leylines blaze with holy light and pour it into Seris, and she Ascends. Her fallen soldiers rise from the dead and charge, and the enemies they strike burn away. Then Seris steps out of her card, wings spread."></video>
   <video class="film-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>

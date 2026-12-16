@@ -1,10 +1,11 @@
 import { makeGL,clamp,lerp,ss,eo,eio,camera,project,rnd,pose,keys,mul } from './gl.js';
+import { film, cut } from './time.js';
 const Q=new URLSearchParams(location.search),W=+(Q.get('w')??1920),H=+(Q.get('h')??1080),AR=W/H,TALL=AR<1;export const FPS=60;
 const g=makeGL(W,H);const px=(x,y)=>[x/1080,y/1080];const pick=(a,b)=>TALL?b:a;
 const img=async u=>createImageBitmap(await(await fetch(u)).blob(),{colorSpaceConversion:'none'});
 const ART={};for(const k of ['seris','valthorian','divine-call','resurrection','siege'])ART[k]=g.tex(await img('art/'+k+'.webp'));ART.mask=g.tex(await img('art/divine-call-mask.png'));ART.cut=g.tex(await img('art/divine-call-cut.png'));ART.lord=g.tex(await img('cards/lord.png'));ART.lordMask=g.tex(await img('cards/lord-mask.png'));const CARD={};for(const k of ['a2','a4','b1','b4'])CARD[k]=g.tex(await img('cards/'+k+'.png'));
 // the gameplay frame showing now
-let plate=null,plateKey='';const loadPlate=async(take,ms,max)=>{const f=Math.max(0,Math.min(max-1,Math.round(ms*FPS/1000))),k=take+'/'+String(f).padStart(4,'0');if(k===plateKey)return;const b=await img('plates/'+k+'.jpg');if(plate)g.free(plate);plate=g.tex(b);plateKey=k};
+let plate=null,plateKey='';/** The game is filmed faster than 60 frames a second, so that slowed to the film's pace every frame is a new one. */const PFPS=67.5;const loadPlate=async(take,ms,max)=>{const f=Math.max(0,Math.min(max-1,Math.round(ms*PFPS/1000+1e-3))),k=take+'/'+String(f).padStart(4,'0');if(k===plateKey)return;const b=await img('plates/'+k+'.jpg');if(plate)g.free(plate);plate=g.tex(b);plateKey=k};
 const counts={};const takeLen=async t=>counts[t]??=(await(await fetch('plates/'+t+'.json')).json()).frames;
 const GOLD=[1,.66,.24],RED=[1,.16,.08],BLUE=[.28,.42,1],WHITE=[1,.86,.62];
 let lit=null;const six=a=>{const L=(a??[]).slice(0,6);while(L.length<6)L.push([0,0,1,0,[0,0,0]]);return L},fill=(a,n)=>{const L=(a??[]).slice(0,n);while(L.length<n)L.push([0,0,1,0]);return L};
@@ -162,7 +163,7 @@ const idolPost=t=>{const s=t-HOME;return{bloom:.14+.02*Math.sin(6.2831853*4*(t-E
 const inView=(view,x,y)=>{const A=ART['divine-call'].w/ART['divine-call'].h;return[((x-view[0])*A/view[2])/AR+.5,.5+(y-view[1])/view[2]]};
 const mixv=(a,b,k)=>{const z=Math.exp(lerp(Math.log(a[2]),Math.log(b[2]),k)),q=Math.abs(a[2]-b[2])<1e-4?k:(a[2]-z)/(a[2]-b[2]);const w=lerp(k,q,.5);return[lerp(a[0],b[0],w),lerp(a[1],b[1],w),z]};
 let plateMs=0,raypt=[.5,.5];
-window.frame=async t=>{const S=SHOTS.find(x=>t>=x.a&&t<x.b)??SHOTS.at(-1);const s=t-S.a,L=S.b-S.a;plateMs=S.take?Math.round((S.from+s*1000)*FPS/1000)*1000/FPS:0;if(S.take)await loadPlate(S.take,S.ms?S.ms(s):S.from+s*1000,await takeLen(S.take));
+window.frame=async at=>{const t=cut(at),S=SHOTS.find(x=>t>=x.a&&t<x.b)??SHOTS.at(-1);const s=t-S.a,L=S.b-S.a;plateMs=S.take?Math.round((S.from+s*1000)*PFPS/1000+1e-3)*1000/PFPS:0;if(S.take)await loadPlate(S.take,S.ms?S.ms(s):S.from+s*1000,await takeLen(S.take));
  const n=S.n??1;for(let i=0;i<n;i++){const q=clamp(s+(n>1?(i/n-.5)*.55/FPS:0),0,L-1e-4);g.sub(i,n,()=>S.draw(q,q/L,S.a+q))}
  const p=S.post(s,s/L);const inn=ss(0,.5,t);g.finish({t,...p,expo:(p.expo??1)*inn})};
-window.FILM={END,LOOP,FPS,SHOTS:SHOTS.map(s=>[s.a,s.b])};window.ready=true;
+window.FILM={END:film(END),LOOP,FPS,SHOTS:SHOTS.map(s=>[film(s.a),film(s.b)])};window.ready=true;

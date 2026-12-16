@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import { asset } from '../data/asset';
 import { PLAY_URL } from '../data/site';
 import '../styles/pages.css';
 
@@ -53,7 +54,7 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
 </aside>
 <article class="guide" aria-label="Quickstart guide"><section class="rules-section" id="win"><h2>
 <span class="rules-num">1</span>Win the battle</h2>
-<a class="rule-card" href="/#lords"><img src="/assets/cards/seris.webp" width="822" height="1122" alt="Inspect Seris in the Nexus Lord gallery"></a><p>Your Nexus Lord shares your Life total, usually <strong>20 Life</strong>. Reduce the Enemy to 0 Life or force them to draw from an empty deck to win. Your Lord begins on the field, guides your deck and can Ascend. Lords never attack or block.</p></section>
+<a class="rule-card" href="/#lords"><img src={asset('cards', 'seris.webp')} width="822" height="1122" alt="Inspect Seris in the Nexus Lord gallery"></a><p>Your Nexus Lord shares your Life total, usually <strong>20 Life</strong>. Reduce the Enemy to 0 Life or force them to draw from an empty deck to win. Your Lord begins on the field, guides your deck and can Ascend. Lords never attack or block.</p></section>
 <section class="rules-section" id="deck"><h2>
 <span class="rules-num">2</span>Build your deck and set up</h2>
 <ul>
@@ -155,7 +156,7 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
 <p>Apply Resistance, then remove one <strong>Ward counter</strong> per point prevented, keeping any extras. For simultaneous sources, the warded creature’s controller chooses which damage to prevent.</p></section>
 <section class="rules-section" id="lord"><h2>
 <span class="rules-num">8</span>Your Nexus Lord</h2>
-<a class="rule-card second" href="/#lords"><img src="/assets/cards/seris-ascended.webp" alt="Seris after Ascension" width="822" height="1122" loading="lazy"></a><p>Your Lord has Intelligence (INT), Leadership (LDR) and <strong>one Lord Action</strong> per shared turn for its Edict or Ultimate.</p>
+<a class="rule-card second" href="/#lords"><img src={asset('cards', 'seris-ascended.webp')} alt="Seris after Ascension" width="822" height="1122" loading="lazy"></a><p>Your Lord has Intelligence (INT), Leadership (LDR) and <strong>one Lord Action</strong> per shared turn for its Edict or Ultimate.</p>
 <p><strong>Champion Edicts</strong> are a Champion’s printed activated Focus abilities. They leave the Lord Action available. You can use both Edicts on separate Actions. Either bars Concentrate, even if countered.</p>
 <p><strong>Ascend.</strong> When you meet the condition, put Ascension on the stack. Flip the Lord and apply its reward on resolution. Progress normally persists. Ascending never resets the Lord Action.</p>
 <p><strong>Signatures.</strong> Activated non-Ultimate Signatures normally use only a player Action and allow Concentrate. Ultimates use the Lord Action once per game, only after the turn you Ascend.</p></section>

@@ -1,6 +1,7 @@
 // The home page: the hero's five scenes, the Nexus Lord gallery and its
 // dialogs, sound cues, and the drifting lights over the hero painting.
 import './menu';
+import { asset } from '../data/asset';
 import { affinities, lords } from '../data/lords';
 import { PLAY_URL } from '../data/site';
 import { $, $$, icon, onBackdrop } from './dom';
@@ -37,7 +38,7 @@ let angle = 0;
 let turning = 0;
 
 const face = (id: string, back: boolean) =>
-  `<div class="face" data-id="${id}"><img loading="lazy" src="/assets/cards/${id}${back ? '-ascended' : ''}.webp" alt="${fullName(id)}${back ? ' • Ascended' : ''}"></div>`;
+  `<div class="face" data-id="${id}"><img loading="lazy" src="${asset('cards', `${id}${back ? '-ascended' : ''}.webp`)}" alt="${fullName(id)}${back ? ' • Ascended' : ''}"></div>`;
 
 // --- Hero
 /** Features an affinity's first Lord, in the hero and in the gallery below. */
@@ -157,7 +158,7 @@ function showLord(id: string, animate = true) {
   // Have the other side ready for the first flip.
   const otherFace = new Image();
   otherFace.fetchPriority = 'low';
-  otherFace.src = `/assets/cards/${id}-ascended.webp`;
+  otherFace.src = asset('cards', `${id}-ascended.webp`);
 }
 
 /** x and y in % of the card, rotation in degrees, scale, and how far back (0 front, 1 at the sides). */
