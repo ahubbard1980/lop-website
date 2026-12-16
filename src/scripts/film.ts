@@ -10,15 +10,15 @@
 import { $ } from './dom';
 
 /** Seconds into the film when it settles on Seris and the copy appears. */
-const SETTLED = 27.1;
+const SETTLED = 31.5;
 /** Where the film's picture ends and the loop carries on from it. The film's sound runs past this. */
-const RESTING = 30;
+const RESTING = 34.4;
 /** When to start fetching the loop, so that it's ready in time. */
-const FETCH_LOOP = 15;
+const FETCH_LOOP = 19;
 /** What Seris says, and when: shown on screen, as the film may start silent. */
 const LINES: [from: number, to: number, text: string][] = [
-  [12.3, 14.65, 'You who fell at Evershine…'],
-  [14.95, 16.4, 'Breathe.'],
+  [16.7, 19.05, 'You who fell at Evershine…'],
+  [19.35, 20.8, 'Breathe.'],
 ];
 
 /** `silenced`: has the visitor turned the site's sound off? */

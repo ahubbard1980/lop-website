@@ -4,7 +4,7 @@
 
 Everything here runs in an installed Chrome, with no other tools. Run the commands from this folder.
 
-1. **Film the game.** Start the game's dev server (`LoP-Simulator`, port 5173), then `node shoot.mjs armies,clash,fall,gather,ascend,rise,charge 9500`. The moves are in `shots.mjs`, and the starting boards in `stage.js`. This writes about 3 GB of frames to `plates/`, which git ignores.
+1. **Film the game.** Start the game's dev server (`LoP-Simulator`, port 5173), then `node shoot.mjs armies,clash,strike,gather,ascend,rise,charge 9500`. The moves are in `shots.mjs`, and the starting boards in `stage.js`. This writes about 3 GB of frames to `plates/`, which git ignores.
 2. **Copy the sounds** into `audio/`, from the game's `public/audio`: the files named in `sound.js`.
 3. **Look at stills** while changing `film.js` (the cut, cameras and light): `node look.mjs 2.8,15.6,20.6 stills.jpg 1920 1080 3 600`.
 4. **Render** the film and its closing loop, in both shapes: a few minutes in all. Use the hardware encoder: the software one leaves visible blocks in the dark scenes.
@@ -14,8 +14,10 @@ Everything here runs in an installed Chrome, with no other tools. Run the comman
    - `node render.mjs loop-tall.mp4 864 1080 1600000 h264 prefer-hardware 0 loop`
 5. **Install them**: copy them to `public/assets/film/` as `ascension-wide.mp4`, `ascension-tall.mp4`, `ascension-loop-wide.mp4` and `ascension-loop-tall.mp4`, then run `node poster.mjs` for the still frames.
 
-The cards that fly, strike and burn are pictures of the real ones, in `cards/`. If a card changes, take them again with `node cards.mjs 9500`. `art/divine-call-mask.png` says which parts of the closing painting move (`node mask.mjs` draws it).
+The cards that fly, strike, wither and burn are pictures of the real ones, in `cards/`. If a card changes, take them again with `node cards.mjs 9500`. `art/divine-call-mask.png` says which parts of the closing painting move (`node mask.mjs` draws it).
 
 Seris steps out of her own card because the card and the closing painting are the same picture. `node matte.mjs` cuts her out of the painting, and `node layers.mjs` lines the card up with it and marks what is frame and what is sword and shield. It works from two exports of the card, `lord-armed.png` (the real one) and `lord-open.png` (the same frame without the weapons). If it prints different numbers for `card -> painting`, copy them to `REG` in `film.js`.
 
-The film's picture ends at `END`, its sound runs on to the end of the music, and the loop is the next `LOOP` seconds, ending where it began. If the timing changes, update `SETTLED`, `RESTING` and `LINES` in `src/scripts/film.ts`.
+To change only the sound, such as `LEVEL` in `sound.js`, there is no need to draw it all again: `node sound.mjs wide.mp4 wide.pack` and `node sound.mjs tall.mp4 tall.pack` put a new mix on the last render, in seconds. Keep it quiet: the game itself plays at 4.5% volume.
+
+The film's picture ends at `END`, its sound runs on to the end of the music, and the loop is the next `LOOP` seconds, ending where it began. If the timing changes, update `SETTLED`, `RESTING`, `FETCH_LOOP` and `LINES` in `src/scripts/film.ts`.
