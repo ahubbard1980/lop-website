@@ -212,7 +212,7 @@ export const lords: Record<string, Lord> = {
       quote: "“If someone can change the laws of magic, so can I.”",
     },
     play: "Draw your second card of the turn to Learn 1. Peek at your next draw and decide whether to keep it on top or send it to the bottom.",
-    goal: "Learn on five different turns.",
+    goal: "Learn from a spell or another ability on five different turns.",
     payoff: "Your first Learn each turn readies a Leyline. With Brilliance, cast up to two noncreature spells from your top ten cards without paying Resonance.",
     ultimate: true,
   },
