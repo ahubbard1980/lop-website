@@ -18,14 +18,8 @@ const LINES: [from: number, to: number, text: string][] = [
   [14.95, 16.4, 'Breathe.'],
 ];
 
-interface SiteSound {
-  /** Has the visitor turned the site's sound on? */
-  on: () => boolean;
-  /** Silences the site's music while the film can be heard. */
-  hushMusic: (quiet: boolean) => void;
-}
-
-export function setUpFilm(site: SiteSound) {
+/** `siteSound`: has the visitor turned the site's sound on? */
+export function setUpFilm(siteSound: () => boolean) {
   const section = $('#how');
   const stage = $('.film', section);
   const video = $<HTMLVideoElement>('video', stage);
@@ -70,7 +64,6 @@ export function setUpFilm(site: SiteSound) {
     $('span:last-child', sound).textContent = video.muted ? 'Sound off' : 'Sound on';
     skip.hidden = state === 'still' || state === 'waiting';
     skip.textContent = state === 'settled' ? 'Replay' : 'Skip';
-    site.hushMusic(!video.muted && !video.paused);
   }
 
   /** The picture passes to the loop, which starts on the very next frame. */
@@ -94,7 +87,7 @@ export function setUpFilm(site: SiteSound) {
     if (finished) return;
     use(video, 'ascension');
     if (state !== 'settled') state = 'playing';
-    if (!chosen) video.muted = !site.on();
+    if (!chosen) video.muted = !siteSound();
     try {
       await video.play();
     } catch (e) {

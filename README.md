@@ -27,7 +27,7 @@ Astro, with no framework and no integrations. Pages are static HTML, and each lo
 - `src/scripts/`: `home.ts`, `lore.ts` and `rules.ts`, one per page, and the parts they share. `film.ts` plays the home page's film.
 - `src/styles/site.css` is on every page; `pages.css` is for Lore and Rules.
 - `film/`: how the home page's gameplay film is made. See its README.
-- `public/assets/`: fonts (with licences), artwork, cards, music and the two rules PDFs.
+- `public/assets/`: fonts (with licences), artwork, cards, the film and the two rules PDFs.
 
 ## Keeping it in step with the game
 

@@ -1,5 +1,5 @@
 // The home page: the hero's five scenes, the Nexus Lord gallery and its
-// dialogs, music and cues, and the drifting lights over the hero painting.
+// dialogs, sound cues, and the drifting lights over the hero painting.
 import './menu';
 import { affinities, lords } from '../data/lords';
 import { PLAY_URL } from '../data/site';
@@ -385,12 +385,9 @@ function markCurrent() {
 addEventListener('scroll', markCurrent, { passive: true });
 markCurrent();
 
-// --- Sound: off until the visitor turns it on
+// --- Sound: chimes on the cards, and the film's own. Off until the visitor turns it on
 let audible = false;
 let context: AudioContext | undefined;
-let fade = 0;
-const music = $<HTMLAudioElement>('#music');
-const MUSIC_VOLUME = 0.48;
 
 const CUES = {
   flip: [293.66, 440, 587.33],
@@ -423,41 +420,19 @@ function soundState(on: boolean) {
   $('#soundLabel').textContent = on ? 'Sound on' : 'Sound off';
 }
 
-$('#sound').onclick = async () => {
-  clearInterval(fade);
+$('#sound').onclick = () => {
   if (audible) {
-    music.pause();
     soundState(false);
     context?.suspend();
     return;
   }
-  try {
-    if (window.AudioContext) context ??= new AudioContext();
-    context?.resume();
-    music.volume = 0;
-    await music.play();
-    soundState(true);
-    fade = window.setInterval(() => {
-      music.volume = Math.min(MUSIC_VOLUME, music.volume + 0.025);
-      if (music.volume >= MUSIC_VOLUME) clearInterval(fade);
-    }, 50);
-  } catch {
-    soundState(false);
-    $('#soundLabel').textContent = 'Retry sound';
-  }
+  if (window.AudioContext) context ??= new AudioContext();
+  context?.resume();
+  soundState(true);
+  cue('scene');
 };
 
-// The film has its own soundtrack, so the music waits while it can be heard.
-let hushed = false;
-setUpFilm({
-  on: () => audible,
-  hushMusic: (quiet) => {
-    if (quiet === hushed) return;
-    hushed = quiet;
-    if (quiet) music.pause();
-    else if (audible) music.play().catch(() => {});
-  },
-});
+setUpFilm(() => audible);
 
 // --- Lights: they drift apart from the painting, in each affinity's own color
 const canvas = $<HTMLCanvasElement>('#sparks');
