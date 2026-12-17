@@ -1,11 +1,17 @@
 // The home page: the hero's five scenes, the Nexus Lord gallery and its
-// dialogs, sound cues, and the drifting lights over the hero painting.
+// dialogs, and the hero's living paintings.
 import './menu';
 import { asset } from '../data/asset';
 import { affinities, lords } from '../data/lords';
-import { PLAY_URL } from '../data/site';
+import { playAsUrl } from '../data/site';
+import { bringToLife } from '../living/card';
+import { drawAir } from '../living/heroAir';
+import { liveHero } from '../living/heroArt';
+import { setUpAscension } from './ascension';
 import { $, $$, icon, onBackdrop } from './dom';
 import { setUpFilm } from './film';
+import { setUpInspector } from './inspector';
+import { chimesOn, cue, hush, isSilenced, onSound, readyVoice, setSound, soundAscension } from './sound';
 
 const fullName = (id: string) => `${lords[id].name}, ${lords[id].title}`;
 
@@ -57,7 +63,8 @@ function chooseScene(i: number) {
   }
   lead = i;
   const a = affinities[i];
-  $$('.panorama').forEach((pic, n) => pic.classList.toggle('active', i === n));
+  $$('#paintings img').forEach((pic, n) => pic.classList.toggle('active', i === n));
+  art?.show(a.cast[0]);
   $$('.portrait').forEach((p, n) => p.setAttribute('aria-pressed', String(i === n)));
   hero.style.setProperty('--tint', a.tint);
   $('#sceneName').textContent = fullName(a.cast[0]);
@@ -70,7 +77,7 @@ function chooseAffinity(i: number) {
   activeAffinity = i;
   const a = affinities[i];
   gallery.style.setProperty('--sigil', a.tint);
-  gallery.style.setProperty('--land', `url(/assets/art/${a.id}.webp)`);
+  gallery.style.setProperty('--land', `url(${asset('art', `${a.id}.webp`)})`);
   $$('#affinities button').forEach((btn, n) => btn.setAttribute('aria-pressed', String(n === i)));
   $('#roster').replaceChildren(
     ...a.cast.map((id) => {
@@ -153,7 +160,9 @@ function showLord(id: string, animate = true) {
     stopTurning();
     angle = at * 120;
   }
+  wake();
   updateSummary();
+  readyVoice(id);
 
   // Have the other side ready for the first flip.
   const otherFace = new Image();
@@ -245,7 +254,23 @@ function updateSummary() {
   $('#description').innerHTML =
     `<h3>${name}<span>${title}</span></h3><p>${story}</p><blockquote>${quote}</blockquote>` +
     `<div class="label">${ascended ? 'Ascended' : 'How to ascend'}</div><p style="margin-top:2px">${ascended ? unlock : goal}</p>`;
-  $('#flip span').textContent = ascended ? 'Show original side' : 'Show Ascended side';
+  $('#flip span').textContent = ascended ? 'Show original side' : `Ascend ${name}`;
+  $('#flip use').setAttribute('href', ascended ? '#turn-symbol' : '#spark');
+  $('#deck span').textContent = `Play as ${name}`;
+  $<HTMLAnchorElement>('#deck').href = playAsUrl(chosenLord);
+  gallery.classList.toggle('awakened', ascended);
+}
+
+/** Stops the painting on the gallery's card, when it's moving. */
+let sleep: (() => void) | undefined;
+let galleryInView = false;
+
+/** An Ascended card's painting moves while it can be seen, and nothing covers it. */
+function wake() {
+  sleep?.();
+  sleep = undefined;
+  if (!ascended || !galleryInView || reduced() || viewer.open || ascension.isOpen()) return;
+  sleep = bringToLife($('.chosen', fan).lastElementChild as HTMLElement, chosenLord);
 }
 
 /** Turns a card over: the old face swings away as the new one swings in. */
@@ -280,28 +305,39 @@ function turnOver(el: HTMLElement, id: string, back: boolean) {
   el.classList.add('shine');
 }
 
-/** Flips the chosen Lord, in the gallery and in the large view if it's open. */
-function flipLord() {
+/** Flips the gallery's card. */
+function flipLord(chime = true) {
   ascended = !ascended;
-  cue('flip');
-  turnOver($('.chosen', fan), chosenLord, ascended);
-  updateSummary();
-  if (viewer.open && document.querySelector('#bigCard')) {
-    turnOver($('#bigCard'), chosenLord, ascended);
-    $('#flipLarge span').textContent = $('#flip span').textContent;
-    $('#largeSummary').textContent = largeSummary();
+  if (chime) {
+    hush();
+    if (!ascended) cue('flip');
+    else if (chimesOn()) soundAscension(chosenLord, undefined, true);
   }
+  turnOver($('.chosen', fan), chosenLord, ascended);
+  wake();
+  updateSummary();
 }
 
-$('#flip').onclick = flipLord;
+const ascension = setUpAscension({ reduced, face, onClose: () => (wake(), $('#flip').focus({ preventScroll: true })) });
+const showLarge = () => {
+  openInspector(chosenLord, ascended);
+  wake();
+};
+$('#flip').onclick = () => {
+  if (ascended) return flipLord();
+  const from = $('.chosen', fan).getBoundingClientRect();
+  // The Ascension has its own sound.
+  flipLord(false);
+  ascension.open(chosenLord, from);
+  wake();
+};
 $('#inspect').onclick = showLarge;
-$('#deck').onclick = () => showDeck(chosenLord);
 $('#sceneName').onclick = () => chooseAffinity(lead);
 
 // The hero's portraits and paintings, and the gallery's affinity buttons.
 affinities.forEach((a, i) => {
   const lord = a.cast[0];
-  const art = `/assets/art/${lord}.webp`;
+  const art = asset('art', `${lord}.webp`);
   const portrait = document.createElement('button');
   portrait.className = 'portrait';
   portrait.style.cssText = `--thumb:url(${art});--zoom:${a.zoom};--pos:${a.pos}`;
@@ -323,6 +359,7 @@ affinities.forEach((a, i) => {
   if (!i) return;
   const img = new Image();
   img.className = 'panorama';
+  img.dataset.lord = lord;
   img.alt = '';
   img.decoding = 'async';
   img.fetchPriority = 'low';
@@ -348,30 +385,12 @@ viewer.addEventListener('click', (e) => {
   if (onBackdrop(viewer, e)) viewer.close();
 });
 
-const largeSummary = () => lords[chosenLord][ascended ? 'payoff' : 'play'];
-
-function showLarge() {
-  openModal(
-    `<h2 id="dialog-title">${fullName(chosenLord)}</h2>` +
-      `<button id="bigCard" class="card chosen" aria-label="Turn card over">${face(chosenLord, ascended)}</button>` +
-      `<button class="link-button" id="flipLarge">${icon('turn-symbol')}<span>${$('#flip span').textContent}</span></button>` +
-      `<p id="largeSummary" class="modal-text" aria-live="polite">${largeSummary()}</p>` +
-      '<small>Playtest artwork • See the game client for current card text.</small>',
-    'inspection',
-  );
-  $('#bigCard').onclick = flipLord;
-  $('#flipLarge').onclick = flipLord;
-}
-
-function showDeck(id: string) {
-  openModal(
-    `<div class="kicker"><i></i>Starter deck<i></i></div><h2 id="dialog-title">${fullName(id)}</h2>` +
-      `<div class="mini-card card">${face(id, false)}</div>` +
-      `<p class="modal-text">In the game client, choose <strong>Starter Deck</strong>, then select <strong>${fullName(id)}</strong>. Use <strong>Goldfish</strong> to practice solo or <strong>Online</strong> to play a friend with a room code.</p>` +
-      `<a class="action gold" target="_blank" rel="noopener" href="${PLAY_URL}">${icon('swords')}Open game client</a>`,
-    'deck-modal',
-  );
-}
+const openInspector = setUpInspector({ viewer, panel, openModal, reduced, face, turnOver, turned: (back) => back !== ascended && flipLord() });
+viewer.addEventListener('close', wake);
+new IntersectionObserver(([entry]) => {
+  galleryInView = entry.isIntersecting;
+  wake();
+}).observe(fan);
 
 // --- Navigation: marks the section in view
 const localLinks = $$<HTMLAnchorElement>('#nav a[href^="#"]');
@@ -386,90 +405,28 @@ function markCurrent() {
 addEventListener('scroll', markCurrent, { passive: true });
 markCurrent();
 
-// --- Sound: chimes on the cards, off until the visitor turns them on. Turning them off silences the film too
-let audible = false;
-let silenced = false;
-let context: AudioContext | undefined;
-
-const CUES = {
-  flip: [293.66, 440, 587.33],
-  scene: [146.83, 220, 440],
-  card: [220, 330],
-};
-
-/** A soft chime of two or three notes, one after the other. */
-function cue(kind: keyof typeof CUES) {
-  if (!audible || !context) return;
-  const ctx = context;
-  CUES[kind].forEach((freq, i) => {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    const t = ctx.currentTime + 0.074 * i;
-    osc.frequency.value = freq;
-    osc.type = 'sine';
-    gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(0.033, t + 0.032);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.12);
-    osc.connect(gain).connect(ctx.destination);
-    osc.start(t);
-    osc.stop(t + 1.13);
-  });
-}
-
-function soundState(on: boolean) {
-  audible = on;
-  $('#sound').setAttribute('aria-pressed', String(on));
-  $('#soundLabel').textContent = on ? 'Sound on' : 'Sound off';
-}
-
+// --- Sound
+onSound(() => {
+  $('#sound').setAttribute('aria-pressed', String(chimesOn()));
+  $('#soundLabel').textContent = chimesOn() ? 'Sound on' : 'Sound off';
+});
 $('#sound').onclick = () => {
-  silenced = audible;
-  if (audible) {
-    soundState(false);
-    context?.suspend();
-    return;
-  }
-  if (window.AudioContext) context ??= new AudioContext();
-  context?.resume();
-  soundState(true);
+  setSound(!chimesOn());
   cue('scene');
 };
 
-setUpFilm(() => silenced);
+setUpFilm(isSilenced);
 
-// --- Lights: they drift apart from the painting, in each affinity's own color
+// --- The hero's moving painting, and what's in its air
+const art = liveHero($('#paintings'), (lord) => $<HTMLImageElement>(`img[data-lord="${lord}"]`, $('#paintings')));
 const canvas = $<HTMLCanvasElement>('#sparks');
 const ctx = canvas.getContext('2d')!;
 let width = 0;
 let height = 0;
 let visible = true;
 let frame = 0;
-let elapsed = 0;
+let elapsed = 20;
 let last = 0;
-
-const lights = affinities.map(({ tint }) => {
-  const sprite = document.createElement('canvas');
-  sprite.width = sprite.height = 28;
-  const g = sprite.getContext('2d')!;
-  const bloom = g.createRadialGradient(14, 14, 1, 14, 14, 13);
-  bloom.addColorStop(0, tint + 'bd');
-  bloom.addColorStop(0.36, tint + '57');
-  bloom.addColorStop(1, tint + '00');
-  g.fillStyle = bloom;
-  g.fillRect(0, 0, 28, 28);
-  g.fillStyle = tint;
-  g.beginPath();
-  g.ellipse(14, 14, 2.1, 3.7, 0.7, 0, Math.PI * 2);
-  g.fill();
-  return sprite;
-});
-const particles = Array.from({ length: 118 }, () => ({
-  x: Math.random(),
-  y: Math.random(),
-  s: 0.35 + Math.random() ** 2 * 1.7,
-  speed: 6 + Math.random() * 20,
-  t: 6.28 * Math.random(),
-}));
 
 function sizeCanvas() {
   width = hero.clientWidth;
@@ -483,19 +440,7 @@ function sizeCanvas() {
 }
 
 function drawLights() {
-  ctx.clearRect(0, 0, width, height);
-  // Arcane's fall like snow; the others rise.
-  const direction = affinities[lead].id === 'arcane' ? 1 : -1;
-  for (const p of particles.slice(0, Math.ceil(width / 10))) {
-    const y = (p.y * height + direction * elapsed * p.speed + height * 1000) % height;
-    const x = (p.x * width + Math.sin(elapsed * 0.45 + p.t) * 13 + elapsed * p.speed * 0.38 + width) % width;
-    const edge = Math.min(1, y / 130, (height - y) / 65);
-    // Fainter behind the title and copy.
-    const strength = x < width * 0.5 && y < height * 0.67 ? 0.21 : 0.9;
-    ctx.globalAlpha = (0.53 + Math.sin(elapsed * 1.5 + p.t) * 0.42) * strength * edge;
-    const r = p.s * 4.2;
-    ctx.drawImage(lights[lead], x - r, y - r, r * 2, r * 2);
-  }
+  drawAir(ctx, affinities[lead].id, width, height, elapsed);
 }
 
 function tick(now: number) {
@@ -503,21 +448,23 @@ function tick(now: number) {
     frame = 0;
     return;
   }
-  if (now - last > 32) {
-    elapsed += Math.min(0.07, (now - last) / 1000);
+  if (now - last > 11) {
+    elapsed += Math.min(0.05, (now - last) / 1000);
     last = now;
     drawLights();
   }
   frame = requestAnimationFrame(tick);
 }
 
-/** Starts the lights if they should be moving, and shows the pause button's state. */
+/** Starts the hero if it should be moving, and shows the pause button's state. */
 function run() {
   const pause = $('button.pause');
   document.body.classList.toggle('paused', paused);
   pause.setAttribute('aria-pressed', String(paused));
   pause.setAttribute('aria-label', (paused ? 'Resume' : 'Pause') + ' atmospheric effects');
-  if (!frame && !paused && visible && !document.hidden) frame = requestAnimationFrame(tick);
+  const going = !paused && visible && !document.hidden;
+  art?.move(going);
+  if (!frame && going) frame = requestAnimationFrame(tick);
 }
 
 $('button.pause').onclick = () => {

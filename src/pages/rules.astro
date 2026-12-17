@@ -26,14 +26,14 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
   page="rules"
   title="Quickstart | Rules • Leylines of Power"
   description="Learn the shared turn, deckbuilding, Resonance, Focus and Ascension. Includes the full v2.3 Quickstart and comprehensive rules PDFs."
-  preloadImage="/assets/art/ley-road.webp"
+  preloadImage={asset('art', 'ley-road.webp')}
   bodyClass="rules-page"
 >
   <Fragment slot="symbols">
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5" stroke="currentColor" stroke-width="1.6" fill="none"/></symbol>
   </Fragment>
 <section class="rules-cover">
- <img src="/assets/art/ley-road.webp" class="cover-art" alt="A glowing Leyline winds through the hills below an ivory city." fetchpriority="high">
+ <img src={asset('art', 'ley-road.webp')} class="cover-art" alt="A glowing Leyline winds through the hills below an ivory city." fetchpriority="high">
  <div class="wrap">
   <div class="kicker">Awakening　 /　 Rules v2.3</div>
   <h1>How to Play</h1>
@@ -65,7 +65,7 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
 </ul></section>
 <section class="rules-section" id="resources"><h2>
 <span class="rules-num">3</span>Your two resources</h2>
-<div class="rule-art"><img src="/assets/art/divinity.webp" alt="Dawn over the Leylines of Divinity" loading="lazy"></div><p><strong>Resonance</strong> pays for cards and abilities. Channel while paying a Resonance cost or when a card directs you to. Keep any extra in your pool for the rest of the shared turn. Unspent Resonance disappears at Turn Reset.</p>
+<div class="rule-art"><img src={asset('art', 'divinity.webp')} alt="Dawn over the Leylines of Divinity" loading="lazy"></div><p><strong>Resonance</strong> pays for cards and abilities. Channel while paying a Resonance cost or when a card directs you to. Keep any extra in your pool for the rest of the shared turn. Unspent Resonance disappears at Turn Reset.</p>
 <p>To cast a card, control a matching Leyline, even if exhausted. Unrestricted Prismatic cards accept any Leyline. Pay with Resonance from any source unless specified.</p>
 <p><strong>Focus</strong> stays between turns. In the Concentrate Phase, use ready Leylines that match your Lord’s Affinity and have a Concentrate ability. Follow printed exceptions and costs. A Leyline normally exhausts to Channel or Concentrate and must ready before doing both.</p>
 <p><strong>Choose for the turn.</strong> You cannot both Concentrate and activate an Edict or Ultimate in the same shared turn. This includes Champion Edicts.</p>
@@ -133,7 +133,7 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
 </table></div></section>
 <section class="rules-section" id="combat"><h2>
 <span class="rules-num">6</span>Combat</h2>
-<div class="rule-art"><img src="/assets/art/standard.webp" alt="Lumoria’s standard on the battlefield" loading="lazy"></div><p>Each player has <strong>one combat per shared turn</strong>. Use it as your Action or immediately after a noncombat Action. You need a legal attacker to declare combat. Choosing zero attackers still spends combat and creates no attack trigger.</p>
+<div class="rule-art"><img src={asset('story', 'siege.webp')} alt="Seris leads Lumoria’s archers as the first barrage rises" loading="lazy"></div><p>Each player has <strong>one combat per shared turn</strong>. Use it as your Action or immediately after a noncombat Action. You need a legal attacker to declare combat. Choosing zero attackers still spends combat and creates no attack trigger.</p>
 <ol>
 <li>
 <strong>Declare attackers immediately.</strong> Choose all attackers together. They must be ready and eligible. Exhaust them unless exempt. Each creature can attack only once per turn, even if readied, unless a card allows another attack.</li>

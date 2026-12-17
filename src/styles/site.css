@@ -66,7 +66,7 @@ header nav a.current::before{content:"";position:absolute;bottom:-3px;left:calc(
 .panorama.active{opacity:1}
 /* Frame the spellcasting claw between the title and Xalith. */
 @media(min-width:741px) {
- #paintings .panorama:nth-child(5){
+ #paintings .panorama[data-lord=xalith]{
     inset:0 auto auto 12.5%;width:104%;height:auto;
     mask-image:linear-gradient(90deg,transparent,#000 34%),linear-gradient(#000 75%,transparent 100%);
     mask-composite:intersect;
@@ -75,7 +75,7 @@ header nav a.current::before{content:"";position:absolute;bottom:-3px;left:calc(
     content:"";position:absolute;inset:-5%;background:radial-gradient(ellipse at 73% 50%,#48223b 0%,#19142d 54%,#0a0f1a 80%);
     opacity:0;transition:opacity .86s
  }
- #paintings:has(.panorama:nth-child(5).active):before{opacity:1}
+ #paintings:has(.panorama[data-lord=xalith].active):before{opacity:1}
 }
 .shade{z-index:-2;background:linear-gradient(90deg,#080e1bdd 0%,#090f1c7d 30%,transparent 60%),linear-gradient(0deg,#070c15 0%,#070b14c7 7%,#070b1400 34%),radial-gradient(ellipse 46% 68% at 22% 60%,#090f1c65,transparent 75%)}
 #sparks{z-index:-1}
@@ -128,12 +128,12 @@ button.pause[aria-pressed=true] i{height:0;width:0;border-width:7px 0 7px 10px;b
 .boundary:before,.boundary:after{position:absolute;content:"";left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);border:1px solid #c59c56;background:#151820;width:13px;height:13px}
 .boundary:after{width:6px;height:6px;background:#ffdb87;box-shadow:0 0 13px #ffa83f}
 .wrap{max-width:1380px;width:87%;margin:auto}
-.lords,.final{padding:clamp(72px,6.2vw,120px) 0 clamp(82px,7vw,150px)}
+.lords{padding:clamp(72px,6.2vw,120px) 0 clamp(82px,7vw,150px)}
 .lords{background:radial-gradient(ellipse at 50% 2%,#182333a8,transparent 62%),#090e16}
 .lords:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--land) center 54%/cover;opacity:.12;mask-image:linear-gradient(transparent,#000 56%,transparent)}
-.section-head,.final,.chronicle{text-align:center}
-.section-head>p,.final p,.chronicle p,.info p,.modal-text{font-size:clamp(1.085rem,1.32vw,1.27rem);line-height:1.55;color:#d0d1d4;text-wrap:pretty}
-.section-head>p,.final p,.chronicle p{margin:16px auto 0;max-width:39em;text-wrap:balance}
+.section-head,.chronicle{text-align:center}
+.section-head>p,.chronicle p,.info p{font-size:clamp(1.085rem,1.32vw,1.27rem);line-height:1.55;color:#d0d1d4;text-wrap:pretty}
+.section-head>p,.chronicle p{margin:16px auto 0;max-width:39em;text-wrap:balance}
 h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;text-wrap:balance}
 h2{font-size:clamp(2.8rem,4.1vw,4.9rem);line-height:1.14;color:#fff0d2;letter-spacing:-.024em}
 h3{font-size:clamp(2rem,3.1vw,3.65rem);line-height:1.1;font-weight:700;color:#ffedc7}
@@ -188,11 +188,16 @@ h3{font-size:clamp(2rem,3.1vw,3.65rem);line-height:1.1;font-weight:700;color:#ff
 .lore{display:flex;align-items:center;min-height:clamp(530px,45vw,850px);background:linear-gradient(90deg,#080d1500 20%,#0b10197d 48%,#070d17d6 86%),linear-gradient(#080d1544,transparent 55%,#080d15a6),url(/assets/art/evershine.webp) center 44%/cover}
 .chronicle{width:50%;margin-left:auto;max-width:620px;text-shadow:0 2px 14px black}
 .chronicle p{font-family:Georgia,"Times New Roman",serif;color:#f8f1e9;line-height:1.75;margin-top:24px;max-width:29em}
-.chronicle .action,.final .action{margin-top:32px}
-.final{background:radial-gradient(ellipse at 50% 20%,#2030447d,transparent 65%),#0b101a;padding-inline:20px}
-.final p{max-width:34em}
-.final strong{color:#ffedce;font-weight:400}
-.large-crest{width:116px;margin:0 auto 30px;filter:drop-shadow(0 0 23px #ecb4514a)}
+.chronicle .action{margin-top:32px}
+.battle{display:flex;align-items:center;min-height:max(36vw,560px);background:#12132a;overflow:hidden}
+.battle>img{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.battle:after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,#0b101a);pointer-events:none}
+.invitation{width:34%;margin-left:44%;padding-block:56px;text-align:center;text-shadow:0 2px 9px #000}
+.invitation blockquote{font:italic clamp(1.06rem,1.5vw,1.7rem)/1.45 Georgia,serif;margin:0 auto 13px;max-width:17em;color:#ffedcc;text-wrap:balance}
+.invitation .kicker{margin-bottom:24px;font-size:.86rem}
+.invitation h2 em{display:block}
+.invitation p{max-width:24em;margin:20px auto 26px;font-size:clamp(1.05rem,1.32vw,1.44rem);line-height:1.47;color:#e2e0e6;text-wrap:balance}
+.invitation .link-button{display:block;width:fit-content;margin:18px auto 0}
 footer{padding-block:36px;font-size:.88rem;color:#bbb7b0;border-top:1px solid var(--line);gap:22px;flex-wrap:wrap}
 footer nav{gap:23px}
 footer nav a{font-size:.84rem}
@@ -208,13 +213,6 @@ dialog::backdrop{background:#02050adb;backdrop-filter:blur(7px)}
 .close:focus-visible{outline-offset:0;outline-width:1px}
 #modal{text-align:center;padding:46px 45px}
 dialog h2{font-size:clamp(2rem,3.3vw,3.16rem);margin:0 auto}
-dialog.inspection h2{font-size:clamp(1.55rem,2vw,2.3rem);margin:0 auto 24px}
-.inspection #modal{padding:32px 34px 26px}
-#bigCard{width:min(39vh,88%,440px);margin:0 auto 14px;box-shadow:0 7px 22px #020813b8}
-#largeSummary{font-size:.96rem;margin:10px auto;max-width:440px}
-.inspection small{color:#b9b9b8;font-size:.8rem}
-.mini-card{width:min(48%,25vh);margin:25px auto;box-shadow:0 6px 20px #000b}
-.modal-text strong{color:var(--gold);font-weight:400}
 #modal .action{margin-top:28px}
 @media(min-aspect-ratio:19/10) and (min-width:1050px){
  .hero{height:clamp(610px,calc(100svh - var(--bar)),53vw);min-height:43vw}
@@ -285,9 +283,9 @@ dialog.inspection h2{font-size:clamp(1.55rem,2vw,2.3rem);margin:0 auto 24px}
  .hero{height:clamp(752px,calc(100svh - var(--bar)),960px);--pic:clamp(41px,10.7vw,51px);background:#080d17}
  #paintings{height:53%;mask-image:linear-gradient(black 60%,transparent 100%)}
  .panorama{object-position:78% 25%}
- .panorama:nth-child(3){object-position:74% 25%}
- #paintings .panorama:nth-child(5){object-position:63% 25%;height:min(100%,87vw);mask-image:linear-gradient(black 75%,transparent)}
- .panorama:nth-child(4){object-position:89% 25%}
+ .panorama[data-lord=seralyth]{object-position:74% 25%}
+ #paintings .panorama[data-lord=xalith]{object-position:63% 25%;height:min(100%,87vw);mask-image:linear-gradient(black 75%,transparent)}
+ .panorama[data-lord=elowen]{object-position:89% 25%}
  .shade{background:linear-gradient(0deg,#070c15 0%,#070b148f 28%,transparent 70%),radial-gradient(ellipse 120% 45% at 50% 72%,#2b3a5126,transparent)}
  .hero-copy{left:50%;top:52%;width:min(91%,466px);transform:translate(-50%,-29%)}
  .hero h1{width:min(90%,39svh);min-width:270px}
@@ -310,8 +308,8 @@ dialog.inspection h2{font-size:clamp(1.55rem,2vw,2.3rem);margin:0 auto 24px}
  .kicker{font-size:.8rem;gap:18px}
  .kicker i{width:44px}
  h2{font-size:clamp(1.9rem,7.6vw,3.3rem)}
- .section-head p,.final p,.chronicle p{font-size:1rem;padding:0 6px}
- .lords,.final{padding-block:60px}
+ .section-head p,.chronicle p{font-size:1rem;padding:0 6px}
+ .lords{padding-block:60px}
  .affinities{width:100%;justify-content:space-between;gap:0;margin-top:24px}
  .affinities button{font-size:clamp(.67rem,2.8vw,1.08rem);flex-direction:column;padding:12px 3px;gap:6px}
  .affinities button svg{height:29px;width:29px}
@@ -327,14 +325,13 @@ dialog.inspection h2{font-size:clamp(1.55rem,2vw,2.3rem);margin:0 auto 24px}
  .info p{margin-top:12px}
  .info .label{margin-top:15px}
  .showpiece{margin-top:28px}
- .lore{align-items:flex-end;padding-bottom:60px;min-height:610px;background:linear-gradient(transparent 20%,#080d16d9 59%,#080d16 100%),url(/assets/art/evershine.webp) 26% top/auto 70% no-repeat,#080d16}
- .chronicle{width:92%;margin:auto}
+ .lore{align-items:flex-end;padding-bottom:60px;min-height:610px;background:linear-gradient(transparent 20%,#080d16d9 59%,#080d16 69%),url(/assets/art/evershine.webp) 26% top/auto 70% no-repeat,#080d16}
+ .lore .wrap{margin-block:0}.chronicle{width:92%;margin:0 auto}
  .chronicle p{padding:0}
  footer{flex-direction:column;gap:18px}
  footer nav{order:1}
  footer div{order:2}
- #modal,.inspection #modal{padding:46px 20px 28px}
- .modal-text{font-size:1rem}
+ #modal{padding:46px 20px 28px}
  .close{margin-right:6px;top:5px}
 }
 @media(max-width:370px){
@@ -428,7 +425,7 @@ footer .small-logo{font-size:1rem}
  #sceneName{font-size:clamp(.97rem,4.2vw,1.28rem);gap:8px}
  #sceneName:after,#sceneName:before{width:21px}
  .hero h1{min-width:235px}
- .section-head>p,.final p,.info p{font-size:1.08rem}
+ .section-head>p,.info p{font-size:1.08rem}
  .kicker{letter-spacing:.15em}
  #description h3{font-size:clamp(2.2rem,8vw,3rem)}
 }
@@ -488,7 +485,7 @@ h2 em{word-spacing:.055em}
 .film-sound[aria-pressed=false] .waves:after{content:"";position:absolute;width:25px;height:1px;background:#ffe2a7;transform:rotate(-45deg);box-shadow:0 0 0 1px #0a101e;left:-3px}
 .film-toggle i{width:10px;height:14px;border:solid currentColor;border-width:0 3px}
 .film-toggle[data-icon=play] i{height:0;width:0;border-width:7px 0 7px 10px;border-color:transparent transparent transparent currentColor}
-.film-line{position:absolute;z-index:1;left:0;right:0;bottom:clamp(66px,9%,104px);padding:0 24px;text-align:center;font:600 clamp(1.15rem,2vw,2rem) Cinzel,Georgia,serif;color:#fff3d6;text-shadow:0 2px 4px #000,0 0 22px #000,0 0 44px #000;opacity:0;transition:opacity .45s}
+.film-line{text-wrap:balance;position:absolute;z-index:1;left:0;right:0;bottom:clamp(66px,9%,104px);padding:0 24px;text-align:center;font:600 clamp(1.15rem,2vw,2rem) Cinzel,Georgia,serif;color:#fff3d6;text-shadow:0 2px 4px #000,0 0 22px #000,0 0 44px #000;opacity:0;transition:opacity .45s}
 .film-line.spoken{opacity:1}
 .witness{padding:44px var(--edge) 60px;text-align:center}
 .witness h2{margin:0 auto}
@@ -521,3 +518,11 @@ h2 em{word-spacing:.055em}
 @media(max-aspect-ratio:1/1){.film[class]{aspect-ratio:4/5}}
 @media(min-width:741px) and (max-aspect-ratio:1/1){.film[class]{max-height:62svh}.film :is(img,video){object-position:50% 30%}}
 @media(max-width:740px) and (min-aspect-ratio:1/1){.film[class]{aspect-ratio:16/9}}
+
+/* The closing panorama: on narrow screens it sits above the invitation, whole, so both commanders stay in view. */
+@media(max-width:1180px){.invitation{width:40%;margin-left:43%}}
+@media(max-width:860px){
+ .battle{display:block;min-height:0}
+ .battle>img{position:static;height:auto;aspect-ratio:1902/827;mask-image:linear-gradient(#000 82%,transparent)}
+ .invitation{width:min(92%,465px);margin:-2vw auto 0;padding-block:0 64px}
+}

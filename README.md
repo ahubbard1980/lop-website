@@ -24,7 +24,9 @@ Astro, with no framework and no integrations. Pages are static HTML, and each lo
 - `src/layouts/BaseLayout.astro`: the page shell, with title, description, preloads, header and footer.
 - `src/components/`: the header, footer and icons, plus the Lore page's paintings, portraits and ornaments.
 - `src/data/lords.ts`: the five affinities and the 15 Nexus Lords, with the lore and summaries shown in the gallery.
-- `src/scripts/`: `home.ts`, `lore.ts` and `rules.ts`, one per page, and the parts they share. `film.ts` plays the home page's film.
+- `src/scripts/`: `home.ts`, `lore.ts` and `rules.ts`, one per page, and the parts they share. `film.ts` plays the home page's film, `ascension.ts` the full-screen Ascensions, `inspector.ts` the card up close, and `sound.ts` every sound but the film's.
+- `src/living/`: what makes the pictures move. `heroArt.ts` and `heroScenes.ts` move the hero's paintings, `heroAir.ts` draws what drifts in front of them, `card.ts` brings an Ascended card to life, and `cardLight.ts` lights a card's frame. `specs.ts` and `paintingMotion.ts` are copied from the game: don't edit them here.
+- `scripts/`: tools that make picture files, run by hand. Run `node scripts/make-hero-motion.mjs <lord>` if a hero painting changes, `node scripts/make-card-relief.mjs` if a card frame changes, and `node scripts/sync-living-art.mjs` if the game's living cards change.
 - `src/styles/site.css` is on every page; `pages.css` is for Lore and Rules.
 - `film/`: how the home page's gameplay film is made. See its README.
 - `public/assets/`: fonts (with licences), artwork, cards, the film and the two rules PDFs.
@@ -36,8 +38,10 @@ These are copies, and nothing updates them automatically:
 - Card images: `public/assets/cards/<lord>.webp` and `<lord>-ascended.webp`.
 - Lord summaries: `src/data/lords.ts`.
 - The film: `public/assets/film/`, filmed from the real game.
+- The Nexus Lords' voices: `public/assets/voice/`, from the game. Their captions, loudness and timing are in `src/scripts/sound.ts`.
+- The sounds of Ascending: `public/assets/voice/ascend-<affinity>.m4a`, made with ElevenLabs, with the game's own ascend sounds mixed in (all but Divinity).
 
-Browsers keep everything in `/assets` for a year. Cards and film files get a new address when they change (`src/data/asset.ts`), so use `asset()` for them. If you replace any other picture, give it a new file name.
+Browsers keep everything in `/assets` for a year. Paintings in `art/`, cards and film files get a new address when they change, as long as the page uses `asset()` (`src/data/asset.ts`). The stylesheets and the Rules page still use plain addresses: if you replace a picture they use, give it a new file name.
 
 Also:
 

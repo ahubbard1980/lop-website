@@ -2,7 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { asset } from '../data/asset';
-import { PLAY_URL, TUTORIAL_URL } from '../data/site';
+import { PLAY_URL, TUTORIAL_URL, playAsUrl } from '../data/site';
+import '../living/living-art.css';
+import '../styles/showcase.css';
 
 // The hero's other four paintings, its portraits, and the Nexus Lord gallery
 // are built from src/data/lords.ts by src/scripts/home.ts.
@@ -12,10 +14,10 @@ import { PLAY_URL, TUTORIAL_URL } from '../data/site';
   page="home"
   title="Leylines of Power • Fantasy Trading Card Game"
   description="Two players share one turn. Choose your Nexus Lord, discover the five affinities, and play Leylines of Power for free in your browser."
-  preloadImage="/assets/art/seris.webp"
+  preloadImage={asset('art', 'seris.webp')}
 >
 <section class="hero" id="game" aria-label="The game">
-  <div id="paintings" aria-hidden="true"><img class="panorama active" src="/assets/art/seris.webp" alt="" decoding="async" fetchpriority="high"></div>
+  <div id="paintings" aria-hidden="true"><img class="panorama active" data-lord="seris" src={asset('art', 'seris.webp')} alt="" decoding="async" fetchpriority="high"></div>
   <div class="shade"></div>
   <canvas id="sparks" aria-hidden="true"></canvas>
   <div class="hero-copy">
@@ -50,12 +52,12 @@ import { PLAY_URL, TUTORIAL_URL } from '../data/site';
    <div class="display">
     <div class="etch"></div>
     <div class="fan" id="fan"></div>
-    <button id="flip" class="link-button"><Icon name="turn-symbol" /><span>Show Ascended side</span></button>
+    <button id="flip" class="action ghost" aria-controls="description fan"><Icon name="spark" /><span>Ascend Seris</span></button>
    </div>
    <div class="info">
     <div class="roster" id="roster" role="group" aria-label="Choose a Lord"></div>
     <div id="description" aria-live="polite"></div>
-    <div class="actions"><button id="inspect" class="action ghost"><Icon name="lens" />Inspect card</button><button class="link-button" id="deck">Play this Lord</button></div>
+    <div class="actions"><a class="action gold" id="deck" href={playAsUrl('seris')} target="_blank" rel="noopener"><Icon name="swords" /><span>Play as Seris</span></a><button id="inspect" class="link-button"><Icon name="lens" />Inspect card</button></div>
    </div>
   </div>
  </div>
@@ -67,7 +69,7 @@ import { PLAY_URL, TUTORIAL_URL } from '../data/site';
    <source media="(max-aspect-ratio: 1/1)" srcset={asset('film', 'ascension-tall.webp')}>
    <img src={asset('film', 'ascension-wide.webp')} alt="Seris, Ascended, rises on wings of fire" loading="lazy">
   </picture>
-  <video muted playsinline preload="none" aria-label="A match in play: two armies take the field and trade blows. The creatures of Corruption strike two of hers, who wither and fall to the dustrealm. Leylines blaze with holy light and pour it into Seris, and she Ascends. Her fallen soldiers rise from the dead and charge, and the enemies they strike burn away. Then Seris steps out of her card, wings spread."></video>
+  <video muted playsinline preload="none" aria-label="At Evershine, Valthorian and Seris come face to face, then their match plays out: two armies take the field and trade blows. The creatures of Corruption strike two of hers, who wither and fall to the dustrealm. Leylines blaze with holy light and pour it into Seris, and she Ascends. Her fallen soldiers rise from the dead and charge, and the enemies they strike burn away. Then Seris steps out of her card, wings spread."></video>
   <video class="film-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <p class="film-line" aria-hidden="true"></p>
   <div class="film-controls">
@@ -97,15 +99,40 @@ import { PLAY_URL, TUTORIAL_URL } from '../data/site';
   </div>
  </div>
 </section>
-<section class="final stage" id="play">
+<section class="battle stage" id="play">
  <div class="boundary"></div>
- <img class="large-crest" src="/assets/ui/crest.svg" alt="" loading="lazy">
- <h2>Your <em>first match</em></h2>
- <p>For solo practice, choose <strong>Goldfish</strong>, then <strong>Starter Deck</strong> and <strong>Curasais, Knight of Lumoria</strong>. To play a friend, choose <strong>Online</strong> and share a room code.</p>
- <a class="action gold" href={PLAY_URL} target="_blank" rel="noopener"><Icon name="swords" />Play for Free</a>
+ <img src={asset('art', 'first-battle.webp')} width="1902" height="827" loading="lazy" alt="Curasais, hooded in gold armor, reaches back a hand from the saddle. Across a misty valley, Khaz leads an army of the dead.">
+ <div class="invitation">
+  <blockquote>“Your first ride west? Then you ride beside me.”</blockquote>
+  <div class="kicker"><i></i>Curasais<i></i></div>
+  <h2>Your First <em>Battle Awaits</em></h2>
+  <p>Lead the Knights of Lumoria against Khaz and an army of the dead. Curasais will guide you through all five turns.</p>
+  <a class="action gold" href={TUTORIAL_URL} target="_blank" rel="noopener"><Icon name="swords" />Play your first battle</a>
+  <a class="link-button" href={PLAY_URL} target="_blank" rel="noopener">Or choose your own Nexus Lord</a>
+ </div>
 </section>
   <Fragment slot="after">
 <dialog id="viewer" aria-labelledby="dialog-title"><button id="closeDialog" class="close" aria-label="Close"><Icon name="close" /></button><div id="modal"></div></dialog>
+<dialog id="reveal" aria-labelledby="awakenName" aria-describedby="invocation">
+ <div class="ritual">
+  <div class="soul" aria-hidden="true"></div>
+  <div class="wash"></div>
+  <canvas id="element" aria-hidden="true"></canvas>
+  <div class="asc-stage">
+   <div class="aureole" aria-hidden="true"></div>
+   <div class="orbit" aria-hidden="true"><div class="wheel"></div><div class="seal"></div></div>
+   <div class="relic-lean"><div class="relic card" aria-hidden="true"></div></div>
+   <div class="victory">
+    <div class="kicker"><i></i><span id="affLine"></span><i></i></div>
+    <h2 id="awakenName"></h2>
+    <blockquote id="invocation"></blockquote>
+    <div class="actions"><a id="goFight" class="action gold" href={PLAY_URL} target="_blank" rel="noopener"></a><button id="returnStory" class="link-button" type="button">Continue their story</button></div>
+   </div>
+  </div>
+  <div class="recital"><button type="button" class="hear" aria-pressed="true"></button><button class="replay" type="button"><Icon name="turn-symbol" />Replay</button></div>
+  <button type="button" class="exit" aria-label="Close the Ascension"><Icon name="close" /></button>
+ </div>
+</dialog>
   </Fragment>
 </BaseLayout>
 

@@ -105,7 +105,8 @@ dialog.plate{width:fit-content;border:none;max-width:95vw;max-height:94dvh;overf
 .rule-card.second{margin-top:10px}
 .rule-art{width:100%;height:clamp(120px,15vw,190px);margin:0 auto 25px;overflow:hidden}
 .rule-art img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
-#combat .rule-art img{object-position:50% 28%}
+#combat .rule-art img{object-position:50% 66%}
+.rules-section p+ol,.rules-section p+ul{margin-top:1.1em}
 .aff{display:inline-flex;gap:10px;align-items:center}
 .aff .icon{height:1.3em;width:1.3em}
 .endnotes{display:flex;flex-wrap:wrap;justify-content:space-between;margin:42px 0 0;border-top:1px solid var(--line);padding-top:24px}
@@ -228,6 +229,8 @@ html:has(body.lore-page){overflow-anchor:none}
 .passage>p{margin:.85em 0;text-wrap:pretty}
 .passage>p.spoken{margin:.59em 0}
 .passage>p:first-of-type:first-letter{color:var(--gilt);padding:.12em .11em .025em 0;font-size:3.5em}
+/* An opening of one short line stands its first letter on the line: a dropped one would hang into the next paragraph. */
+.passage>p.brief:first-of-type:first-letter{float:none;padding:0;margin-right:-.03em;line-height:.1;font-size:2.5em}
 .passage blockquote{position:relative;isolation:isolate;padding:1.45em 5% 1.3em;margin:1.7em auto 2em;width:100%;font-size:1.13em;letter-spacing:.002em;line-height:1.52;color:var(--heading);text-wrap:balance;border:0;background:radial-gradient(ellipse at 50% 50%,#c8a4650e,transparent 75%)}
 .passage blockquote:before,.passage blockquote:after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--rule) 17%,var(--gilt) 50%,var(--rule) 83%,transparent)}
 .passage blockquote:after{top:auto;bottom:0}

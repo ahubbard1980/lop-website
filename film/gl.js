@@ -74,7 +74,7 @@ const shaft=prog(`in vec2 a;out vec2 v;uniform mat4 M;uniform vec4 at;void main(
 // The soft shadow a raised card leaves on the board.
 const shade=prog(`in vec2 a;out vec2 v;uniform mat4 M;uniform vec4 at;uniform vec2 rot;uniform float k;void main(){v=(a-.5)*vec2(.34,.42)*k;vec2 p=vec2(v.x*rot.x-v.y*rot.y,v.x*rot.y+v.y*rot.x);gl_Position=M*vec4(at.x-.88889+p.x,.5-at.y+p.y,.0005,1.);}`,`in vec2 v;out vec4 o;uniform vec4 at;uniform float k;void main(){vec2 e=abs(v)-vec2(.0633,.0886)*k;float d=length(max(e,0.))+min(max(e.x,e.y),0.);o=vec4(.0015,.002,.004,at.w*smoothstep(at.z,-at.z,d));}`);
 // Seris at rest, alive. Every motion here is a whole number of turns of th (0 to 2 pi), so the last frame leads into the first.
-const idol=prog(FS,NOISE+`in vec2 v;out vec4 o;uniform sampler2D T,K;uniform vec2 sz;uniform vec3 view;uniform float ar,th,expo,fadeL,life,fire,beat;uniform sampler2D X,C,F;uniform vec4 reg;uniform vec3 cview;uniform float em,open,front,burn,sink,ew,bgr,aura,cexp,clife,hush;
+const idol=prog(FS,NOISE+`in vec2 v;out vec4 o;uniform sampler2D T,K;uniform vec2 sz;uniform vec3 view;uniform float ar,th,expo,fadeL,life,fire,beat;uniform sampler2D X,C,F,Y;uniform vec4 reg;uniform vec3 cview;uniform float em,open,front,burn,sink,ew,bgr,aura,cexp,clife,hush;
 float np(vec2 p,float per){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=mod(i.y,per),b=mod(i.y+1.,per);return mix(mix(h(vec2(i.x,a)),h(vec2(i.x+1.,a)),f.x),mix(h(vec2(i.x,b)),h(vec2(i.x+1.,b)),f.x),f.y);}
 float fp(vec2 p,float per){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*np(p,per);p=p*2.+vec2(17.,0.);per*=2.;a*=.5;}return s;}
 vec2 fold(vec2 q){q=abs(q);return 1.-abs(1.-q);}
@@ -82,17 +82,19 @@ vec3 tap(vec2 q,float l){return lin(textureLod(T,fold(q),l).rgb);}
 // The painting crops her left wing. Her right one, mirrored, carries it on.
 vec2 twin(vec2 q){return vec2(.6897-q.x,q.y+.002);}float past(vec2 q){return smoothstep(.035,-.010,q.x)*smoothstep(.425,.405,q.y);}
 vec3 mk(vec2 q){return em>0.&&q.x<0.?texture(K,twin(q)).rgb:texture(K,fold(q)).rgb;}
+// Her armour, legs and arms: solid, so they only rise and fall with her, while the cloth, hair, wings and fire move round them.
+float rigid(vec2 q){return texture(Y,fold(q)).r*step(0.,q.x);}
 float cutAt(vec2 q,float l){float m=textureLod(X,vec2(max(q.x,.002),q.y),l).r;if(l>1.)m*=exp(min(q.x,0.)*17.);m=mix(m,textureLod(X,twin(q),l).r,past(q));return l>1.?m*exp(min(q.y,0.)*13.):m;}
-void main(){float A=sz.x/sz.y,ph=th/6.2831853;vec2 p=vec2((v.x-.5)*ar,.5-v.y)*view.z;vec2 q=vec2(p.x/A,p.y)+view.xy,q0=q;vec3 k=mk(q);float fig=clamp(max(k.r,max(k.g,k.b)),0.,1.);
- q+=life*mix(.35,1.,fig)*vec2(.0022*sin(2.*th+1.),.0062*sin(4.*th));k=mk(q);float body=k.r,wing=k.g*(1.-body),cloth=k.b*(1.-.75*body);fig=clamp(max(k.r,max(k.g,k.b)),0.,1.);
+void main(){float A=sz.x/sz.y,ph=th/6.2831853;vec2 p=vec2((v.x-.5)*ar,.5-v.y)*view.z;vec2 q=vec2(p.x/A,p.y)+view.xy,q0=q;vec3 k=mk(q);float fig=clamp(max(max(k.r,rigid(q)),max(k.g,k.b)),0.,1.);
+ q+=life*mix(.35,1.,fig)*vec2(.0011*sin(2.*th+1.),.0048*sin(4.*th));k=mk(q);float hold=rigid(q),body=k.r,wing=k.g*(1.-body)*(1.-hold),cloth=k.b*(1.-.75*body)*(1.-hold);fig=clamp(max(k.r,max(k.g,k.b)),0.,1.);
  vec2 P=vec2(q.x*A,q.y);float sd=P.x<.335*A?-1.:1.;vec2 sh=vec2(sd<0.?.235*A:.415*A,.315),d=P-sh;float reach=smoothstep(.03,.45,length(d));
  float an=life*wing*sd*(.052*sin(4.*th-2.4*length(d)-.5)+.012*sin(8.*th-5.*length(d)))*reach+wing*sd*beat*reach*(.55+.75*length(d));vec2 off=vec2(cos(an)*d.x-sin(an)*d.y,sin(an)*d.x+cos(an)*d.y)-d;
  off+=life*wing*.0045*vec2(fp(P*9.+vec2(0.,ph*24.),24.)-.5,fp(P*9.+vec2(31.,ph*24.),24.)-.5)*2.;
  vec2 c0=P-vec2(.36*A,.40);float r=length(c0);vec2 pn=vec2(-c0.y,c0.x)/(r+.001);off+=pn*cloth*life*smoothstep(.06,.42,r)*(.0095*sin(r*27.-6.*th+3.*fbm(P*6.))+.0045*sin(r*53.-10.*th+5.*fbm(P*9.)));
- vec2 ci=vec2(cos(th),sin(th))*1.7;off+=life*.006*(1.-body*.85)*vec2(fbm(P*6.+ci)-.5,fbm(P*6.-ci+9.)-.5);
+ vec2 ci=vec2(cos(th),sin(th))*1.7;off+=life*.006*(1.-body*.85)*(1.-hold)*vec2(fbm(P*6.+ci)-.5,fbm(P*6.-ci+9.)-.5);
  vec2 qq=q+vec2(off.x/A,off.y);
  float beam=exp(-pow((q.x-.39)/.20,2.))*smoothstep(.40,.05,q.y);
- vec2 dir=vec2(.45/A,-.89)*.085;vec3 g1=texture(K,fold(qq+dir*.6)).rgb,g2=texture(K,fold(qq-dir*.6)).rgb,g3=texture(K,fold(qq)).rgb;float solid=max(max(g1.r,max(g1.g,g1.b)),max(max(g2.r,max(g2.g,g2.b)),max(g3.r,max(g3.g,g3.b))));float still=max(g3.r,g3.b);vec2 drift=dir*(1.-smoothstep(.02,.30,solid))*(1.-beam)*smoothstep(1.05,.62,q.y)*life+vec2(d.x/A,d.y)/(length(d)+1e-4)*.011*wing*(1.-smoothstep(.02,.22,still))*life;
+ vec2 dir=vec2(.45/A,-.89)*.085;vec3 g1=texture(K,fold(qq+dir*.6)).rgb,g2=texture(K,fold(qq-dir*.6)).rgb,g3=texture(K,fold(qq)).rgb;float solid=max(max(g1.r,max(g1.g,g1.b)),max(max(g2.r,max(g2.g,g2.b)),max(g3.r,max(g3.g,g3.b))));solid=max(solid,hold);float still=max(g3.r,g3.b);vec2 drift=dir*(1.-smoothstep(.02,.30,solid))*(1.-beam)*smoothstep(1.05,.62,q.y)*life+vec2(d.x/A,d.y)/(length(d)+1e-4)*.011*wing*(1.-smoothstep(.02,.22,still))*life;
  float f1=fract(3.*ph),f2=fract(3.*ph+.5);float lod=log2(max(1.,sz.y*view.z/${H.toFixed(1)}))*.8;float bl=fadeL>0.?smoothstep(.03,-.12,qq.x)*7.:0.;
  vec3 c=mix(tap(qq-drift*(f1-.5),lod+bl),tap(qq-drift*(f2-.5),lod+bl),abs(2.*f1-1.));
  if(bl>.6){c=vec3(0.);for(int i=0;i<20;i++){float rr=sqrt((float(i)+.5)/20.),a=float(i)*2.4;c+=tap(qq+vec2(cos(a)/A,sin(a))*rr*.026*bl,max(lod,bl-1.5));}c/=20.;c*=mix(vec3(1.),vec3(1.,.80,.62),smoothstep(.6,4.,bl));}

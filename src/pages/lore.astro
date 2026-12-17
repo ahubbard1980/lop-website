@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro';
 import LoreSymbols from '../components/LoreSymbols.astro';
 import Painting from '../components/Painting.astro';
 import SceneBreak from '../components/SceneBreak.astro';
+import { asset } from '../data/asset';
 import '../styles/pages.css';
 
 /** The scene selector: each section's id and title, in story order. */
@@ -24,12 +25,12 @@ const scenes = [
   page="lore"
   title="The Sixth Volley | Lore • Leylines of Power"
   description="At Evershine, Tomas carried High Marshal Gabriel’s standard. At the sixth horn, Gabriel reached for it. Read the illustrated story."
-  preloadImage="/assets/story/hero.webp"
+  preloadImage={asset('story', 'hero.webp')}
   bodyClass="lore-page paper"
 >
   <LoreSymbols slot="symbols" />
 <section class="frontispiece" aria-labelledby="book-title">
- <img class="cover-art" src="/assets/story/hero.webp" fetchpriority="high" alt="Seris and her allies look toward Aureth’s Watch above Evershine at dawn.">
+ <img class="cover-art" src={asset('story', 'hero.webp')} fetchpriority="high" alt="Seris and her allies look toward Aureth’s Watch above Evershine at dawn.">
  <div class="titleblock">
  <div class="kicker"><i></i>Evershine<i></i></div>
  <h1 id="book-title">The Sixth Volley</h1>
@@ -55,7 +56,7 @@ const scenes = [
     <p><em>Every kingdom remembers Evershine differently. The Leylines remember what we chose.</em></p>
     <cite><span>Aramis</span> <span>Royal Historian of Silverdawn</span></cite>
   </blockquote>
-  <img class="keepsake standard" width="680" height="1020" src="/assets/story/standard.webp" alt="Lumoria’s silver standard carries a gold sunburst edged in blue." loading="lazy" decoding="async">
+  <img class="keepsake standard" width="680" height="1020" src={asset('story', 'standard.webp')} alt="Lumoria’s silver standard carries a gold sunburst edged in blue." loading="lazy" decoding="async">
   <p>Tomas had been taught three things about carrying the High Marshal’s standard. Keep it visible, keep it upright, and if Gabriel ever reached for it himself, give it to him.</p>
   <p>He stood beneath the western wall of Aureth’s Watch in the last blue light before dawn, rubbing at a silver fitting that had been clean ten minutes earlier. Above him, the folded cloth bore the sunburst of Lumoria, stitched in gold.</p>
   <p class="spoken">“Keep polishing that and you’ll rub Aureth himself off the staff.”</p>
@@ -160,7 +161,7 @@ const scenes = [
   <SceneBreak symbol="feather" />
   <p>As the officers broke up, a surgeon unfolded a map against Gabriel’s saddle. “We’re taking the wounded out by the lower ferry, sir. Could you spare us a few horses?”</p>
   <p>“Let me see.” A little boat had been drawn on the bend of the Caelion. Gabriel put his thumb over it. “That boat’s been on the bottom for eight years. Take the mill road. Tell the horse companies I said to leave you a lane.”</p>
-<div class="surgeon">  <img class="keepsake chart" width="1060" height="530" src="/assets/story/chart.webp" alt="An old map of the Caelion with a small boat on the bend and the road past the watermill." loading="lazy" decoding="async"></div>
+<div class="surgeon">  <img class="keepsake chart" width="1060" height="530" src={asset('story', 'chart.webp')} alt="An old map of the Caelion with a small boat on the bend and the road past the watermill." loading="lazy" decoding="async"></div>
   <p>“I thought we won the ferry,” Tomas said as she left. His school in Solreach had been given a half holiday to celebrate it.</p>
   <p class="spoken">“We took it in June,” Gabriel said. “Then they sent us to take it again in August.”</p>
   <p class="spoken">“There were six weeks in between,” Seris said. “I went across with the grain wagons. People ate that winter.”</p>
@@ -174,7 +175,7 @@ const scenes = [
   <h2>A Banner of Truce</h2>
   <p>The parley began after sunrise. Seris and Gabriel rode forward beneath a white banner. Tomas carried the command standard as far as the agreed line, then remained with Kaelen and the escort.</p>
   <p>Valthorian approached from the west in black armor and a dark red cloak. The wind blew long white hair across his pale face. He tucked it behind one ear as he came to meet them. Tomas recognized the ancient sword at his hip. In every picture he had seen of Valthorian with that sword, somebody had been on their knees.</p>
-  <Painting file="parley-wide" plate="IV" caption="Between two armies" alt="Helmeted Gabriel and Seris face Valthorian on open ground. Two armies wait on distant ridges." />
+  <Painting file="parley-wide" plate="IV" caption="Between two armies" alt="Helmeted Gabriel and Seris face Valthorian on open ground. Two armies wait on the far horizon." />
   <Cameo lord="valthorian" side="left" affinity="corruption" name="Valthorian" title="The Dark Oath" />
   <p>Seris stopped several paces away from him. “Withdraw beyond the mountains. Do that, and no Lumorian soldier will pursue you today.”</p>
   <p>Valthorian looked past her toward Aureth’s Watch. “And tomorrow?”</p>
@@ -196,10 +197,10 @@ const scenes = [
 <section id="bowstrings" class="passage">
   <ChapterMark numeral="IV" />
   <h2>A Hundred Bowstrings</h2>
-  <p>The first barrage began with a hundred bowstrings.</p>
+  <p class="brief">The first barrage began with a hundred bowstrings.</p>
   <p>Arrows climbed over the Lumorian lines in a dark curve, followed by white fire from the battle-mages. Beneath Tomas’s boots, Lorian’s lattice ignited. For half a heartbeat the western field became brighter than morning. Then the barrage fell behind Elowen’s living walls.</p>
   <p>The answer came almost immediately. Black arrows and burning fragments filled the sky. Tomas flinched. Lorian stood behind the center with one hand raised, his fingers moving through a pattern Tomas could not follow. Blue planes appeared above the army. The enemy fire struck them and scattered.</p>
-  <Painting file="siege" plate="V" caption="The first barrage" alt="Behind Lorian’s blue ward, Gabriel points left across the valley. Divinity’s archers loose a volley at the red and black ranks of Umbranis." />
+  <Painting file="siege" plate="V" caption="The first barrage" alt="A burning volley from Umbranis arcs over the wall of thorns and breaks on Lorian’s blue ward. Gabriel points across the valley as Divinity’s archers draw their bows." />
   <p>The first horn sounded. Men cheered.</p>
   <p>Gabriel turned in the saddle. “Save your voices.”</p>
   <p>The cheering stopped.</p>
@@ -236,7 +237,7 @@ const scenes = [
   <p>Then the High Marshal turned toward Lumoria’s center and lowered it.</p>
   <p>Relay horns answered once, twice, then again farther down the eastern line.</p>
   <p class="turning alarm"><em>Breach within.</em></p>
-  <Painting file="banner" plate="VII" caption="The signal" alt="Tomas reaches for the lowered standard. The inner ranks turn in confusion as Seris and the front line brace for the charge." />
+  <Painting file="banner" plate="VII" caption="The signal" alt="Gabriel lowers the torn standard toward Lumoria’s center as Tomas raises a hand in alarm. Beyond them, the enemy pours through the broken line around Seris." />
   <p>The eastern companies came in from the wing and stopped at the pale stones. A Dawnsong lieutenant came out from the center to meet the nearest captain.</p>
   <p class="spoken">“Where do you need us?” he called.</p>
   <p class="spoken">“Nobody’s come through here.” She looked past him at his men. “Where did you see them?”</p>
@@ -276,7 +277,7 @@ const scenes = [
   <p>Steel rang again. For a moment Tomas believed Kaelen might win. Gabriel yielded one step, then another. Kaelen followed. Gabriel turned inside his guard and drove his sword beneath Kaelen’s breastplate.</p>
   <p>The two men stayed close for a moment. If either spoke, Tomas could not hear it. Gabriel pulled the blade free. Kaelen fell.</p>
   <p>Tomas hauled the standard upright and turned the crest toward the east. Rally. He got it high enough to feel the wind take the cloth. The company at the stone had come apart. He found the yellow pennon in the grass and could not find the boy.</p>
-  <img class="keepsake pennon" width="1060" height="707" src="/assets/story/pennon.webp" alt="A yellow pennon lies in the grass beside a pale stone." loading="lazy" decoding="async">
+  <img class="keepsake pennon" width="1060" height="707" src={asset('story', 'pennon.webp')} alt="A yellow pennon lies in the grass beside a pale stone." loading="lazy" decoding="async">
   <p>Across the field, Seris screamed Kaelen’s name.</p>
   <p>Light burst from Lumoria’s center. It raced through the fallen. For an instant Tomas saw their bodies outlined beneath the smoke. A soldier who had been lying facedown pushed himself onto his hands. Another dragged in a breath that ended in a cough. All around Seris the dead were drawing breath.</p>
   <p>At his feet, Kaelen’s fingers moved. Gold light appeared beneath the wound in his armor. His chest rose. He found his sword and pushed himself upright, slowly at first, then with growing strength.</p>
@@ -339,12 +340,12 @@ const scenes = [
 <section id="solenne" class="passage">
   <ChapterMark numeral="VII" />
   <h2>The Road to Solenne</h2>
-  <div class="surgeon corrected">  <img class="keepsake chart" width="1060" height="530" src="/assets/story/chart.webp" alt="On the surgeon’s map, two strokes of red ink now cross out the boat." loading="lazy" decoding="async"><svg aria-hidden="true" viewBox="0 0 640 320" fill="#7f2816"><path d="M290 142Q298 142 314 158L352 195L348 198Q317 172 290 142Z M290 206Q292 198 331 155L348 139L346 145L358 136Q330 171 290 206Z"/><path d="M298 145L363 205 349 196Z M277 215L347 137 316 169Z" opacity=".55"/></svg></div>
+  <div class="surgeon corrected">  <img class="keepsake chart" width="1060" height="530" src={asset('story', 'chart.webp')} alt="On the surgeon’s map, two strokes of red ink now cross out the boat." loading="lazy" decoding="async"><svg aria-hidden="true" viewBox="0 0 640 320" fill="#7f2816"><path d="M290 142Q298 142 314 158L352 195L348 198Q317 172 290 142Z M290 206Q292 198 331 155L348 139L346 145L358 136Q330 171 290 206Z"/><path d="M298 145L363 205 349 196Z M277 215L347 137 316 169Z" opacity=".55"/></svg></div>
   <blockquote>
     <p><em>The surgeon’s map came to me folded around a list of the wounded she brought into Solenne. She had crossed out the little boat on the Caelion and written beside it, “Mill road. Marshal’s orders.”</em></p>
     <cite><span>Aramis</span> <span>Royal Historian of Silverdawn</span></cite>
   </blockquote>
-  <p>Three days later, Aureth’s Watch fell.</p>
+  <p class="brief">Three days later, Aureth’s Watch fell.</p>
   <p>Tomas learned of it on the road to Solenne. The standard had torn nearly in half. A strip of the silver cloth was wrapped tightly around his forearm where a blade had opened the skin. No one had ordered him to save it. He had simply been unable to leave it behind.</p>
   <Painting file="tomas" plate="XI" caption="The last of the standard" alt="Tomas leads the survivors away from the burning Watch, a strip of the standard wrapped around his arm. Enemy banners fly above the gate." />
   <p>A Dawnsong knight walking ahead of him said Valthorian must have put a spell on Gabriel. An eastern soldier turned on him.</p>

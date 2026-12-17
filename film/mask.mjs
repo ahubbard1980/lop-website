@@ -7,3 +7,9 @@ cloth:poly('315,585 440,590 560,790 700,765 800,860 785,930 750,1000 710,1045 60
 const raw=await Promise.all(Object.values(L).map(p=>sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1073" height="1466"><rect width="1073" height="1466" fill="#000"/>${p}</svg>`)).blur(13).resize(536,733).extractChannel(0).raw().toBuffer()));
 const b=Buffer.alloc(536*733*3);for(let i=0;i<536*733;i++)for(let k=0;k<3;k++)b[i*3+k]=raw[k][i];
 await sharp(b,{raw:{width:536,height:733,channels:3}}).png().toFile('art/divine-call-mask.png');
+// What stays solid in the closing shot: [outline, how far past its edge it holds, how softly it lets go].
+const H=[['338,325 400,330 408,395 432,425 478,445 505,448 525,455 552,440 600,405 648,365 700,365 690,390 640,415 585,470 545,500 450,515 440,560 432,590 320,590 318,545 302,500 200,495 180,480 130,425 95,405 40,345 78,338 118,385 180,425 240,432 280,415 330,430 340,400',9,7],
+['312,580 365,592 388,605 430,588 440,608 458,628 472,655 500,705 520,748 543,805 500,782 455,740 440,700 419,678 418,662 390,655 356,648 353,675 333,688 317,736 298,748 227,799 248,746 234,747 250,708 270,662 282,630 298,600',24,13],
+['425,735 440,760 460,810 455,860 453,890 446,920 435,950 430,980 412,1010 403,1040 407,1055 402,1078 404,1098 388,1133 372,1115 390,1165 390,1195 397,1232 382,1274 343,1242 340,1180 332,1165 338,1120 318,1050 305,1010 308,960 318,935 340,900 345,860 380,860 395,820 410,760',26,14]];
+const N=1073*1466,solid=new Uint8Array(N);for(const[p,w,soft]of H){const d=await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1073" height="1466"><rect width="1073" height="1466" fill="#000"/><polygon points="${p}" fill="#fff" stroke="#fff" stroke-width="${w*2}" stroke-linejoin="round"/></svg>`)).blur(soft).extractChannel(0).raw().toBuffer();for(let i=0;i<N;i++)solid[i]=Math.max(solid[i],d[i])}
+await sharp(solid,{raw:{width:1073,height:1466,channels:1}}).png().toFile('art/divine-call-hold.png');

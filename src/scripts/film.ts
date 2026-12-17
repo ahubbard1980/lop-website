@@ -1,4 +1,5 @@
-// "Witness the Ascension": the gameplay film on the home page. It loads as the
+// "Witness the Ascension": the gameplay film on the home page. It opens by
+// setting the scene, then the battle plays out on the table. It loads as the
 // visitor gets near and plays when it comes into view. At the end it settles on
 // Seris: the copy appears, and a second, silent video takes over from the last
 // frame and loops for as long as the visitor stays, while the film's own music
@@ -9,17 +10,22 @@
 // saver, the section is a still of Seris and the copy.
 import { asset } from '../data/asset';
 import { $ } from './dom';
+import { onSound } from './sound';
 
 /** Seconds into the film when it settles on Seris and the copy appears. */
-const SETTLED = 36.1;
+const SETTLED = 43.7;
 /** Where the film's picture ends and the loop carries on from it. The film's sound runs past this. */
-const RESTING = 39.18;
+const RESTING = 46.78;
 /** When to start fetching the loop, so that it's ready in time. */
-const FETCH_LOOP = 22;
-/** What Seris says, and when: shown on screen, as the film may start silent. */
+const FETCH_LOOP = 29;
+/** The lines on screen, and when: the opening sets the scene, and later Seris speaks (the film may start silent). */
 const LINES: [from: number, to: number, text: string][] = [
-  [19.45, 21.8, 'You who fell at Evershine…'],
-  [22.43, 23.9, 'Breathe.'],
+  [0.7, 2.75, 'At Evershine, two armies meet.'],
+  [3.0, 5.0, 'Valthorian would rule both kingdoms.'],
+  [5.2, 6.95, 'Seris stands in his way.'],
+  [7.15, 9.4, 'Two Nexus Lords. One battle.'],
+  [27.05, 29.4, 'You who fell at Evershine…'],
+  [30.03, 31.5, 'Breathe.'],
 ];
 
 const files = {
@@ -226,6 +232,9 @@ export function setUpFilm(silenced: () => boolean) {
     else resume();
   });
 
-  video.muted = false;
-  show();
+  // Sound turned on or off elsewhere on the page, before the visitor has chosen for the film itself.
+  onSound(() => {
+    if (!chosen && video.paused) video.muted = silenced();
+    show();
+  });
 }

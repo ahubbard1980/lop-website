@@ -2,7 +2,7 @@
 // the game's sound effects, and a few made here: booms, rushes of air and splintering. It runs on past the picture, to the end of the music.
 /** How loud the whole soundtrack is, 0-1. */
 const LEVEL=.18;
-import { film as T } from './time.js';
+import { film as T, INTRO } from './time.js';
 /** Times below are the cut's, as in film.js; T() gives the film's. */
 export async function mix(LAND,END){const sr=48000;const pre=new OfflineAudioContext(2,sr,sr);const cache={};const buf=async f=>cache[f]??=await pre.decodeAudioData(await(await fetch('audio/'+f)).arrayBuffer());
  const PEAK=T(16.5),REST=T(10.75),FROM=138-(PEAK-REST),song=await buf('silent-resolve.mp3');const LEN=PEAK+38.4;const o=new OfflineAudioContext(2,Math.ceil(LEN*sr),sr);
@@ -18,7 +18,12 @@ export async function mix(LAND,END){const sr=48000;const pre=new OfflineAudioCon
  const rush=(cue,long,g,f0,f1,peak=.8,wet=.15)=>{const at=T(cue),len=T(cue+long)-at;const s=o.createBufferSource(),q=o.createBiquadFilter(),v=o.createGain();s.buffer=air;s.loop=true;q.type='bandpass';q.Q.value=.9;q.frequency.setValueAtTime(f0,at);q.frequency.exponentialRampToValueAtTime(f1,at+len);v.gain.setValueAtTime(.0001,at);v.gain.exponentialRampToValueAtTime(g,at+len*peak);v.gain.exponentialRampToValueAtTime(.0001,at+len);s.connect(q).connect(v).connect(bus);wetOf(v,wet);s.start(at,at%2);s.stop(at+len)};
  /** Something splintering: a hiss, and chips falling after it. */
  const splinter=(at,g,n=26)=>{rush(at,.5,g*.5,5200,1500,.02,.25);for(let i=0;i<n;i++){const t=at+.01+(i/n)**1.7*.7;rush(t,.018+.02*Math.abs(R()),g*.55*(1-i/n),2200+Math.abs(R())*5200,1800,.1,.2)}};
- await track('the-war-cry.mp3',0,127.8-T(1.2),[[0,0],[.9,.8],[1.2,1.05],[8.0,1.05],[8.9,.60],[10.6,.34],[11.5,0]].map(tt));
+ await track('the-war-cry.mp3',0,127.8-T(1.2),[[-INTRO,0],[-INTRO+1.6,.42],[-.6,.55],[.9,.8],[1.2,1.05],[8.0,1.05],[8.9,.60],[10.6,.34],[11.5,0]].map(tt),[[-INTRO,320],[-4.9,420],[-.7,1100],[.9,6000],[1.3,18000]].map(tt));
+ // the opening: wind over the field, the volley going over, and a low blow as each of them appears
+ rush(-INTRO,3.2,.16,260,420,.5,.3);rush(-7.1,2.3,.10,900,2600,.75,.5);for(let i=0;i<16;i++)rush(-6.9+i*.12+.04*R(),.22+.1*Math.abs(R()),.05+.04*Math.abs(R()),2600+Math.abs(R())*1800,900,.3,.4);
+ boom(-4.75,.62,1.8);rush(-5.3,1.2,.20,180,90,.5,.5);await clip('corruption-ascend.mp3',-4.8,.26,{dur:2.2,wet:.4,fi:.4,fo:1.2,lp:1400});
+ boom(-2.6,.5,1.8);await clip('focus-gain.mp3',-2.65,1.1,{rate:.62,wet:.6});await clip('focus-gain.mp3',-2.45,.9,{rate:.93,wet:.6});rush(-1.3,.72,.26,300,2600,.9,.3);
+ await clip('lord-slam.mp3',-.55,1.0,{wet:.4});boom(-.55,.6,1.3);await clip('enter-play.mp3',-.22,.9,{start:.2,wet:.3});rush(.15,1.0,.22,260,1500,.75,.3);
  await track('silent-resolve.mp3',REST,FROM,[[0,0],[10.75,0],[11.1,.62],[11.4,.85],[11.9,.95],[15.2,1.0],[16.2,.80],[16.5,1.25],[16.85,.78],[19.1,.60],[19.7,.95],[21.4,.9],[22.4,.5],[23.8,.35],[26.7,.40],[28,.62],[28.9,.62],[29.4,1.10],[32.4,1.15]].map(tt).concat([[LEN-4,1.15],[LEN,.0]]),[[10.75,900],[11.5,5000],[12.2,18000]].map(tt));
  await track('the-war-cry.mp3',T(21.3),131-T(26.6)+T(21.3),[[0,0],[21.3,0],[22,.40],[23.3,.95],[26.65,1.10],[27.4,.45],[28.6,0]].map(tt),[[T(21.3),380],[T(22.6),1400],[T(26.6)-3.2,17000]]);
  for(const ms of LAND.armies)await clip('select-book.mp3',1.2+(ms-120)/1000,1.7,{start:.28,rate:.75,wet:.12});

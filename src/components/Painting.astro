@@ -1,4 +1,5 @@
 ---
+import { asset } from '../data/asset';
 // A numbered, framed story painting. Links to it use #plate-<file>. The page
 // script (scripts/lore.ts) makes it open in the illustration viewer, which
 // reads its caption and order straight from here.
@@ -14,7 +15,7 @@ const { file, plate, caption, alt } = Astro.props;
 
 <figure class="painting" id={`plate-${file}`}>
   <div class="mount">
-    <img src={`/assets/story/${file}.webp`} width="1672" height="941" loading="lazy" decoding="async" alt={alt} />
+    <img src={asset('story', `${file}.webp`)} width="1672" height="941" loading="lazy" decoding="async" alt={alt} />
     <div class="goldleaf" aria-hidden="true">
       {[1, 2, 3, 4].map(() => <svg aria-hidden="true"><use href="#corner"></use></svg>)}
     </div>

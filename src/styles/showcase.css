@@ -1,0 +1,154 @@
+/* The home page's showpieces: a Lord's Ascension (#reveal) and a card up
+   close (#viewer.inspection). The moving paintings' own styles are in
+   living/living-art.css. */
+
+/* A layer lying exactly over a card's picture (living/card.ts). */
+.card-layer,.card-light{position:absolute;pointer-events:none}
+.card-light{inset:0;width:100%;height:100%;display:block}
+
+/* --- The gallery's side of it */
+#lords #flip{min-height:49px;min-width:15.5em;margin-top:16px;font-size:.93rem;letter-spacing:.08em;color:color-mix(in srgb,var(--sigil) 68%,white);background:linear-gradient(110deg,#795b37,var(--sigil) 48%,#765635)}
+#lords #flip:before{background:radial-gradient(ellipse at top,color-mix(in srgb,var(--sigil) 20%,#121824),#0a0e18 88%)}
+#lords #flip:after{border-color:color-mix(in srgb,var(--sigil) 40%,transparent)}
+#flip .icon{width:1.3em;height:1.3em;filter:drop-shadow(0 0 5px var(--sigil))}
+#lords.awakened .chosen{box-shadow:0 4px 33px #070910,0 0 41px color-mix(in srgb,var(--sigil) 55%,transparent)}
+
+/* --- Ascension: the card and the painting, with the affinity's seal between them */
+#reveal{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;box-shadow:none;overflow-x:hidden;background:#080d16;overscroll-behavior:contain}
+#reveal[open]{animation:none}
+#reveal::backdrop{background:#070b13f5;backdrop-filter:none}
+.ritual{position:relative;isolation:isolate;display:flex;align-items:center;min-height:100%;overflow:hidden}
+.ritual .soul,.ritual .wash,#element{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ritual .soul{z-index:-4;left:calc(100% - var(--home));width:var(--home);background-size:cover;background-position:var(--focus) 27%;mask-image:linear-gradient(90deg,transparent,#000 33%)}
+.ritual .wash{z-index:-3;background:linear-gradient(90deg,#070d18 0%,#070d18ed 18%,#060b17b8 37%,transparent 68%),linear-gradient(0deg,#060a14d9,transparent 32%,transparent 76%,#06091568)}
+#element{z-index:-1;mix-blend-mode:screen}
+.asc-stage{position:relative;width:53%;min-width:570px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:62px 0 34px;--cw:clamp(164px,min(23vw,40vh),470px)}
+.relic-lean{width:var(--cw);position:relative}
+#reveal .relic{width:100%;isolation:auto;transform-style:preserve-3d;transform:perspective(1100px) rotateY(180deg)}
+.relic .face{backface-visibility:hidden;transform:rotateY(0deg);box-shadow:0 12px 50px #04070cb0,0 0 36px color-mix(in srgb,var(--element) 30%,transparent)}
+.relic .face+.face{transform:rotateY(180deg)}
+.orbit,.aureole{position:absolute;width:calc(var(--cw)*1.94);aspect-ratio:1;top:calc(var(--cw)*-.27);z-index:-2;color:var(--element)}
+.wheel{mask-image:linear-gradient(#000 80%,transparent 94%)}
+.aureole{scale:1.6;background:radial-gradient(closest-side,var(--element),transparent 99%);opacity:.24}
+.wheel{position:absolute;inset:0;border-radius:50%;border:1px solid currentColor;opacity:.44;box-shadow:inset 0 0 0 5px #0a122038,inset 0 0 0 6px currentColor}
+.wheel:before,.wheel:after{content:"";position:absolute;inset:2.2%;border-radius:50%;background:repeating-conic-gradient(currentColor 0deg .38deg,transparent .38deg 3deg);mask-image:radial-gradient(closest-side,transparent 91%,#000 92%)}
+.wheel:after{inset:-2%;background:repeating-conic-gradient(currentColor 0deg .55deg,transparent .55deg 18deg)}
+.seal{position:absolute;inset:0;display:grid;place-items:center;opacity:0}
+.seal .icon{width:96%;height:96%;filter:drop-shadow(0 0 22px currentColor)}
+.victory{position:relative;z-index:1;max-width:95%;margin-top:clamp(22px,3.8vh,58px);text-shadow:0 2px 15px #000}
+.victory .kicker{font-weight:700;color:color-mix(in srgb,var(--element) 82%,white);margin-bottom:10px;gap:15px;letter-spacing:.2em;font-size:clamp(.81rem,1.02vw,1.22rem)}
+.victory .kicker i{width:clamp(30px,5vw,97px)}
+#awakenName{font:700 clamp(2.9rem,min(5.7vw,9.3vh),7.5rem)/1 "Cinzel Decorative",Georgia,serif;color:#ffe5ae;letter-spacing:-.02em;overflow-wrap:anywhere}
+.victory blockquote{font:italic clamp(1.16rem,1.65vw,1.95rem)/1.42 Georgia,serif;max-width:30em;margin:14px auto 22px;color:#fff2d8;text-wrap:balance}
+.victory .actions{justify-content:center;gap:14px 26px;flex-wrap:wrap}
+.victory .action{min-height:50px;font-size:.91rem}
+.recital,.exit{position:absolute;top:20px;z-index:3;display:flex;align-items:center;justify-content:center;min-height:45px;background:#080e18b8}
+.recital{gap:23px;left:2%;padding:0 14px;border-radius:4px}
+.recital button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;color:#d8cebd;font:400 .93rem "Source Sans Pro",Arial,sans-serif}
+.recital button:hover,.exit:hover{color:#ffda89}
+.recital .icon{width:1.18em;height:1.18em;color:var(--gold)}
+.hear span{min-width:4.4em;text-align:left}
+.exit{width:46px;right:2%;border-radius:50%;color:var(--gold);border:1px solid #f7ca794d}
+.unfurl .soul{animation:callSoul 3.5s ease-out both}
+.unfurl .wheel{animation:slowStar 4s cubic-bezier(.13,.67,.18,1) both}
+.unfurl .seal{animation:litSeal 1.8s ease both}
+.unfurl .victory{animation:speak .65s 1.02s ease-out backwards}
+@keyframes callSoul{0%,19%{opacity:0;transform:scale(1.045)}45%{opacity:.86}100%{opacity:1;transform:scale(1)}}
+@keyframes litSeal{0%{opacity:.16;transform:scale(.65)}42%{opacity:.93;transform:scale(1.04)}66%{opacity:.2;transform:scale(1.26)}100%{opacity:0;transform:scale(1.4)}}
+@keyframes slowStar{0%{opacity:0;transform:rotate(-68deg) scale(.72)}21%{opacity:1}100%{opacity:.44;transform:rotate(7deg) scale(1)}}
+@keyframes speak{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.paused .ritual *{animation:none!important}
+@media(min-width:741px) and (max-height:660px){
+ .asc-stage{--cw:clamp(130px,31vh,190px);margin:55px 0 20px}
+ .victory{margin-top:19px}
+ #awakenName{font-size:2.5rem}
+ .victory blockquote{margin:7px auto 14px;font-size:1.12rem}
+ .recital,.exit{top:8px}
+}
+@media(max-width:960px) and (min-width:741px){
+ .asc-stage{width:58%;min-width:425px}
+ .victory .action{padding-inline:13px}
+}
+@media(max-width:740px){
+ .ritual{align-items:flex-end}
+ .ritual .soul{inset:0;width:100%;height:54%;background-position:var(--focus) 24%;mask-image:linear-gradient(#000 57%,transparent 100%)}
+ .ritual .wash{background:linear-gradient(0deg,#080d16 22%,transparent 62%,#080d1600 77%,#080d1677)}
+ .asc-stage{width:100%;min-width:0;--cw:clamp(150px,min(48vw,29svh),250px);margin:clamp(130px,23svh,340px) auto clamp(20px,3.4svh,56px)}
+ .wheel{mask-image:linear-gradient(#000 77%,transparent 93%)}
+ .victory{margin-top:25px}
+ .victory blockquote{padding:0 12px;margin-block:10px 17px}
+ .victory .actions{gap:4px 16px}
+ .victory .link-button{font-size:.8rem}
+ .victory .action{padding-inline:16px;font-size:.84rem}
+ .victory .kicker{font-size:.8rem;letter-spacing:.15em}
+ #awakenName{font-size:clamp(2.12rem,10.6vw,4.2rem)}
+ .recital,.exit{top:12px}
+ .recital{gap:17px}
+}
+
+/* --- A card up close */
+#viewer.inspection{width:min(94vw,1080px);max-height:94dvh;background:radial-gradient(ellipse at 16% 0%,#1e2733,transparent 65%),#090f18;overflow-x:hidden;overscroll-behavior:contain}
+#viewer.inspection #modal{padding:0}
+.print-room{display:grid;grid-template-columns:53% 47%;align-items:center;padding:clamp(42px,5.6dvh,70px) clamp(20px,4vw,55px);background:radial-gradient(ellipse closest-side at 28% 50%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 135%)}
+.print-table{position:relative;width:min(95%,56dvh,460px);aspect-ratio:5/7;margin:auto;perspective:1350px}
+#bigCard{--crop:111%;width:100%;height:100%;margin:0;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 23px 42px -8px #000b,0 0 43px color-mix(in srgb,var(--accent) 18%,transparent)}
+#bigCard .face{border-radius:4% / 3%;box-shadow:inset 0 0 0 1px #ffebc654,0 1px 2px #0008}
+#bigCard .face img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--crop);height:auto;margin:0;aspect-ratio:822/1122;object-fit:contain}
+#bigCard .card-layer{transform:translate(-50%,-50%)}
+.print-caption{padding:0 6%;min-width:0}
+#viewer #dialog-title{font-size:clamp(1.8rem,3.8vw,3.45rem);margin:20px 0 0;line-height:1.12}
+#dialog-title em{display:block;font-size:inherit;overflow-wrap:anywhere}
+#dialog-title span{display:block;color:var(--paper);font:italic clamp(1.12rem,1.7vw,1.4rem)/1.28 Georgia,serif;letter-spacing:.01em;margin-top:5px}
+.print-meta{color:var(--accent);display:flex;gap:10px;justify-content:center;align-items:center;text-transform:uppercase;font:600 .875rem/1.2 "Source Sans Pro",Arial,sans-serif;letter-spacing:.12em}
+.print-meta .icon{width:1.8em;height:1.8em}
+.print-meta i{width:5px;height:5px;transform:rotate(45deg);background:currentColor}
+.print-caption blockquote{position:relative;max-width:29ch;margin:clamp(16px,2.8dvh,30px) auto 0;padding-top:clamp(16px,2.8dvh,30px);font:italic clamp(1.1rem,1.6vw,1.35rem)/1.5 Georgia,serif;color:#e9e4db;text-wrap:balance}
+.print-caption blockquote:before{content:"";position:absolute;inset:0 8% auto;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.print-caption blockquote:after{content:"";position:absolute;left:50%;top:0;transform:translate(-50%,-50%) rotate(45deg);background:var(--gold);width:6px;height:6px;box-shadow:0 0 0 3px #101620}
+#print-summary{max-width:36ch;min-height:6em;margin:clamp(12px,2dvh,20px) auto clamp(16px,2.6dvh,28px);font-size:1rem;line-height:1.5;color:#c9cbd0;text-wrap:pretty}
+.print-actions{display:grid;justify-items:center;gap:8px}
+#viewer #modal .print-actions .action{margin:0;min-height:49px;font-size:.9rem}
+.print-caption small{display:block;margin-top:13px;font-size:.84rem;color:#b9b9b8}
+@media(max-width:760px) and (orientation:portrait){
+ .print-room{grid-template-columns:1fr;padding:26px 15px 16px;gap:13px}
+ .print-caption{display:contents}
+ .print-meta{order:-2;letter-spacing:.08em;gap:7px;padding-inline:33px}
+ #viewer #dialog-title{order:-1;margin:0;font-size:1.7rem}
+ #dialog-title span{font-size:1rem}
+ .print-table{width:min(86%,47dvh,400px)}
+ .print-caption blockquote{display:none}
+ #print-summary{margin:4px auto 0;min-height:4.5em;font-size:.95rem}
+ .print-actions{gap:0}
+ .print-caption small{margin:0}
+}
+@media(max-height:620px) and (orientation:landscape){
+ .print-room{padding:20px 4%;grid-template-columns:47% 53%}
+ .print-caption{padding:0}
+ .print-table{width:min(90%,54dvh)}
+ .print-caption blockquote,#print-summary{display:none}
+ #viewer #dialog-title{margin:12px auto 16px;font-size:clamp(1.4rem,4.5vw,2.45rem)}
+ #dialog-title span{font-size:1rem}
+ .print-actions{gap:0}
+ .print-caption small{margin:0}
+ .print-meta{letter-spacing:.04em;gap:6px;padding-right:18px}
+ #viewer #modal .print-actions .action{font-size:.85rem;padding-inline:14px;min-height:42px}
+}
+
+/* The painting alone, with its tools in their own row below it. */
+#viewer.inspection.art-mode{width:100vw;height:100dvh;max-height:none;background:#030508;border:0;box-shadow:none;overflow:hidden}
+#viewer.art-mode #closeDialog,#viewer.art-mode .print-room,.art-room[hidden],.art-room [hidden]{display:none}
+.art-room{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100dvh;width:100%;background:#030508}
+.art-screen{position:relative;display:grid;place-items:center;grid-template:minmax(0,1fr) / minmax(0,1fr);overflow:hidden;touch-action:none;cursor:zoom-in}
+.art-screen:focus-visible{outline-offset:-2px}
+.art-screen.magnified{cursor:grab}
+.art-screen.magnified:active{cursor:grabbing}
+.art-screen img{max-width:100%;max-height:100%;min-height:0;min-width:0;pointer-events:none;user-select:none;-webkit-user-select:none}
+.art-tools{background:#090d14;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;height:calc(60px + env(safe-area-inset-bottom));padding:0 max(4px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px,env(safe-area-inset-left));gap:clamp(0px,1.2vw,24px)}
+.art-tools button:not([hidden]){min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.9rem}
+.art-tools #fitArt{min-width:50px;font-size:1rem;font-variant-numeric:tabular-nums}
+.art-tools button:disabled{opacity:.35;cursor:default}
+.art-tools button:hover:not(:disabled){color:#fff}
+.art-tools button:focus-visible{outline-offset:0}
+.art-tools #returnCard{margin-right:auto;padding-inline:1vw}
+.art-tools #exitArt{margin-left:auto}
+@media(max-width:350px){.art-tools #returnCard span{display:none}}

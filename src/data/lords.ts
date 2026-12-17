@@ -189,7 +189,7 @@ export const lords: Record<string, Lord> = {
     title: "Mirror of Frost",
     lore: {
       story: "After centuries of watching mortals repeat the same mistakes, the frost dragon Seralyth has decided to improve us. In the ice, he shapes a reflection of each person, free of whatever flaw he finds in the original.",
-      quote: "“Look again. Your reflection moved first.”",
+      quote: "“Your reflection is a soulless domain.”",
     },
     ascendedLore: {
       story: "The first king Seralyth replaced ended a war before sunrise. By noon, people were lining up outside the dragon’s lair with the names of others they wanted replaced.",
