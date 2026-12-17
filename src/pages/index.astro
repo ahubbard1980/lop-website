@@ -121,16 +121,33 @@ import '../styles/showcase.css';
   <div class="asc-stage">
    <div class="aureole" aria-hidden="true"></div>
    <div class="orbit" aria-hidden="true"><div class="wheel"></div><div class="seal"></div></div>
-   <div class="relic-lean"><div class="relic card" aria-hidden="true"></div></div>
+   <div class="relic-lean"><button class="relic card" type="button"></button></div>
    <div class="victory">
-    <div class="kicker"><i></i><span id="affLine"></span><i></i></div>
+    <div class="kicker"><i></i><span id="affLine" aria-live="polite"></span><i></i></div>
     <h2 id="awakenName"></h2>
     <blockquote id="invocation"></blockquote>
-    <div class="actions"><a id="goFight" class="action gold" href={PLAY_URL} target="_blank" rel="noopener"></a><button id="returnStory" class="link-button" type="button">Continue their story</button></div>
+    <div class="actions"><a id="goFight" class="action gold" href={PLAY_URL} target="_blank" rel="noopener"></a><button id="turnRelic" class="link-button" type="button"><Icon name="turn-symbol" />Turn card over</button></div>
    </div>
   </div>
+  <section class="pairings" aria-labelledby="handTitle">
+   <h3 class="kicker"><i></i><span id="handTitle"></span><i></i></h3>
+   <div id="hand"></div>
+  </section>
   <div class="recital"><button type="button" class="hear" aria-pressed="true"></button><button class="replay" type="button"><Icon name="turn-symbol" />Replay</button></div>
   <button type="button" class="exit" aria-label="Close the Ascension"><Icon name="close" /></button>
+ </div>
+</dialog>
+<dialog id="pairing" aria-labelledby="pairingName">
+ <button type="button" class="close" aria-label="Close"><Icon name="close" /></button>
+ <div class="pairing-room">
+  <img id="pairingCard" width="480" height="680" alt="">
+  <div class="pairing-note">
+   <div class="label" id="pairingLord"></div>
+   <h2 id="pairingName" aria-live="polite"></h2>
+   <div id="pairingType"></div>
+   <p id="pairingWhy"></p>
+   <div class="pairing-steps"><button id="pairingPrevious" type="button" aria-label="Previous card"><Icon name="down" /></button><span id="pairingPlace"></span><button id="pairingNext" type="button" aria-label="Next card"><Icon name="down" /></button></div>
+  </div>
  </div>
 </dialog>
   </Fragment>

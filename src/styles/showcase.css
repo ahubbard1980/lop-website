@@ -25,6 +25,7 @@
 .asc-stage{position:relative;width:53%;min-width:570px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:62px 0 34px;--cw:clamp(164px,min(23vw,40vh),470px)}
 .relic-lean{width:var(--cw);position:relative}
 #reveal .relic{width:100%;isolation:auto;transform-style:preserve-3d;transform:perspective(1100px) rotateY(180deg)}
+#reveal .relic.front{transform:perspective(1100px) rotateY(0deg)}
 .relic .face{backface-visibility:hidden;transform:rotateY(0deg);box-shadow:0 12px 50px #04070cb0,0 0 36px color-mix(in srgb,var(--element) 30%,transparent)}
 .relic .face+.face{transform:rotateY(180deg)}
 .orbit,.aureole{position:absolute;width:calc(var(--cw)*1.94);aspect-ratio:1;top:calc(var(--cw)*-.27);z-index:-2;color:var(--element)}
@@ -53,6 +54,59 @@
 .unfurl .wheel{animation:slowStar 4s cubic-bezier(.13,.67,.18,1) both}
 .unfurl .seal{animation:litSeal 1.8s ease both}
 .unfurl .victory{animation:speak .65s 1.02s ease-out backwards}
+.settled .soul{animation:fadeIn .55s ease-out both}
+.settled .seal{animation:none}
+.settled .victory{animation-delay:.2s}
+
+/* Three cards that pair well with the Lord, held out at the foot of the painting. */
+.pairings{--pw:clamp(108px,min(14.6vw,27.3vh),276px);position:absolute;right:0;bottom:0;width:49%;padding:130px 1% max(30px,3.8vh);text-align:center}
+.pairings:before{content:"";position:absolute;inset:0 -18%;z-index:-1;background:radial-gradient(ellipse 50% 84% at 50% 82%,#060b16f5,#060b16cc 55%,transparent 100%)}
+.unfurl .pairings{animation:speak .6s 2.15s ease-out backwards}
+.pairings h3{font-size:clamp(.8rem,.98vw,1.08rem);letter-spacing:.16em;margin:0 0 clamp(16px,2.4vh,26px);color:color-mix(in srgb,var(--element) 45%,white);text-shadow:0 1px 4px #000,0 0 14px #000}
+.pairings h3 i{width:clamp(20px,3.4vw,64px)}
+#hand{display:flex;justify-content:center;gap:clamp(8px,1vw,18px)}
+#hand button{--turn:0deg;--drop:0px;position:relative;width:var(--pw);border-radius:4.6% / 3.3%;transform:translateY(var(--drop)) rotate(var(--turn));transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s;box-shadow:0 10px 26px #000b,0 0 0 1px #f7ddb833}
+#hand button:first-child{--turn:-4deg;--drop:7px}
+#hand button:last-child{--turn:4deg;--drop:7px}
+#hand img{display:block;width:100%;height:auto;aspect-ratio:480/680;border-radius:inherit}
+#hand span{position:absolute;right:6px;bottom:6px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#ffdf9c;background:#0a101ce8;opacity:0;transition:opacity .25s}
+#hand span .icon{width:16px;height:16px}
+#hand button:hover,#hand button:focus-visible{transform:translateY(-9px) rotate(0deg) scale(1.07);z-index:1;box-shadow:0 18px 34px #000c,0 0 26px color-mix(in srgb,var(--element) 55%,transparent),0 0 0 1px color-mix(in srgb,var(--element) 70%,white)}
+#hand button:hover span,#hand button:focus-visible span{opacity:1}
+#hand button:focus-visible{outline:2px solid #ffe7b0;outline-offset:3px}
+.unfurl #hand button{animation:dealt .62s cubic-bezier(.2,.75,.3,1) backwards}
+.unfurl #hand button:nth-child(1){animation-delay:2.3s}
+.unfurl #hand button:nth-child(2){animation-delay:2.43s}
+.unfurl #hand button:nth-child(3){animation-delay:2.56s}
+.settled .pairings{animation-delay:.3s}
+.settled #hand button:nth-child(1){animation-delay:.4s}
+.settled #hand button:nth-child(2){animation-delay:.5s}
+.settled #hand button:nth-child(3){animation-delay:.6s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes dealt{from{opacity:0;transform:translateY(80px) rotate(11deg) scale(.9)}to{opacity:1;transform:translateY(var(--drop)) rotate(var(--turn))}}
+
+#pairing{width:min(94vw,880px);max-height:94dvh;background:radial-gradient(ellipse at 22% 0%,#1e2733,transparent 65%),#090f18;overscroll-behavior:contain}
+#pairing .close{position:absolute;top:12px;right:12px;margin:0;float:none}
+.pairing-room{display:grid;grid-template-columns:min(48%,56dvh) 1fr;align-items:center;gap:clamp(24px,4.6vw,56px);padding:clamp(24px,4vw,44px)}
+#pairingCard{display:block;width:100%;height:auto;aspect-ratio:480/680;border-radius:4.6% / 3.3%;box-shadow:0 20px 40px -8px #000c,0 0 0 1px #f7ddb833}
+.pairing-note{text-align:center}
+.pairing-note .label{color:var(--gold);font-size:.82rem;letter-spacing:.14em}
+#pairing h2{font-size:clamp(1.5rem,2.9vw,2.2rem);line-height:1.18;margin:14px 0 8px;text-wrap:balance}
+#pairingType{font:italic 1.08rem/1.35 Georgia,serif;color:#c9cbd0}
+#pairingWhy{position:relative;margin:24px auto 0;padding-top:24px;max-width:29ch;min-height:9.5em;font-size:1.14rem;line-height:1.5;color:#f1ebe0;text-wrap:pretty}
+#pairingWhy:before{content:"";position:absolute;inset:0 8% auto;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.pairing-steps{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:14px;font:600 .95rem "Source Sans Pro",Arial,sans-serif;color:#c9cbd0}
+.pairing-steps span{min-width:4em}
+.pairing-steps button{width:46px;height:46px;display:grid;place-items:center;color:var(--gold);border-radius:50%;border:1px solid #f7ca794d}
+.pairing-steps button:hover{color:#fff;border-color:#f7ca79}
+.pairing-steps .icon{width:19px;height:12px;transform:rotate(90deg)}
+#pairingNext .icon{transform:rotate(-90deg)}
+@media(max-width:640px){
+ .pairing-room{grid-template-columns:1fr;justify-items:center;gap:16px;padding:20px 18px 18px}
+ #pairingCard{width:min(78%,39dvh)}
+ #pairing h2{margin:8px 0 4px}
+ #pairingWhy{margin-top:12px;padding-top:14px;min-height:6em;max-width:34ch;font-size:1.04rem}
+}
 @keyframes callSoul{0%,19%{opacity:0;transform:scale(1.045)}45%{opacity:.86}100%{opacity:1;transform:scale(1)}}
 @keyframes litSeal{0%{opacity:.16;transform:scale(.65)}42%{opacity:.93;transform:scale(1.04)}66%{opacity:.2;transform:scale(1.26)}100%{opacity:0;transform:scale(1.4)}}
 @keyframes slowStar{0%{opacity:0;transform:rotate(-68deg) scale(.72)}21%{opacity:1}100%{opacity:.44;transform:rotate(7deg) scale(1)}}
@@ -63,16 +117,19 @@
  .victory{margin-top:19px}
  #awakenName{font-size:2.5rem}
  .victory blockquote{margin:7px auto 14px;font-size:1.12rem}
+ .pairings{padding-bottom:20px}
+ .pairings h3{margin-bottom:13px}
  .recital,.exit{top:8px}
 }
 @media(max-width:960px) and (min-width:741px){
  .asc-stage{width:58%;min-width:425px}
+ .pairings{--pw:clamp(100px,min(14.4vw,29vh),140px)}
  .victory .action{padding-inline:13px}
 }
 @media(max-width:740px){
- .ritual{align-items:flex-end}
- .ritual .soul{inset:0;width:100%;height:54%;background-position:var(--focus) 24%;mask-image:linear-gradient(#000 57%,transparent 100%)}
- .ritual .wash{background:linear-gradient(0deg,#080d16 22%,transparent 62%,#080d1600 77%,#080d1677)}
+ .ritual{flex-direction:column;justify-content:flex-end}
+ .ritual .soul{inset:0;width:100%;height:54svh;background-position:var(--focus) 24%;mask-image:linear-gradient(#000 57%,transparent 100%)}
+ .ritual .wash{height:100svh;background:linear-gradient(0deg,#080d16 22%,transparent 62%,#080d1600 77%,#080d1677)}
  .asc-stage{width:100%;min-width:0;--cw:clamp(150px,min(48vw,29svh),250px);margin:clamp(130px,23svh,340px) auto clamp(20px,3.4svh,56px)}
  .wheel{mask-image:linear-gradient(#000 77%,transparent 93%)}
  .victory{margin-top:25px}
@@ -84,7 +141,19 @@
  #awakenName{font-size:clamp(2.12rem,10.6vw,4.2rem)}
  .recital,.exit{top:12px}
  .recital{gap:17px}
+ .pairings{--pw:min(36.4vw,195px);position:relative;width:100%;padding:14px 10px 34px}
+ .pairings:before{content:none}
+ #hand{gap:0}
+ #hand button+button{margin-left:min(-7.4vw,-1px)}
+ #hand button:nth-child(2){z-index:1}
 }
+@media(max-width:640px) and (max-height:700px){#pairingCard{width:min(78%,31dvh)}}
+
+@media(min-width:741px) and (max-width:960px) and (min-height:1100px){.pairings{--pw:17.6vw;width:60%}}
+
+@media(min-width:741px) and (max-width:1100px){.victory blockquote{max-width:20em}}
+@media(min-width:741px) and (max-width:960px){.victory blockquote{max-width:16em}}
+@media(min-width:741px) and (max-width:830px) and (max-height:700px){.pairings{--pw:12.2vw}}
 
 /* --- A card up close */
 #viewer.inspection{width:min(94vw,1080px);max-height:94dvh;background:radial-gradient(ellipse at 16% 0%,#1e2733,transparent 65%),#090f18;overflow-x:hidden;overscroll-behavior:contain}
@@ -133,22 +202,3 @@
  .print-meta{letter-spacing:.04em;gap:6px;padding-right:18px}
  #viewer #modal .print-actions .action{font-size:.85rem;padding-inline:14px;min-height:42px}
 }
-
-/* The painting alone, with its tools in their own row below it. */
-#viewer.inspection.art-mode{width:100vw;height:100dvh;max-height:none;background:#030508;border:0;box-shadow:none;overflow:hidden}
-#viewer.art-mode #closeDialog,#viewer.art-mode .print-room,.art-room[hidden],.art-room [hidden]{display:none}
-.art-room{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100dvh;width:100%;background:#030508}
-.art-screen{position:relative;display:grid;place-items:center;grid-template:minmax(0,1fr) / minmax(0,1fr);overflow:hidden;touch-action:none;cursor:zoom-in}
-.art-screen:focus-visible{outline-offset:-2px}
-.art-screen.magnified{cursor:grab}
-.art-screen.magnified:active{cursor:grabbing}
-.art-screen img{max-width:100%;max-height:100%;min-height:0;min-width:0;pointer-events:none;user-select:none;-webkit-user-select:none}
-.art-tools{background:#090d14;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;height:calc(60px + env(safe-area-inset-bottom));padding:0 max(4px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px,env(safe-area-inset-left));gap:clamp(0px,1.2vw,24px)}
-.art-tools button:not([hidden]){min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.9rem}
-.art-tools #fitArt{min-width:50px;font-size:1rem;font-variant-numeric:tabular-nums}
-.art-tools button:disabled{opacity:.35;cursor:default}
-.art-tools button:hover:not(:disabled){color:#fff}
-.art-tools button:focus-visible{outline-offset:0}
-.art-tools #returnCard{margin-right:auto;padding-inline:1vw}
-.art-tools #exitArt{margin-left:auto}
-@media(max-width:350px){.art-tools #returnCard span{display:none}}

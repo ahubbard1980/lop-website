@@ -110,8 +110,7 @@ function dealCards(group: string[]) {
         cue('card');
         showLord(id);
       } else if (!turning) {
-        cue('card');
-        showLarge();
+        ascend();
       }
     };
     btn.onpointermove = (e) => {
@@ -152,7 +151,7 @@ function showLord(id: string, animate = true) {
   cards.forEach((btn, i) => {
     btn.classList.remove('chosen', 'wing', 'left', 'right');
     btn.classList.add(...places[(i - at + 3) % 3]);
-    btn.setAttribute('aria-label', (i === at ? 'Inspect ' : 'Choose ') + fullName(group[i]));
+    btn.setAttribute('aria-label', (i === at ? 'Ascend ' : 'Choose ') + fullName(group[i]));
   });
   if (from) {
     turnTo(at * 120, from);
@@ -318,20 +317,22 @@ function flipLord(chime = true) {
   updateSummary();
 }
 
-const ascension = setUpAscension({ reduced, face, onClose: () => (wake(), $('#flip').focus({ preventScroll: true })) });
-const showLarge = () => {
+const ascension = setUpAscension({ reduced, face, onClose: wake });
+/** Opens the Ascension, full screen. A Lord who has Ascended already goes straight there. */
+function ascend() {
+  const from = $('.chosen', fan).getBoundingClientRect();
+  const settled = ascended;
+  if (settled) cue('card');
+  // The Ascension has its own sound.
+  else flipLord(false);
+  ascension.open(chosenLord, from, settled);
+  wake();
+}
+$('#flip').onclick = () => (ascended ? flipLord() : ascend());
+$('#inspect').onclick = () => {
   openInspector(chosenLord, ascended);
   wake();
 };
-$('#flip').onclick = () => {
-  if (ascended) return flipLord();
-  const from = $('.chosen', fan).getBoundingClientRect();
-  // The Ascension has its own sound.
-  flipLord(false);
-  ascension.open(chosenLord, from);
-  wake();
-};
-$('#inspect').onclick = showLarge;
 $('#sceneName').onclick = () => chooseAffinity(lead);
 
 // The hero's portraits and paintings, and the gallery's affinity buttons.

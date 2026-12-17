@@ -1,14 +1,16 @@
 // A Nexus Lord's Ascension, full screen: the card lifts out of the gallery,
 // turns over in a burst of its affinity's magic, and the Ascended side comes
 // alive as the Lord speaks. Everything is timed from the turn, 0.85 seconds in,
-// as its affinity's sound rises.
+// as its affinity's sound rises. Then the card can be turned over, and three
+// that pair well with the Lord are dealt beside it (pairings.ts).
 import { asset } from '../data/asset';
 import { lords } from '../data/lords';
 import { playAsUrl } from '../data/site';
 import { affinityOf, bringToLife } from '../living/card';
 import { lightCard, type CardLight } from '../living/cardLight';
 import { $, icon } from './dom';
-import { ASCENSION_LINES, hush, isSilenced, onSound, setSound, voiceAscension } from './sound';
+import { setUpPairings } from './pairings';
+import { ASCENSION_LINES, cue, hush, isSilenced, onSound, setSound, voiceAscension } from './sound';
 
 /** Where each Lord stands across their painting, in %. */
 const FOCUS: Record<string, number> = {
@@ -24,6 +26,10 @@ const INKS: Record<string, string> = { divinity: '#ffda79', corruption: '#ff4c3e
 
 const TURNS_AT = 0.85;
 const TURN_MS = 1570;
+/** The card crossing from the gallery already turned, and turning over afterwards. */
+const SETTLE_MS = 620;
+const FLIP_MS = 640;
+const SEEN_FROM = 'perspective(1100px) ';
 const TAU = Math.PI * 2;
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
@@ -37,12 +43,13 @@ export function setUpAscension({ reduced, face, onClose }: Options) {
   const door = $<HTMLDialogElement>('#reveal');
   const scene = $('.ritual', door);
   const lean = $('.relic-lean', door);
-  const card = $('.relic', door);
+  const card = $<HTMLButtonElement>('.relic', door);
   const orbit = $('.orbit', door);
   const soul = $('.soul', door);
   const canvas = $<HTMLCanvasElement>('#element', door);
   const ctx = canvas.getContext('2d')!;
   const mute = $<HTMLButtonElement>('.hear', door);
+  const pairs = setUpPairings();
 
   let id = 'seris';
   let kind = 'divinity';
@@ -51,6 +58,10 @@ export function setUpAscension({ reduced, face, onClose }: Options) {
   let alive = 0;
   let still = () => {};
   let light: CardLight | undefined;
+  /** Whether the Ascended side is showing. */
+  let back = true;
+  /** When the card comes to rest, by performance.now(). */
+  let restsAt = 0;
   let width = 0;
   let height = 0;
   /** The card's centre, and the ring's radius. */
@@ -227,8 +238,8 @@ export function setUpAscension({ reduced, face, onClose }: Options) {
     });
   }
 
-  function rest() {
-    cancelAnimationFrame(frame);
+  /** Stops the card's light and its painting. */
+  function sleep() {
     clearTimeout(alive);
     still();
     still = () => {};
@@ -236,49 +247,100 @@ export function setUpAscension({ reduced, face, onClose }: Options) {
     light = undefined;
     lean.style.transform = '';
   }
+  /** Lights the side that's showing, and wakes its painting if it's the Ascended one. */
+  function wake() {
+    const shown = (back ? card.lastElementChild : card.firstElementChild) as HTMLElement;
+    if (back) still = bringToLife(shown, id);
+    light = lightCard(shown, id, back, {
+      onLean: (rx, ry) => (lean.style.transform = `perspective(1300px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`),
+    });
+    light.flare();
+  }
+  function rest() {
+    cancelAnimationFrame(frame);
+    sleep();
+  }
 
-  /** Plays it, with the card rising from `from` (its place in the gallery) if it's given. */
-  function begin(from?: DOMRect) {
+  /** Names the side that's showing, with what the Lord says there. */
+  function describe() {
+    const { name, title, lore } = lords[id];
+    const side = back ? 'Ascended' : 'Nexus Lord';
+    $('#affLine').textContent = `${affinityOf(id).title} · ${side}`;
+    $('#invocation').textContent = back ? `“${ASCENSION_LINES[id]}”` : lore.quote;
+    card.setAttribute('aria-label', `${name}, ${title}, ${side}. Turn card over.`);
+    card.classList.toggle('front', !back);
+  }
+
+  /** Turns the card over, once it has come to rest. */
+  function flip() {
+    if (performance.now() < restsAt) return;
+    sleep();
+    cue('flip');
+    back = !back;
+    describe();
+    if (reduced()) return card.getAnimations().forEach((a) => a.cancel());
+    const from = back ? 0 : 180;
+    const turns = card.getAnimations();
+    card.animate(
+      [
+        { transform: `${SEEN_FROM}rotateY(${from}deg) scale(1)` },
+        { transform: `${SEEN_FROM}rotateY(${from + 90}deg) scale(1.06)` },
+        { transform: `${SEEN_FROM}rotateY(${from + 180}deg) scale(1)` },
+      ],
+      { duration: FLIP_MS, easing: 'cubic-bezier(.4,.05,.3,1)', fill: 'forwards' },
+    );
+    turns.forEach((a) => a.cancel());
+    restsAt = performance.now() + FLIP_MS;
+    alive = window.setTimeout(wake, FLIP_MS * 0.6);
+  }
+
+  /**
+   * Plays it, with the card rising from `from` (its place in the gallery) if it's given.
+   * One that has Ascended already (`settled`) just crosses over, without the burst or the voice.
+   */
+  function begin(from?: DOMRect, settled = false) {
     rest();
-    scene.classList.remove('unfurl');
+    back = true;
+    describe();
+    scene.classList.remove('unfurl', 'settled');
     card.getAnimations().forEach((a) => a.cancel());
     card.innerHTML = face(id, false) + face(id, true);
     card.querySelectorAll('img').forEach((img) => (img.loading = 'eager'));
     void scene.offsetHeight;
     measure();
     inkBrush();
-    const back = card.lastElementChild as HTMLElement;
+    restsAt = 0;
     if (!reduced()) {
       const r = card.getBoundingClientRect();
       const q = from ?? r;
       const x = q.left + q.width / 2 - r.left - r.width / 2;
       const y = q.top + q.height / 2 - r.top - r.height / 2;
-      const p = 'perspective(1100px) ';
-      card.animate(
-        [
-          { transform: `${p}translate(${x}px,${y}px) scale(${q.width / r.width})` },
-          { transform: `${p}translateY(0px) rotateY(-13deg) scale(1.015)`, offset: 0.3 },
-          { transform: `${p}translateY(-3%) rotateY(0deg) scale(.955)`, offset: 0.41 },
-          { transform: `${p}rotateY(90deg) scale(1.16)`, offset: 0.54 },
-          { transform: `${p}rotateY(191deg) scale(1.09)`, offset: 0.72 },
-          { transform: `${p}rotateY(180deg) scale(1)` },
-        ],
-        { duration: TURN_MS, easing: 'linear', fill: 'forwards' },
-      );
+      const p = SEEN_FROM;
+      const place = `${p}translate(${x}px,${y}px) scale(${q.width / r.width})`;
+      const turning = [
+        { transform: place },
+        { transform: `${p}translateY(0px) rotateY(-13deg) scale(1.015)`, offset: 0.3 },
+        { transform: `${p}translateY(-3%) rotateY(0deg) scale(.955)`, offset: 0.41 },
+        { transform: `${p}rotateY(90deg) scale(1.16)`, offset: 0.54 },
+        { transform: `${p}rotateY(191deg) scale(1.09)`, offset: 0.72 },
+        { transform: `${p}rotateY(180deg) scale(1)` },
+      ];
+      const crossing = [{ transform: `${place} rotateY(180deg)` }, { transform: `${p}translate(0px,0px) scale(1) rotateY(180deg)` }];
+      card.animate(settled ? crossing : turning, {
+        duration: settled ? SETTLE_MS : TURN_MS,
+        easing: settled ? 'cubic-bezier(.3,.1,.2,1)' : 'linear',
+        fill: 'forwards',
+      });
       start = performance.now();
+      restsAt = start + (settled ? SETTLE_MS : TURN_MS);
       motes = Array.from({ length: 200 }, (_, i) => ({ a: (i * TAU) / 200 + 0.014 * Math.random(), s: Math.random(), d: 0.22 + Math.random() * 1.66 }));
-      frame = requestAnimationFrame(draw);
+      if (!settled) frame = requestAnimationFrame(draw);
       // The painting wakes as its side comes round, the frame still bright from the burst.
-      alive = window.setTimeout(() => {
-        still = bringToLife(back, id);
-        light = lightCard(back, id, true, {
-          onLean: (rx, ry) => (lean.style.transform = `perspective(1300px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`),
-        });
-        light.flare();
-      }, TURNS_AT * 1000);
+      alive = window.setTimeout(wake, settled ? SETTLE_MS : TURNS_AT * 1000);
     }
     scene.classList.add('unfurl');
-    voiceAscension(id, reduced());
+    scene.classList.toggle('settled', settled);
+    if (!settled) voiceAscension(id, reduced());
   }
 
   onSound(() => {
@@ -301,21 +363,24 @@ export function setUpAscension({ reduced, face, onClose }: Options) {
   });
   scene.addEventListener('pointerleave', () => light?.point(null));
   $('.exit', door).onclick = () => door.close();
-  $('#returnStory').onclick = () => door.close();
+  card.onclick = flip;
+  $('#turnRelic').onclick = flip;
   $('.replay', door).onclick = () => begin();
   door.addEventListener('close', () => {
     rest();
     hush();
     card.replaceChildren();
+    pairs.clear();
     document.body.classList.remove('locked');
-    scene.classList.remove('unfurl');
+    scene.classList.remove('unfurl', 'settled');
     onClose();
   });
   addEventListener('resize', () => door.open && measure(), { passive: true });
 
   return {
     isOpen: () => door.open,
-    open(lord: string, from?: DOMRect) {
+    /** With the Lord's card already Ascended (`settled`), it opens without the ceremony. */
+    open(lord: string, from?: DOMRect, settled = false) {
       id = lord;
       const a = affinityOf(id);
       kind = a.id;
@@ -325,10 +390,9 @@ export function setUpAscension({ reduced, face, onClose }: Options) {
       soul.style.setProperty('--focus', `${FOCUS[id]}%`);
       soul.style.setProperty('--home', WIDE.includes(id) ? '100%' : '72%');
       $('.seal', door).innerHTML = icon(a.id);
-      $('#affLine').textContent = `${a.title} · Ascended`;
       $('#awakenName').textContent = name;
-      $('#awakenName').setAttribute('aria-label', `${name}, ${title}, Ascended`);
-      $('#invocation').textContent = `“${ASCENSION_LINES[id]}”`;
+      $('#awakenName').setAttribute('aria-label', `${name}, ${title}`);
+      pairs.deal(id);
       const fight = $<HTMLAnchorElement>('#goFight');
       fight.href = playAsUrl(id);
       fight.textContent = `Play as ${name}`;
@@ -336,7 +400,7 @@ export function setUpAscension({ reduced, face, onClose }: Options) {
       door.showModal();
       door.scrollTop = 0;
       $('.exit', door).focus({ preventScroll: true });
-      begin(from);
+      begin(from, settled);
     },
   };
 }

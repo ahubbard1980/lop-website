@@ -5,12 +5,11 @@
 //
 // It stops if the lesson no longer adds up with the cards, and names any card
 // whose text has changed, so the steps about it can be read again.
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { copyPicture, find, game, plain } from './game-cards.mjs';
 
 const path = (p) => fileURLToPath(new URL(p, import.meta.url));
-const game = new URL('../../LoP-Simulator/', import.meta.url);
-const { CARD_DRAFTS_SNAPSHOT } = await import(new URL('src/data/cardDraftsSnapshot.ts', game));
 
 const problems = [];
 const check = (ok, message) => ok || problems.push(message);
@@ -26,22 +25,6 @@ const CARDS = {
   skeleton: 'Corruption::Skeleton',
 };
 const LORDS = { curasais: 'Divinity::Curasais, Knight of Lumoria', khaz: 'Corruption::Khaz, Warlord of Bone' };
-
-function find(key) {
-  const card = CARD_DRAFTS_SNAPSHOT.find((c) => c.cardKey === key);
-  if (!card) throw new Error(`The game has no published card "${key}".`);
-  return card;
-}
-
-/** Card text as plain words: "{resonance:1}" is an icon on the card. */
-const plain = (text) =>
-  text
-    .replace(/\{(?:white)?(focus|resonance):(\w+)\}/g, (_, what, n) => `${n} ${what[0].toUpperCase()}${what.slice(1)}`)
-    .replace(/\{(\w+)\}/g, ' $1 ')
-    .replace(/\*/g, ' ')
-    .replace(/\s+/g, ' ')
-    .replace(/ (?=[:.,])/g, '')
-    .trim();
 
 /** One panel of a Nexus Lord's card: its heading, then its text. */
 function ability(text, label) {
@@ -59,8 +42,9 @@ mkdirSync(pictures, { recursive: true });
 
 const cards = {};
 for (const [id, key] of Object.entries(CARDS)) {
-  const { name, cost, power, toughness, rulesText, imageUrl } = find(key);
-  copyFileSync(new URL(`public${imageUrl.split('?')[0]}`, game), `${pictures}${id}.webp`);
+  const card = find(key);
+  const { name, cost, power, toughness, rulesText } = card;
+  copyPicture(card, `${pictures}${id}.webp`);
   cards[id] = { name, cost, power, toughness, text: plain(rulesText ?? '') };
 }
 

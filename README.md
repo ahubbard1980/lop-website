@@ -24,7 +24,8 @@ Astro, with no framework and no integrations. Pages are static HTML, and each lo
 - `src/layouts/BaseLayout.astro`: the page shell, with title, description, preloads, header and footer.
 - `src/components/`: the header, footer and icons, plus the Lore page's paintings, portraits and ornaments.
 - `src/data/lords.ts`: the five affinities and the 15 Nexus Lords, with the lore and summaries shown in the gallery.
-- `src/scripts/`: `home.ts`, `lore.ts` and `rules.ts`, one per page, and the parts they share. `walkthrough.ts` runs the Rules page's walkthrough. `film.ts` plays the home page's film, `ascension.ts` the full-screen Ascensions, `inspector.ts` the card up close, and `sound.ts` every sound but the film's.
+- `src/data/pairings.ts`: three cards that pair well with each Lord, and why. What's printed on them is in `pairingCards.ts`, copied from the game: don't edit it here.
+- `src/scripts/`: `home.ts`, `lore.ts` and `rules.ts`, one per page, and the parts they share. `walkthrough.ts` runs the Rules page's walkthrough. `film.ts` plays the home page's film, `ascension.ts` the full-screen Ascensions, `pairings.ts` the three cards dealt beside them, `inspector.ts` the card up close, and `sound.ts` every sound but the film's.
 - `src/living/`: what makes the pictures move. `heroArt.ts` and `heroScenes.ts` move the hero's paintings, `heroAir.ts` draws what drifts in front of them, `card.ts` brings an Ascended card to life, and `cardLight.ts` lights a card's frame. `specs.ts` and `paintingMotion.ts` are copied from the game: don't edit them here.
 - `src/walkthrough/`: the walkthrough's lesson (`lesson.ts`) and its cards (`cards.ts`, copied from the game: don't edit it here).
 - `scripts/`: tools that make picture files, run by hand. Run `node scripts/make-hero-motion.mjs <lord>` if a hero painting changes, `node scripts/make-card-relief.mjs` if a card frame changes, and `node scripts/sync-living-art.mjs` if the game's living cards change.
@@ -39,6 +40,7 @@ These are copies, and nothing updates them automatically:
 - Card images: `public/assets/cards/<lord>.webp` and `<lord>-ascended.webp`.
 - Lord summaries: `src/data/lords.ts`.
 - The walkthrough on the Rules page: run `node scripts/sync-walkthrough.mjs` after the game's `npm run sync-cards`. It brings over the cards' pictures and text, says which cards have changed, and stops if the lesson no longer adds up or no longer matches the game's tutorial. The two Lords' pictures are the ones in `public/assets/cards/`.
+- The cards that pair well with each Lord: run `node scripts/sync-pairings.mjs` after the game's `npm run sync-cards`, and after any change to `src/data/pairings.ts`. It brings over the cards' pictures and text, and says which have changed so their reasons can be read again.
 - The film: `public/assets/film/`, filmed from the real game.
 - The Nexus Lords' voices: `public/assets/voice/`, from the game. Their captions, loudness and timing are in `src/scripts/sound.ts`.
 - The sounds of Ascending: `public/assets/voice/ascend-<affinity>.m4a`, made with ElevenLabs, with the game's own ascend sounds mixed in (all but Divinity).
