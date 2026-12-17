@@ -1,0 +1,105 @@
+---
+// The Rules page's opening: the first two turns of the game's tutorial, played
+// out on a small table. src/scripts/walkthrough.ts runs it; the lesson itself
+// is in src/walkthrough/lesson.ts.
+import { asset } from '../data/asset';
+import { TUTORIAL_URL } from '../data/site';
+import { LORDS } from '../walkthrough/cards';
+import Icon from './Icon.astro';
+
+const lords = [
+  { id: 'khaz', short: 'Khaz', affinity: 'corruption', whose: 'opponent’s' },
+  { id: 'curasais', short: 'Curasais', affinity: 'divinity', whose: 'your' },
+] as const;
+---
+
+<section class="opening" aria-labelledby="opening-heading" id="walkthrough">
+ <img src={asset('art', 'ley-road.webp')} class="ot-sky" alt="" fetchpriority="high">
+ <div class="ot-frame">
+  <div class="ot-heading">
+   <h1 id="opening-heading">How to Play</h1>
+   <div class="ot-links">
+    <a class="link-button" href={TUTORIAL_URL} target="_blank" rel="noopener"><Icon name="swords" />Play the tutorial</a>
+    <a class="link-button" href="#reference"><Icon name="book" />Skip to rules</a>
+   </div>
+  </div>
+  <div class="ot-match" hidden role="region" aria-label="Your first two turns" aria-roledescription="Interactive walkthrough">
+   <div class="ot-board">
+    {lords.map(({ id, short, affinity, whose }) => (
+    <div class={`ot-lord ot-${id}`} role="group" aria-label={`${short}, ${whose} Nexus Lord`}>
+     <div class="ot-name"><svg aria-hidden="true"><use href={`#${affinity}`}></use></svg>{short}</div>
+     <button type="button" class="ot-face" data-lord={id} aria-label={`Inspect ${short}, ${whose} Nexus Lord`} aria-haspopup="dialog" title={`Inspect ${short}`}>
+      <img src={asset('cards', `${id}.webp`)} alt="" width="822" height="1122" draggable="false">
+      <span class="ot-magnifier"><Icon name="lens" /></span>
+     </button>
+     <div class="ot-stats">
+      <span title="Life"><svg aria-hidden="true"><use href="#ot-heart"></use></svg><strong data-stat={`${id}Life`}>{LORDS[id].life}</strong><span class="sr"> Life</span></span>
+      <span title="Focus"><svg aria-hidden="true"><use href="#ot-jewel"></use></svg><strong data-stat={`${id}Focus`}>0</strong><span class="sr"> Focus</span></span>
+     </div>
+     <div class="ot-progress"><span>Ascension</span> <strong>0 / {LORDS[id].ascension}</strong></div>
+    </div>
+    ))}
+    <div class="ot-field">
+     <img class="ot-enemy-art" alt="" src={asset('art', 'khaz.webp')}>
+     <img class="ot-ally-art" alt="" src={asset('art', 'curasais.webp')}>
+     <div class="ot-legend" aria-hidden="true">
+      <span class="ot-tip"><Icon name="lens" />Inspect either Lord</span>
+      <span><svg><use href="#ot-heart"></use></svg>Life</span>
+      <span><svg><use href="#ot-jewel"></use></svg>Focus</span>
+     </div>
+     <div class="ot-pop" hidden aria-hidden="true"></div>
+     <div class="ot-rival-hand" aria-hidden="true"></div>
+     <div class="ot-line"><button type="button" aria-haspopup="dialog"><span></span><Icon name="lens" /></button></div>
+     <div class="ot-zone" aria-hidden="true"></div>
+     <div class="ot-pieces" aria-hidden="true"></div>
+    </div>
+    <div class="ot-effect" aria-hidden="true">
+     <svg viewBox="0 0 1000 650" preserveAspectRatio="none"><path d="M539 374 Q605 212 783 156"/><path d="M751 143L798 151 762 181 766 160Z"/></svg>
+    </div>
+    <span class="sr" data-position></span>
+   </div>
+   <div class="ot-guide">
+    <div class="ot-index">
+     <div class="ot-count"><span>Your first two turns</span><span data-count></span></div>
+     <div class="ot-steps" role="group" aria-label="Choose a step"></div>
+    </div>
+    <div class="ot-copy" aria-live="polite" aria-atomic="true">
+     <div class="ot-phase"></div>
+     <h2></h2>
+     <div class="ot-body"></div>
+     <span class="sr" data-extra></span>
+    </div>
+    <button type="button" class="ot-do action gold"></button>
+    <a class="ot-play action gold" href={TUTORIAL_URL} target="_blank" rel="noopener" hidden><Icon name="swords" />Play the tutorial</a>
+    <div class="ot-controls">
+     <button type="button" data-prev>Back</button>
+     <a data-rule href="#deck">Setup rules</a>
+     <button type="button" data-reset>Restart</button>
+    </div>
+   </div>
+   <dialog class="ot-reader" aria-labelledby="ot-card-name">
+    <div class="ot-reader-head"><h3 id="ot-card-name"></h3><button type="button" aria-label="Close card" autofocus><Icon name="close" /></button></div>
+    <div class="ot-reading">
+     <div class="ot-print">
+      <img alt="">
+      <span class="ot-mark" hidden aria-hidden="true"></span>
+     </div>
+     <div class="ot-notes">
+      <div class="ot-faces" hidden role="group" aria-label="Card face">
+       <button type="button" data-face="front" aria-pressed="true">In play</button>
+       <button type="button" data-face="back" aria-pressed="false">Ascended preview</button>
+      </div>
+      <div class="ot-live" hidden></div>
+      <p class="ot-brief"></p>
+      <div class="ot-abilities" hidden></div>
+     </div>
+    </div>
+   </dialog>
+  </div>
+  <noscript><p>Read the Quickstart below, or enable JavaScript to play through the first two turns here.</p></noscript>
+ </div>
+</section>
+
+<script>
+  import '../scripts/walkthrough';
+</script>

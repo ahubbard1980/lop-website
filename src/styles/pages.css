@@ -1,8 +1,8 @@
 /* Shared page art, small-screen navigation, and reader controls */
 #main{padding-top:var(--bar)}
 .cover-art{position:absolute;inset:0;z-index:-2;object-fit:cover;height:100%;width:100%;pointer-events:none}
-.frontispiece,.rules-cover{isolation:isolate;position:relative;display:flex}
-.frontispiece:after,.rules-cover:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.frontispiece{isolation:isolate;position:relative;display:flex}
+.frontispiece:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
 main h1{font:700 clamp(3rem,5.7vw,7.8rem)/1.05 "Cinzel Decorative",Georgia,serif;letter-spacing:-.035em;color:#ffebbd;text-wrap:balance}
 .jump{display:flex;align-items:center;position:relative;min-width:0}
 .jump .icon{width:18px;height:16px;position:absolute;right:9px;pointer-events:none;color:var(--gold)}
@@ -55,12 +55,6 @@ dialog.plate{width:fit-content;border:none;max-width:95vw;max-height:94dvh;overf
 .fin{margin:80px 0 0}
 .lore-page .afterword{background:linear-gradient(#0b111dd9,#090f19ab,#0a0e17e8),url(/assets/story/parley-wide.webp) center 38%/cover}
 /* Quickstart */
-.rules-cover{padding:clamp(50px,5vw,98px) 0;align-items:center;min-height:clamp(345px,28vw,550px);border-bottom:1px solid #ad894c8a}
-.rules-cover .cover-art{object-position:65% 48%}
-.rules-cover:after{background:linear-gradient(90deg,#070c18c7,#0c111f87 38%,transparent 71%),linear-gradient(transparent 55%,#090d1470)}
-.rules-cover .wrap{max-width:1290px}
-.rules-cover .kicker{justify-content:start;margin-bottom:16px}
-.rules-cover p{font-size:clamp(1.12rem,1.48vw,1.42rem);line-height:1.5;color:#f2f0e8;max-width:min(26em,49%);margin:16px 0 20px;text-wrap:pretty}
 .pdfs{display:flex;gap:clamp(15px,2vw,36px);align-items:center}
 .pdfs .link-button{color:#ffe1a0;letter-spacing:.067em;font-weight:600;border-bottom:1px solid #debc7450}
 .pdfs .link-button:hover{color:white;border-color:currentColor}
@@ -128,7 +122,6 @@ dialog.plate{width:fit-content;border:none;max-width:95vw;max-height:94dvh;overf
  .rule-layout{display:block;padding:0 0 60px;width:100%}
  .guide{width:90%;max-width:690px;margin:38px auto 0}
  .guide :is(section,p,li,tr){scroll-margin-top:91px}
- .rules-cover p{max-width:55%}
  .frontispiece{min-height:520px}
  .frontispiece .cover-art{object-position:35% 17%}
 }
@@ -152,11 +145,7 @@ dialog.plate{width:fit-content;border:none;max-width:95vw;max-height:94dvh;overf
  .passage blockquote{width:98%;padding:1.1em 3%;margin:1.4em auto 1.85em}
  .passage figure{width:100vw;margin-block:1.9em;padding:0;border-inline:0}
  .afterword{padding:56px 5%}
- .rules-cover{min-height:460px;align-items:end;padding:175px 0 29px;text-align:center}
- .rules-cover:after{background:linear-gradient(0deg,#080d17,#090e19ef 28%,#0b0f1c83 53%,transparent 80%)}
- .rules-cover .cover-art{object-position:78% 50%}
- .rules-cover .kicker,.pdfs{justify-content:center}
- .rules-cover p{max-width:25em;margin:12px auto;font-size:1.09rem;line-height:1.4;text-wrap:balance}
+ .pdfs{justify-content:center}
  .pdfs{gap:18px}
  .pdfs .link-button{gap:4px;font-size:clamp(.69rem,2.9vw,.84rem);letter-spacing:.04em;white-space:nowrap}
  .toc{padding:8px 4%;gap:8px;grid-template-columns:46% minmax(0,1fr)}
@@ -187,11 +176,9 @@ dialog.plate{width:fit-content;border:none;max-width:95vw;max-height:94dvh;overf
 }
 
 /* Keep letterforms clear where decorative capitals flare into the next word. */
-.titleblock h1,.rules-cover h1{word-spacing:.09em;letter-spacing:-.018em}
-.rules-cover .cover-art{object-position:65% 31%}
+.titleblock h1{word-spacing:.09em;letter-spacing:-.018em}
 #toc a{font-size:clamp(.85rem,1vw,1.02rem)}
 @media(max-width:1050px){#toc a{font-size:.82rem}}
-@media(max-width:650px){.rules-cover .cover-art{object-position:78% 50%}.rules-cover h1{font-size:clamp(2.15rem,11vw,3.3rem)}}
 
 /* The Sixth Volley | Illustrated edition */
 html:has(body.lore-page){overflow-anchor:none}
