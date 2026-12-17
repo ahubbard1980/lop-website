@@ -218,7 +218,7 @@ export const lords: Record<string, Lord> = {
   },
   aelorian: {
     name: "Aelorian",
-    title: "Silverdawn Marshall",
+    title: "Silverdawn Marshal",
     lore: {
       story: "Aelorian wants to win a war without losing a single soldier. His fellow commanders call that impossible. The elven general invites them to stand beside him at the map and answer one question.",
       quote: "“Which soldier does your plan require me to lose?”",
